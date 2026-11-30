@@ -1,0 +1,45 @@
+{
+  "$schema": "../../../public/schema/index.schema.json",
+  "schemaVersion": 1,
+  "generated": "2026-11-05T12:00:00Z",
+  "minAppVersion": "1.0.0",
+  "files": [
+    {
+      "kind": "template",
+      "id": "yleiskertomus",
+      "version": "1.0.0",
+      "path": "templates/yleiskertomus-1.0.0.json",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "title": "Yleiskertomus",
+      "description": "Kandikertomus osastojaksoille"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-nervosum",
+      "version": "1.0.0",
+      "path": "components/status.app-nervosum-1.0.0.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "kind": "calculator",
+      "id": "bmi",
+      "version": "1.0.0",
+      "path": "calculators/bmi-1.0.0.json",
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "kind": "source",
+      "id": "icd10",
+      "version": "2026.1.0",
+      "path": "sources/icd10-2026.1.0.json",
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "kind": "theme",
+      "id": "theme",
+      "version": "1.0.0",
+      "path": "theme-1.0.0.json",
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../public/schema/calculator.schema.json",
+  "schemaVersion": 1,
+  "id": "gcs",
+  "version": "1.0.0",
+  "title": "Glasgow'n kooma-asteikko",
+  "method": "score",
+  "inputs": [
+    {
+      "id": "e",
+      "label": "Silmien avaaminen",
+      "type": "choice",
+      "options": [
+        {
+          "label": "Spontaanisti",
+          "points": 4
+        },
+        {
+          "label": "Puheelle",
+          "points": 3
+        },
+        {
+          "label": "Kivulle",
+          "points": 2
+        },
+        {
+          "label": "Ei avaa",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "v",
+      "label": "Puhe",
+      "type": "choice",
+      "options": [
+        {
+          "label": "Orientoitunut",
+          "points": 5
+        },
+        {
+          "label": "Sekava",
+          "points": 4
+        },
+        {
+          "label": "Irrallisia sanoja",
+          "points": 3
+        },
+        {
+          "label": "Ääntelyä",
+          "points": 2
+        },
+        {
+          "label": "Ei ääntelyä",
+          "points": 1
+        }
+      ]
+    },
+    {
+      "id": "m",
+      "label": "Motoriikka",
+      "type": "choice",
+      "options": [
+        {
+          "label": "Tottelee käskyjä",
+          "points": 6
+        },
+        {
+          "label": "Paikantaa kivun",
+          "points": 5
+        },
+        {
+          "label": "Väistää kipua",
+          "points": 4
+        },
+        {
+          "label": "Fleksio kivulle",
+          "points": 3
+        },
+        {
+          "label": "Ekstensio kivulle",
+          "points": 2
+        },
+        {
+          "label": "Ei vastetta",
+          "points": 1
+        }
+      ]
+    }
+  ],
+  "output": {
+    "mode": "template",
+    "template": "GCS {value} (E{e} V{v} M{m})."
+  }
+}

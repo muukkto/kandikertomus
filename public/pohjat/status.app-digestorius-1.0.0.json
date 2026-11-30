@@ -1,0 +1,171 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.app-digestorius",
+  "version": "1.0.0",
+  "title": "App. digestorius",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "variants": [
+    {
+      "id": "suppea",
+      "label": "Suppea"
+    },
+    {
+      "id": "laaja",
+      "label": "Laaja"
+    }
+  ],
+  "defaultVariant": "suppea",
+  "pdf": {
+    "style": "labelColumn"
+  },
+  "blocks": [
+    {
+      "id": "suu",
+      "label": "Suu ja nielu",
+      "finding": {
+        "normalText": "Huulet ja suun limakalvot siistit, kieli kostea, hampaat ja ikenet hyväkuntoiset, nielu siisti.",
+        "subfindings": [
+          {
+            "id": "huulet",
+            "label": "Huulet ja suun limakalvot",
+            "normalText": "Huulet ja suun limakalvot siistit."
+          },
+          {
+            "id": "kieli",
+            "label": "Kieli",
+            "normalText": "Kieli kostea, ei katteita.",
+            "snippets": [
+              "Kieli kuiva."
+            ]
+          },
+          {
+            "id": "ikenet",
+            "label": "Ikenet",
+            "normalText": "Ikenet terveet."
+          },
+          {
+            "id": "hampaat",
+            "label": "Hampaat",
+            "normalText": "Hampaat hyväkuntoiset.",
+            "snippets": [
+              "Yläleuan kokoproteesi.",
+              "Useita karioituneita hampaita."
+            ]
+          },
+          {
+            "id": "nielu",
+            "label": "Nielu ja nielurisat",
+            "normalText": "Nielu ja nielurisat siistit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspektio",
+      "label": "Vatsan inspektio",
+      "hint": "Muoto, striat, arvet, tyrät, pullistumat, laajentuneet laskimot.",
+      "snippets": [
+        "Laparoskopia-arvet.",
+        "Vatsa pullea."
+      ],
+      "query": [
+        {
+          "id": "kuva",
+          "type": "figure",
+          "figure": "abdomen",
+          "label": "Kuva",
+          "hint": "Piirrä kuvaan patologiset löydökset, myös arvet."
+        }
+      ],
+      "finding": {
+        "normalText": "Vatsa tasainen, ei arpia, tyriä eikä laajentuneita laskimoita."
+      }
+    },
+    {
+      "id": "suoliaanet",
+      "label": "Suolistoäänet",
+      "snippets": [
+        "Suolistoäänet vilkkaat.",
+        "Suolistoäänet hiljaiset.",
+        "Metallinsointisia suolistoääniä."
+      ],
+      "finding": {
+        "normalText": "Suolistoäänet normaalit."
+      }
+    },
+    {
+      "id": "palpaatio",
+      "label": "Palpaatio",
+      "finding": {
+        "normalText": "Vatsa pehmeä ja aristamaton, ei poikkeavia resistenssejä.",
+        "subfindings": [
+          {
+            "id": "arkuus",
+            "label": "Painoarkuus",
+            "normalText": "Vatsa pehmeä ja aristamaton.",
+            "snippets": [
+              "Painoarkuutta oikealla alavatsalla.",
+              "Vatsanpeitteet jännittyneet."
+            ]
+          },
+          {
+            "id": "resistenssit",
+            "label": "Resistenssit",
+            "normalText": "Ei poikkeavia resistenssejä."
+          }
+        ]
+      }
+    },
+    {
+      "id": "maksa",
+      "label": "Maksa",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Alareunan etäisyys kylkikaaresta keskisolisviivassa, reunan terävyys ja tasaisuus, kiinteys, aristus, Murphyn merkki.",
+      "snippets": [
+        "Maksan reuna palpoituu 3 cm kylkikaaren alla, sileä ja aristamaton."
+      ],
+      "finding": {
+        "normalText": "Maksa ei palpoidu kylkikaaren alla, Murphyn merkki negatiivinen."
+      }
+    },
+    {
+      "id": "perna",
+      "label": "Perna",
+      "variants": [
+        "laaja"
+      ],
+      "finding": {
+        "normalText": "Perna ei palpoidu."
+      }
+    },
+    {
+      "id": "perkussio",
+      "label": "Koputusääni ja askites",
+      "variants": [
+        "laaja"
+      ],
+      "snippets": [
+        "Kylkiin siirtyvä vaimentuma."
+      ],
+      "finding": {
+        "normalText": "Koputusääni tympaaninen, ei viitteitä askiteksesta."
+      }
+    },
+    {
+      "id": "per_rectum",
+      "label": "Per rectum",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Peräaukon tarkastelu, sulkijalihaksen tonus, resistenssit ja aristus, uloste sormikkaassa. Miehellä prostata kirjataan App. urogenitalikseen.",
+      "skipText": "Per rectum ei tutkittu.",
+      "finding": {
+        "normalText": "Peräaukko siisti, sulkijalihaksen tonus normaali, ei resistenssejä. Sormikkaassa normaalia ulostetta."
+      }
+    }
+  ]
+}

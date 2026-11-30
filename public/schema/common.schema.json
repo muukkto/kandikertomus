@@ -1,0 +1,1831 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Kandikertomus: yhteiset tyypit",
+  "description": "Kaikkien skeemojen yhteiset tietotyypit, lohkot, kentät, ehdot ja säännöt.",
+  "$defs": {
+    "FileId": {
+      "description": "Tiedoston tunniste, esim. status.app-nervosum.",
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*$"
+    },
+    "LocalId": {
+      "description": "Käyttökerran, lohkon, kentän, rivin tai sarakkeen tunniste. Ei pisteitä.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "SemVer": {
+      "description": "Semanttinen versio MAJOR.MINOR.PATCH.",
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "Ref": {
+      "description": "Viittaus tiedostoon pääversiolla, esim. status.app-nervosum@1 (POH-14).",
+      "type": "string",
+      "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*@(0|[1-9][0-9]*)$"
+    },
+    "Path": {
+      "description": "Polku osioon, lohkoon tai kenttään, esim. nykytila.nervosum.refleksit tai oire[2].kesto.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\[[0-9]+\\])?(\\.[a-z][a-z0-9_]*(\\[[0-9]+\\])?)*$"
+    },
+    "ContextName": {
+      "description": "Kontekstiarvon nimi, esim. potilas.sukupuoli.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+    },
+    "TemplateString": {
+      "description": "Lausepohja, jossa on luvun 7 paikkamerkkejä. Paikkamerkit tarkistaa kokoaja.",
+      "type": "string",
+      "minLength": 1
+    },
+    "Scalar": {
+      "type": [
+        "string",
+        "number",
+        "boolean"
+      ]
+    },
+    "Binding": {
+      "description": "Arvo toisesta kentästä: live seuraa lähdettä, copy kopioi kerran (KEN-18).",
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "live": {
+              "$ref": "#/$defs/Path"
+            }
+          },
+          "required": [
+            "live"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "copy": {
+              "$ref": "#/$defs/Path"
+            }
+          },
+          "required": [
+            "copy"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Forms": {
+      "description": "Taivutusmuodot: muodon nimi → teksti, esim. { \"part\": \"rintakipua\" }.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/LocalId"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "Snippets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "Range": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "Option": {
+      "description": "Vaihtoehto. Pelkkä merkkijono = arvo, nimi ja teksti ovat samat.",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string",
+              "minLength": 1
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "text": {
+              "type": "string"
+            },
+            "forms": {
+              "$ref": "#/$defs/Forms"
+            }
+          },
+          "required": [
+            "value",
+            "label"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Options": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Option"
+      },
+      "minItems": 1
+    },
+    "Condition": {
+      "description": "Deklaratiivinen ehto (KEN-16). Tasan yksi kohde ja yksi vertailu, tai yhdistelmä.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/Comparison"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Condition"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/Condition"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "columnsEqual": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Path"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          },
+          "required": [
+            "columnsEqual"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "variant": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/LocalId"
+                },
+                {
+                  "$ref": "#/$defs/VariantIds"
+                }
+              ]
+            }
+          },
+          "required": [
+            "variant"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "Comparison": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "$ref": "#/$defs/Path"
+        },
+        "context": {
+          "$ref": "#/$defs/ContextName"
+        },
+        "block": {
+          "$ref": "#/$defs/Path"
+        },
+        "equals": {
+          "$ref": "#/$defs/Scalar"
+        },
+        "includes": {
+          "$ref": "#/$defs/Scalar"
+        },
+        "gt": {
+          "type": "number"
+        },
+        "lt": {
+          "type": "number"
+        },
+        "empty": {
+          "type": "boolean"
+        },
+        "state": {
+          "enum": [
+            "missing",
+            "filled",
+            "normal",
+            "abnormal",
+            "skipped"
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "field"
+              ]
+            },
+            {
+              "required": [
+                "context"
+              ]
+            },
+            {
+              "required": [
+                "block"
+              ]
+            }
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "required": [
+                "equals"
+              ]
+            },
+            {
+              "required": [
+                "includes"
+              ]
+            },
+            {
+              "required": [
+                "gt"
+              ]
+            },
+            {
+              "required": [
+                "lt"
+              ]
+            },
+            {
+              "required": [
+                "empty"
+              ]
+            },
+            {
+              "required": [
+                "state"
+              ]
+            }
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "block": [
+          "state"
+        ],
+        "state": [
+          "block"
+        ]
+      }
+    },
+    "Rule": {
+      "description": "Sääntö, joka muuttaa lomaketta vastausten perusteella (KEN-17).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "when": {
+          "$ref": "#/$defs/Condition"
+        },
+        "then": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Action"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "when",
+        "then"
+      ],
+      "additionalProperties": false
+    },
+    "Action": {
+      "oneOf": [
+        {
+          "description": "Lisää komponentin.",
+          "type": "object",
+          "properties": {
+            "add": {
+              "$ref": "#/$defs/Ref"
+            },
+            "as": {
+              "$ref": "#/$defs/LocalId"
+            },
+            "after": {
+              "$ref": "#/$defs/Path"
+            },
+            "before": {
+              "$ref": "#/$defs/Path"
+            }
+          },
+          "required": [
+            "add",
+            "as"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "after"
+              ]
+            },
+            {
+              "required": [
+                "before"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        {
+          "description": "Lisää lohkon.",
+          "type": "object",
+          "properties": {
+            "addBlock": {
+              "$ref": "#/$defs/Block"
+            },
+            "after": {
+              "$ref": "#/$defs/Path"
+            },
+            "before": {
+              "$ref": "#/$defs/Path"
+            }
+          },
+          "required": [
+            "addBlock"
+          ],
+          "oneOf": [
+            {
+              "required": [
+                "after"
+              ]
+            },
+            {
+              "required": [
+                "before"
+              ]
+            }
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "show": {
+              "$ref": "#/$defs/PathList"
+            }
+          },
+          "required": [
+            "show"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "hide": {
+              "$ref": "#/$defs/PathList"
+            }
+          },
+          "required": [
+            "hide"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "highlight": {
+              "$ref": "#/$defs/PathList"
+            }
+          },
+          "required": [
+            "highlight"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "variant": {
+              "type": "object",
+              "properties": {
+                "section": {
+                  "$ref": "#/$defs/Path"
+                },
+                "to": {
+                  "$ref": "#/$defs/LocalId"
+                }
+              },
+              "required": [
+                "section",
+                "to"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "variant"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "PathList": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Path"
+      },
+      "minItems": 1
+    },
+    "PageSize": {
+      "enum": [
+        "A4",
+        "A5",
+        "Letter"
+      ]
+    },
+    "Margins": {
+      "description": "Marginaalit pisteinä: vasen, ylä, oikea, ala.",
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "PagePdf": {
+      "type": "object",
+      "properties": {
+        "pageSize": {
+          "$ref": "#/$defs/PageSize"
+        },
+        "margins": {
+          "$ref": "#/$defs/Margins"
+        }
+      },
+      "additionalProperties": false
+    },
+    "SectionPdf": {
+      "type": "object",
+      "properties": {
+        "pageBreakBefore": {
+          "type": "boolean"
+        },
+        "order": {
+          "type": "integer"
+        },
+        "style": {
+          "enum": [
+            "labelColumn",
+            "twoColumn",
+            "table",
+            "prose"
+          ]
+        },
+        "heading": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "Patch": {
+      "description": "Muutos lohkoon tai kenttään. Listaa muutetaan aina avaimella replace, append tai remove (POH-09).",
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/ListPatch"
+          },
+          {
+            "not": {
+              "type": "array"
+            }
+          }
+        ]
+      }
+    },
+    "ListPatch": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "replace": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "replace"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "append": {
+              "type": "array",
+              "minItems": 1
+            }
+          },
+          "required": [
+            "append"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "remove": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "remove"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "AddEntry": {
+      "description": "Lisäys käyttökertaan: tasan yksi paikka ja tasan yksi lisättävä.",
+      "type": "object",
+      "properties": {
+        "after": {
+          "$ref": "#/$defs/Path"
+        },
+        "before": {
+          "$ref": "#/$defs/Path"
+        },
+        "block": {
+          "$ref": "#/$defs/Block"
+        },
+        "field": {
+          "$ref": "#/$defs/Field"
+        },
+        "use": {
+          "$ref": "#/$defs/Ref"
+        },
+        "as": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "required": [
+                "after"
+              ]
+            },
+            {
+              "required": [
+                "before"
+              ]
+            }
+          ]
+        },
+        {
+          "oneOf": [
+            {
+              "required": [
+                "block"
+              ]
+            },
+            {
+              "required": [
+                "field"
+              ]
+            },
+            {
+              "required": [
+                "use",
+                "as"
+              ]
+            }
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "use": [
+          "as"
+        ],
+        "as": [
+          "use"
+        ]
+      }
+    },
+    "SectionEntry": {
+      "description": "Osio: komponentin käyttökerta tai pohjan oma osio.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ComponentUse"
+        },
+        {
+          "$ref": "#/$defs/InlineSection"
+        }
+      ]
+    },
+    "ComponentUse": {
+      "type": "object",
+      "properties": {
+        "use": {
+          "$ref": "#/$defs/Ref"
+        },
+        "as": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "title": {
+          "description": "Korvaa komponentin otsikon tällä käyttökerralla.",
+          "type": "string",
+          "minLength": 1
+        },
+        "params": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          }
+        },
+        "omit": {
+          "$ref": "#/$defs/PathList"
+        },
+        "add": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AddEntry"
+          },
+          "minItems": 1
+        },
+        "fields": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Path"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Patch"
+          }
+        },
+        "showIf": {
+          "$ref": "#/$defs/Condition"
+        },
+        "hideable": {
+          "type": "boolean"
+        },
+        "pdf": {
+          "$ref": "#/$defs/SectionPdf"
+        },
+        "variant": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "use",
+        "as"
+      ],
+      "additionalProperties": false
+    },
+    "InlineSection": {
+      "type": "object",
+      "properties": {
+        "as": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Block"
+          },
+          "minItems": 1
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SectionEntry"
+          },
+          "minItems": 1
+        },
+        "skipLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "showIf": {
+          "$ref": "#/$defs/Condition"
+        },
+        "hideable": {
+          "type": "boolean"
+        },
+        "pdf": {
+          "$ref": "#/$defs/SectionPdf"
+        }
+      },
+      "required": [
+        "as",
+        "title"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "blocks"
+          ]
+        },
+        {
+          "required": [
+            "sections"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "Block": {
+      "description": "Tekstilohko: otsikko, leipäteksti ja niihin liittyvä kysely (KEN-01).",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pdfLabel": {
+          "description": "PDF-otsikko. Tyhjä merkkijono tarkoittaa, ettei otsikkoa tulosteta (prose-tyylissä teksti jatkuu ilman otsikkoa).",
+          "type": "string"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "query": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "minItems": 1
+        },
+        "template": {
+          "$ref": "#/$defs/TemplateString"
+        },
+        "output": {
+          "$ref": "#/$defs/Output"
+        },
+        "snippets": {
+          "$ref": "#/$defs/Snippets"
+        },
+        "finding": {
+          "$ref": "#/$defs/Finding"
+        },
+        "skipLabel": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skipText": {
+          "$ref": "#/$defs/TemplateString"
+        },
+        "showIf": {
+          "$ref": "#/$defs/Condition"
+        },
+        "hideable": {
+          "type": "boolean"
+        },
+        "pdf": {
+          "type": "object",
+          "properties": {
+            "joinWith": {
+              "$ref": "#/$defs/Path"
+            },
+            "column": {
+              "description": "Sijoitus kaksisarakkeisessa tulostuksessa (PDF-17): vasen tai oikea palsta tai koko rivin leveys. Ilman arvoa lohko sijoitetaan automaattisesti.",
+              "enum": [
+                "left",
+                "right",
+                "full"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "variants": {
+          "$ref": "#/$defs/VariantIds"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "Output": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "$ref": "#/$defs/OutputStyle"
+        },
+        "variants": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "when": {
+                "$ref": "#/$defs/Condition"
+              },
+              "template": {
+                "$ref": "#/$defs/TemplateString"
+              },
+              "style": {
+                "$ref": "#/$defs/OutputStyle"
+              }
+            },
+            "anyOf": [
+              {
+                "required": [
+                  "template"
+                ]
+              },
+              {
+                "required": [
+                  "style"
+                ]
+              }
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "OutputStyle": {
+      "enum": [
+        "text",
+        "table",
+        "value"
+      ]
+    },
+    "Finding": {
+      "description": "Löydöslohkon asetukset (KEN-13).",
+      "type": "object",
+      "properties": {
+        "normalText": {
+          "$ref": "#/$defs/TemplateString"
+        },
+        "subfindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Subfinding"
+          },
+          "minItems": 1
+        },
+        "normalAnswers": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/Path"
+          },
+          "minProperties": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "normalText"
+          ]
+        },
+        {
+          "required": [
+            "normalAnswers"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "Subfinding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "normalText": {
+          "$ref": "#/$defs/TemplateString"
+        },
+        "snippets": {
+          "$ref": "#/$defs/Snippets"
+        },
+        "hint": {
+          "type": "string"
+        },
+        "variants": {
+          "$ref": "#/$defs/VariantIds"
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "normalText"
+      ],
+      "additionalProperties": false
+    },
+    "Field": {
+      "description": "Kyselyn kenttä. type määrää lisäominaisuudet.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "choice",
+            "number",
+            "yes_no",
+            "datetime",
+            "table",
+            "calculator",
+            "group",
+            "static",
+            "figure"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hint": {
+          "type": "string"
+        },
+        "showIf": {
+          "$ref": "#/$defs/Condition"
+        },
+        "from": {
+          "$ref": "#/$defs/Binding"
+        },
+        "ui": {
+          "type": "object",
+          "properties": {
+            "widget": {
+              "enum": [
+                "buttons",
+                "select",
+                "search",
+                "segmented",
+                "textarea",
+                "stepper",
+                "toggle"
+              ]
+            }
+          }
+        },
+        "variants": {
+          "$ref": "#/$defs/VariantIds"
+        }
+      },
+      "required": [
+        "id",
+        "type"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/TextProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "choice"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/ChoiceProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "number"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/NumberProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "yes_no"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/YesNoProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "datetime"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/DatetimeProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/TableProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "calculator"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/CalculatorProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "group"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/GroupProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "static"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/StaticProps"
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "figure"
+              }
+            }
+          },
+          "then": {
+            "$ref": "#/$defs/FigureProps"
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "TextProps": {
+      "properties": {
+        "snippets": {
+          "$ref": "#/$defs/Snippets"
+        },
+        "multiline": {
+          "type": "boolean"
+        },
+        "maxLength": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "ChoiceProps": {
+      "properties": {
+        "options": {
+          "$ref": "#/$defs/Options"
+        },
+        "optionsSource": {
+          "$ref": "#/$defs/Ref"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "allowOther": {
+          "type": "boolean"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "options"
+          ]
+        },
+        {
+          "required": [
+            "optionsSource"
+          ]
+        }
+      ]
+    },
+    "NumberProps": {
+      "properties": {
+        "unit": {
+          "type": "string"
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "pair": {
+          "type": "boolean"
+        },
+        "range": {}
+      },
+      "if": {
+        "properties": {
+          "pair": {
+            "const": true
+          }
+        },
+        "required": [
+          "pair"
+        ]
+      },
+      "then": {
+        "properties": {
+          "range": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Range"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "range": {
+            "$ref": "#/$defs/Range"
+          }
+        }
+      }
+    },
+    "YesNoProps": {
+      "properties": {
+        "forms": {
+          "$ref": "#/$defs/Forms"
+        },
+        "textYes": {
+          "type": "string"
+        },
+        "textNo": {
+          "type": "string"
+        }
+      }
+    },
+    "DatetimeProps": {
+      "properties": {
+        "precision": {
+          "enum": [
+            "date",
+            "minute"
+          ]
+        },
+        "defaultNow": {
+          "type": "boolean"
+        }
+      }
+    },
+    "TableProps": {
+      "properties": {
+        "columns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Column"
+          },
+          "minItems": 1
+        },
+        "columnGroups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "columns": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/LocalId"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "label",
+              "columns"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Row"
+          },
+          "minItems": 1
+        },
+        "repeat": {
+          "type": "boolean"
+        },
+        "suggestions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Row"
+          }
+        },
+        "addLabel": {
+          "type": "string"
+        },
+        "lookup": {
+          "description": "Haku vaihtoehtolähteestä: valittu kohde lisätään uutena rivinä, ja fill kertoo, mistä kohteen tiedosta sarakkeen arvo tulee (code, label tai data.<avain>).",
+          "type": "object",
+          "properties": {
+            "source": {
+              "$ref": "#/$defs/Ref"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fill": {
+              "type": "object",
+              "propertyNames": {
+                "$ref": "#/$defs/LocalId"
+              },
+              "additionalProperties": {
+                "type": "string",
+                "pattern": "^(code|label|data\\.[A-Za-z0-9_]+)$"
+              },
+              "minProperties": 1
+            }
+          },
+          "required": [
+            "source",
+            "fill"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "columns"
+      ],
+      "if": {
+        "properties": {
+          "repeat": {
+            "const": true
+          }
+        },
+        "required": [
+          "repeat"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "rows"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "rows"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "suggestions"
+              ]
+            },
+            {
+              "required": [
+                "lookup"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Column": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "answer": {
+          "enum": [
+            "text",
+            "choice",
+            "number",
+            "yes_no"
+          ]
+        },
+        "options": {
+          "$ref": "#/$defs/Options"
+        },
+        "optionsSource": {
+          "$ref": "#/$defs/Ref"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/Range"
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "answer"
+      ],
+      "if": {
+        "properties": {
+          "answer": {
+            "const": "choice"
+          }
+        }
+      },
+      "then": {
+        "oneOf": [
+          {
+            "required": [
+              "options"
+            ]
+          },
+          {
+            "required": [
+              "optionsSource"
+            ]
+          }
+        ]
+      },
+      "additionalProperties": false
+    },
+    "Row": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "options": {
+          "$ref": "#/$defs/Options"
+        },
+        "cells": {
+          "description": "Solukohtaiset asetukset: sarakkeen id → Cell.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Cell"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "Cell": {
+      "description": "Solun asetukset. disabled: solu ei sovellu tälle riville (ei syötettä, tulostuu viivana —). default: oletusarvo, joka asetetaan rivin luonnissa. Muut avaimet korvaavat sarakkeen ominaisuudet tällä rivillä.",
+      "type": "object",
+      "properties": {
+        "disabled": {
+          "const": true
+        },
+        "default": {
+          "$ref": "#/$defs/Scalar"
+        },
+        "options": {
+          "$ref": "#/$defs/Options"
+        },
+        "optionsSource": {
+          "$ref": "#/$defs/Ref"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "range": {
+          "$ref": "#/$defs/Range"
+        },
+        "decimals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6
+        }
+      },
+      "minProperties": 1,
+      "if": {
+        "required": [
+          "disabled"
+        ]
+      },
+      "then": {
+        "maxProperties": 1
+      },
+      "additionalProperties": false
+    },
+    "CalculatorProps": {
+      "properties": {
+        "calculator": {
+          "$ref": "#/$defs/Ref"
+        },
+        "inputs": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Binding"
+          }
+        },
+        "target": {
+          "$ref": "#/$defs/Target"
+        },
+        "output": {
+          "$ref": "#/$defs/CalcOutput"
+        }
+      },
+      "required": [
+        "calculator"
+      ]
+    },
+    "Target": {
+      "type": "object",
+      "properties": {
+        "block": {
+          "$ref": "#/$defs/Path"
+        },
+        "mode": {
+          "enum": [
+            "self",
+            "prepend",
+            "append",
+            "cell"
+          ]
+        },
+        "cell": {
+          "type": "object",
+          "properties": {
+            "row": {
+              "$ref": "#/$defs/LocalId"
+            },
+            "column": {
+              "$ref": "#/$defs/LocalId"
+            }
+          },
+          "required": [
+            "row",
+            "column"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "cell"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cell"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "cell"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "CalcOutput": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "value",
+            "valueWithInterpretation",
+            "template"
+          ]
+        },
+        "template": {
+          "$ref": "#/$defs/TemplateString"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "template"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "template"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "GroupProps": {
+      "properties": {
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Field"
+          },
+          "minItems": 1
+        },
+        "repeat": {
+          "type": "boolean"
+        },
+        "addLabel": {
+          "type": "string"
+        },
+        "minItems": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maxItems": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "template": {
+          "$ref": "#/$defs/TemplateString"
+        },
+        "itemTemplate": {
+          "$ref": "#/$defs/TemplateString"
+        }
+      },
+      "required": [
+        "fields"
+      ]
+    },
+    "FigureProps": {
+      "description": "Piirrettävä kuva (KEN-20). Vastaus on lista viivoja: jokainen viiva on pisteparien lista [x0, y0, x1, y1, …] kuvan koordinaatistossa.",
+      "properties": {
+        "figure": {
+          "enum": [
+            "thorax",
+            "abdomen"
+          ]
+        }
+      },
+      "required": [
+        "figure"
+      ]
+    },
+    "StaticProps": {
+      "properties": {
+        "content": {
+          "enum": [
+            "text",
+            "blank",
+            "checkboxes"
+          ]
+        },
+        "text": {
+          "$ref": "#/$defs/TemplateString"
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "content"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "content": {
+                "const": "text"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "text"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "content": {
+                "const": "blank"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "height"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "content": {
+                "const": "checkboxes"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "options"
+            ]
+          }
+        }
+      ]
+    },
+    "Groups": {
+      "description": "Sisällysluettelon ryhmät (POH-19).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/LocalId"
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "title",
+          "sections"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "Variant": {
+      "description": "Osion laajuus, esim. suppea tai laaja. Käyttäjä tai sääntö valitsee aktiivisen variantin.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "additionalProperties": false
+    },
+    "VariantIds": {
+      "description": "Variantit, joissa kohde on näkyvissä. Ilman tätä kohde näkyy kaikissa varianteissa.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LocalId"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  }
+}

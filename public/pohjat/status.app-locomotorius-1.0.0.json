@@ -1,0 +1,61 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.app-locomotorius",
+  "version": "1.0.0",
+  "title": "App. locomotorius",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "pdf": {
+    "style": "labelColumn"
+  },
+  "blocks": [
+    {
+      "id": "toiminnallinen",
+      "label": "Toiminnallinen tutkimus",
+      "hint": "Ryhti, apuvälineet, raajojen pituuserot; kädet yli vaakatason, kyynärpäiden ojennus, ranteiden taivutus, nyrkit kiinni ja auki, polvien ojennus. Kanta- ja varvaskävely sekä kyykistyminen kirjataan App. nervosumiin.",
+      "finding": {
+        "normalText": "Ryhti normaali, raajat symmetriset. Kädet nousevat yli vaakatason, kyynärpäät ja polvet ojentuvat, nyrkit puristuvat ja aukeavat."
+      }
+    },
+    {
+      "id": "selkaranka",
+      "label": "Selkäranka",
+      "hint": "Kaaret ja symmetria (kyfoosi, lordoosi, skolioosi), koputusarkuus, taivutukset ja kierrot, Schoberin koe (normaalisti yli 5 cm).",
+      "finding": {
+        "normalText": "Selän kaaret normaalit ja symmetriset, ei koputusarkuutta, liikkuvuus normaali."
+      }
+    },
+    {
+      "id": "luusto",
+      "label": "Luusto",
+      "hint": "Deformiteetit, murtumien jälkitilat.",
+      "finding": {
+        "normalText": "Ei luuston epämuodostumia."
+      }
+    },
+    {
+      "id": "lihakset",
+      "label": "Lihakset",
+      "hint": "Koko ja symmetria (tarvittaessa ympärysmitat), atrofiat, tunnusteluarkuus.",
+      "finding": {
+        "normalText": "Lihakset symmetriset, ei atrofioita eikä tunnusteluarkuutta."
+      }
+    },
+    {
+      "id": "janteet",
+      "label": "Jänteet ja limapussit",
+      "finding": {
+        "normalText": "Jänteissä ja limapusseissa ei turvotusta, punoitusta eikä aristusta."
+      }
+    },
+    {
+      "id": "nivelet",
+      "label": "Nivelet",
+      "hint": "Liikelaajuus, tunnusteluarkuus, turvotus (neste vai paksuuntunut nivelkalvo), vakaus ja virheasennot, rutina. Reumapotilaasta tehdään erillinen nivelstatus.",
+      "finding": {
+        "normalText": "Nivelissä ei turvotusta, aristusta eikä virheasentoja, liikelaajuudet normaalit."
+      }
+    }
+  ]
+}

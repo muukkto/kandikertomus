@@ -1,0 +1,13 @@
+node_modules/
+dist/
+dev-dist/
+src/generated/
+*.local
+.DS_Store
+Thumbs.db
+
+# Koodistojen lähde-XML:t (muunnetaan tools/convert-*.mjs-skripteillä; ei repositorioon)
+/*.xml
+
+# Suunnitteluprototyyppi (vanha, ei osa sovellusta; sisältää vanhentuneita pohjia)
+/prototyyppi/

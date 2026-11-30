@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "status.app-urogenitalis",
+  "version": "1.0.0",
+  "title": "App. urogenitalis",
+  "layout": "status",
+  "requires": [
+    "potilas.sukupuoli"
+  ],
+  "blocks": [
+    {
+      "id": "munuaiset",
+      "label": "Munuaiset",
+      "finding": {
+        "normalText": "Munuaisten koputusarkuus negatiivinen."
+      }
+    },
+    {
+      "id": "prostata",
+      "label": "Prostata",
+      "showIf": {
+        "context": "potilas.sukupuoli",
+        "equals": "mies"
+      },
+      "finding": {
+        "normalText": "Prostata normaalikokoinen, sileä ja aristamaton."
+      },
+      "skipText": "Prostataa ei tutkittu."
+    }
+  ]
+}

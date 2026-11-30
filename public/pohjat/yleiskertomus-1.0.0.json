@@ -1,0 +1,293 @@
+{
+  "$schema": "../schema/template.schema.json",
+  "schemaVersion": 1,
+  "id": "yleiskertomus",
+  "version": "1.0.0",
+  "title": "Yleiskertomus",
+  "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja lisätiedot.",
+  "locale": "fi",
+  "startSection": "anamneesi.nykysairaus",
+  "interview": "haastattelu.yleiskertomus@1",
+  "context": {
+    "potilas.sukupuoli": "anamneesi.esitiedot.perustiedot.sukupuoli",
+    "potilas.ika": "anamneesi.esitiedot.perustiedot.ika"
+  },
+  "sections": [
+    {
+      "use": "anamneesi@1",
+      "as": "anamneesi"
+    },
+    {
+      "use": "nykytila@1",
+      "as": "nykytila"
+    },
+    {
+      "use": "suunnitelma@1",
+      "as": "suunnitelma"
+    },
+    {
+      "use": "laakelista@1",
+      "as": "laakelista"
+    },
+    {
+      "use": "opettajan-palaute@1",
+      "as": "palaute"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Anamneesi",
+      "sections": [
+        "anamneesi"
+      ]
+    },
+    {
+      "title": "Nykytila",
+      "sections": [
+        "nykytila"
+      ]
+    },
+    {
+      "title": "Suunnitelma ja liitteet",
+      "sections": [
+        "suunnitelma",
+        "laakelista",
+        "palaute"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rintakipu",
+      "when": {
+        "field": "anamneesi.tulosyy.syy.valinta",
+        "includes": "rintakipu"
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.circulatorius",
+            "nykytila.respiratorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.circulatorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hengenahdistus",
+      "when": {
+        "field": "anamneesi.tulosyy.syy.valinta",
+        "includes": "hengenahdistus"
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.respiratorius",
+            "nykytila.circulatorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.respiratorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sydan",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "rytmihairio"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "pyortyminen"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "huimaus"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "turvotus"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "korkea_verenpaine"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.circulatorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hengitys",
+      "when": {
+        "field": "anamneesi.tulosyy.syy.valinta",
+        "includes": "yska"
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.respiratorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.respiratorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vatsa",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "vatsaoire"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "pahoinvointi"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "ripuli"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "ummetus"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "gi_verenvuoto"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.digestorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.digestorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neurologia",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "paansarky"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "neurologinen"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "halvaus"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "kouristus"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "sekavuus"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "tajunta"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "huimaus"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "pyortyminen"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.nervosum"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.nervosum",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "virtsatie",
+      "when": {
+        "field": "anamneesi.tulosyy.syy.valinta",
+        "includes": "virtsatie"
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.urogenitalis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuki",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "selkakipu"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "nivelkipu"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "vamma"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "kaatuilu"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.locomotorius"
+          ]
+        }
+      ]
+    }
+  ]
+}

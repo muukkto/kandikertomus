@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "interview.schema.json",
+  "title": "Kandikertomus: haastattelunäkymä",
+  "description": "Haastattelunäkymän järjestys (NOP-16): vaiheet ja niissä lohkot koottavan pohjan poluilla. Sisältö (kentät, tekstit, säännöt) tulee pohjasta; tiedosto vain järjestää lohkot, esimerkiksi potilaan asennon mukaan. Pohja viittaa tiedostoon kentällä `interview`.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "$ref": "common.schema.json#/$defs/FileId" },
+    "version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "steps": {
+      "description": "Vaiheet järjestyksessä. Lista jaetaan vaiheiden otsikoilla; mitä ei listata, jää täytettäväksi tekstinäkymässä.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/LocalId" },
+          "title": { "type": "string", "minLength": 1 },
+          "hint": { "type": "string" },
+          "blocks": {
+            "description": "Lohkojen polut (pohjan koottu polku, esim. nykytila.circulatorius.sydan_auskultaatio). Lohko voi olla vain yhdessä vaiheessa.",
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "common.schema.json#/$defs/Path" }
+          }
+        },
+        "required": ["id", "title", "blocks"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["schemaVersion", "id", "version", "title", "steps"],
+  "additionalProperties": false
+}

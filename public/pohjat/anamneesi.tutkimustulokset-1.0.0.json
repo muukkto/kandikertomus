@@ -1,0 +1,339 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "anamneesi.tutkimustulokset",
+  "version": "1.0.0",
+  "title": "Tähänastiset tutkimustulokset",
+  "skipLabel": "Ei tehty",
+  "pdf": {
+    "style": "prose"
+  },
+  "blocks": [
+    {
+      "id": "ekg",
+      "label": "EKG",
+      "skipText": "EKG:tä ei ole otettu.",
+      "hint": "Tulovaiheen ja kliinisesti merkittävä EKG. Liitä kopio paperiversioon.",
+      "query": [
+        {
+          "id": "rytmi",
+          "type": "choice",
+          "label": "Rytmi",
+          "options": [
+            {
+              "value": "sinus",
+              "label": "Sinusrytmi"
+            },
+            {
+              "value": "eteisvarina",
+              "label": "Eteisvärinä"
+            },
+            {
+              "value": "eteislepatus",
+              "label": "Eteislepatus"
+            },
+            {
+              "value": "tahdistin",
+              "label": "Tahdistinrytmi"
+            },
+            {
+              "value": "muu",
+              "label": "Muu rytmi"
+            }
+          ]
+        },
+        {
+          "id": "syke",
+          "type": "number",
+          "label": "Syke",
+          "unit": "/min",
+          "range": [
+            20,
+            300
+          ]
+        },
+        {
+          "id": "akseli",
+          "type": "choice",
+          "label": "Akseli",
+          "options": [
+            {
+              "value": "normaali",
+              "label": "Normaali",
+              "text": "normaali"
+            },
+            {
+              "value": "vasen",
+              "label": "Vasen",
+              "text": "vasen"
+            },
+            {
+              "value": "oikea",
+              "label": "Oikea",
+              "text": "oikea"
+            }
+          ]
+        },
+        {
+          "id": "pq",
+          "type": "number",
+          "label": "PQ",
+          "unit": "ms",
+          "range": [
+            40,
+            500
+          ]
+        },
+        {
+          "id": "qrs",
+          "type": "number",
+          "label": "QRS",
+          "unit": "ms",
+          "range": [
+            40,
+            300
+          ]
+        },
+        {
+          "id": "qtc",
+          "type": "number",
+          "label": "QTc",
+          "unit": "ms",
+          "range": [
+            200,
+            700
+          ]
+        },
+        {
+          "id": "johtuminen",
+          "type": "text",
+          "label": "Johtumishäiriöt",
+          "snippets": [
+            "Ei johtumishäiriöitä"
+          ]
+        },
+        {
+          "id": "st",
+          "type": "text",
+          "label": "ST-T-muutokset",
+          "snippets": [
+            "Ei ST-T-muutoksia"
+          ]
+        },
+        {
+          "id": "muut",
+          "type": "text",
+          "label": "Muuta"
+        }
+      ],
+      "template": "[{rytmi}][, syke {syke}/min][, akseli {akseli}][, PQ {pq|yksikkö}][, QRS {qrs|yksikkö}][, QTc {qtc|yksikkö}]. [{johtuminen}.] [{st}.] [{muut}.]"
+    },
+    {
+      "id": "laboratorio",
+      "label": "Laboratoriotulokset",
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "label": "Laboratoriotutkimukset",
+          "repeat": true,
+          "addLabel": "Lisää tutkimus",
+          "columns": [
+            {
+              "id": "tutkimus",
+              "label": "Tutkimus",
+              "answer": "text"
+            },
+            {
+              "id": "tulos",
+              "label": "Tulos",
+              "answer": "text"
+            },
+            {
+              "id": "yksikko",
+              "label": "Yksikkö",
+              "answer": "text"
+            },
+            {
+              "id": "viite",
+              "label": "Viiteväli",
+              "answer": "text"
+            },
+            {
+              "id": "ajankohta",
+              "label": "Ajankohta",
+              "answer": "text"
+            }
+          ],
+          "suggestions": [
+            {
+              "id": "b_hb",
+              "label": "B-Hb",
+              "cells": {
+                "tutkimus": {
+                  "default": "B-Hb"
+                },
+                "yksikko": {
+                  "default": "g/l"
+                }
+              }
+            },
+            {
+              "id": "b_leuk",
+              "label": "B-Leuk",
+              "cells": {
+                "tutkimus": {
+                  "default": "B-Leuk"
+                },
+                "yksikko": {
+                  "default": "E9/l"
+                }
+              }
+            },
+            {
+              "id": "b_trom",
+              "label": "B-Trom",
+              "cells": {
+                "tutkimus": {
+                  "default": "B-Trom"
+                },
+                "yksikko": {
+                  "default": "E9/l"
+                }
+              }
+            },
+            {
+              "id": "p_crp",
+              "label": "P-CRP",
+              "cells": {
+                "tutkimus": {
+                  "default": "P-CRP"
+                },
+                "yksikko": {
+                  "default": "mg/l"
+                }
+              }
+            },
+            {
+              "id": "p_na",
+              "label": "P-Na",
+              "cells": {
+                "tutkimus": {
+                  "default": "P-Na"
+                },
+                "yksikko": {
+                  "default": "mmol/l"
+                }
+              }
+            },
+            {
+              "id": "p_k",
+              "label": "P-K",
+              "cells": {
+                "tutkimus": {
+                  "default": "P-K"
+                },
+                "yksikko": {
+                  "default": "mmol/l"
+                }
+              }
+            },
+            {
+              "id": "p_krea",
+              "label": "P-Krea",
+              "cells": {
+                "tutkimus": {
+                  "default": "P-Krea"
+                },
+                "yksikko": {
+                  "default": "µmol/l"
+                }
+              }
+            },
+            {
+              "id": "p_gluk",
+              "label": "P-Gluk",
+              "cells": {
+                "tutkimus": {
+                  "default": "P-Gluk"
+                },
+                "yksikko": {
+                  "default": "mmol/l"
+                }
+              }
+            },
+            {
+              "id": "p_tnt",
+              "label": "P-TnT",
+              "cells": {
+                "tutkimus": {
+                  "default": "P-TnT"
+                },
+                "yksikko": {
+                  "default": "ng/l"
+                }
+              }
+            },
+            {
+              "id": "p_alat",
+              "label": "P-ALAT",
+              "cells": {
+                "tutkimus": {
+                  "default": "P-ALAT"
+                },
+                "yksikko": {
+                  "default": "U/l"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "style": "table"
+      }
+    },
+    {
+      "id": "kuvantaminen",
+      "label": "Kuvantamistulokset",
+      "query": [
+        {
+          "id": "tutkimus",
+          "type": "group",
+          "label": "Kuvantamistutkimus",
+          "fields": [
+            {
+              "id": "nimi",
+              "type": "text",
+              "label": "Tutkimus",
+              "snippets": [
+                "Thoraxröntgen",
+                "Sydämen ultraäänitutkimus",
+                "Vatsan TT",
+                "Pään TT"
+              ]
+            },
+            {
+              "id": "ajankohta",
+              "type": "text",
+              "label": "Ajankohta",
+              "snippets": [
+                "tulopäivänä",
+                "eilen"
+              ]
+            },
+            {
+              "id": "lausunto",
+              "type": "text",
+              "label": "Löydös",
+              "multiline": true
+            }
+          ],
+          "repeat": true,
+          "addLabel": "Lisää tutkimus",
+          "itemTemplate": "{nimi}[ {ajankohta}]: {lausunto}"
+        }
+      ]
+    }
+  ]
+}

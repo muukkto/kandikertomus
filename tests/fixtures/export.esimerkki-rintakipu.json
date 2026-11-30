@@ -1,0 +1,4229 @@
+{
+  "exportFormatVersion": 1,
+  "appVersion": "1.0.0",
+  "exportedAt": "2026-11-05T07:45:00Z",
+  "records": [
+    {
+      "recordFormatVersion": 1,
+      "id": "3b7e1c52-8f0a-4d6e-9c21-5a4f7e2d9b10",
+      "name": "2026-11-05_0912_Yleiskertomus",
+      "tag": "osasto 4, potilas B",
+      "group": "K5, ryhmä 3",
+      "organisation": "HUS Helsingin yliopistollinen sairaala",
+      "unit": "Meilahden sairaala, kardiologian osasto 4",
+      "status": "draft",
+      "createdAt": "2026-11-05T07:12:00Z",
+      "updatedAt": "2026-11-05T07:41:00Z",
+      "template": {
+        "id": "yleiskertomus",
+        "version": "1.0.0"
+      },
+      "resolvedTemplate": {
+        "schemaVersion": 1,
+        "id": "yleiskertomus",
+        "version": "1.0.0",
+        "title": "Yleiskertomus",
+        "locale": "fi",
+        "startSection": "anamneesi.nykysairaus",
+        "context": {
+          "potilas.sukupuoli": "anamneesi.esitiedot.perustiedot.sukupuoli",
+          "potilas.ika": "anamneesi.esitiedot.perustiedot.ika"
+        },
+        "sections": [
+          {
+            "as": "anamneesi",
+            "title": "Anamneesi",
+            "description": "Kokoaa anamneesin osiot kertomuksen esitysjärjestyksessä. Haastattelu aloitetaan nykysairaudesta (pohjan startSection).",
+            "origin": {
+              "id": "anamneesi",
+              "version": "1.0.0"
+            },
+            "skipLabel": "Ei kysytty",
+            "sections": [
+              {
+                "as": "tulosyy",
+                "title": "Tulosyy",
+                "origin": {
+                  "id": "anamneesi.tulosyy",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei kysytty",
+                "hideable": false,
+                "pdf": {
+                  "style": "prose"
+                },
+                "blocks": [
+                  {
+                    "id": "syy",
+                    "label": "Tulosyy",
+                    "pdfLabel": "",
+                    "hideable": false,
+                    "hint": "Miksi potilas tulee, milloin oire alkoi tai kuinka kauan se on kestänyt, ja mistä potilas tulee. Ajankohta suhteellisena, esim. \"eilen illalla\" (ei päivämääriä).",
+                    "query": [
+                      {
+                        "id": "tilanne",
+                        "type": "choice",
+                        "label": "Tilanne",
+                        "options": [
+                          {
+                            "value": "oire",
+                            "label": "Oire tai vaiva"
+                          },
+                          {
+                            "value": "suunniteltu",
+                            "label": "Suunniteltu tutkimus tai toimenpide"
+                          },
+                          {
+                            "value": "kontrolli",
+                            "label": "Kontrolli"
+                          },
+                          {
+                            "value": "jatkohoito",
+                            "label": "Jatkohoito"
+                          }
+                        ],
+                        "hint": "Oletuksena oire tai vaiva. Muut tilanteet muuttavat lauseen muotoa."
+                      },
+                      {
+                        "id": "valinta",
+                        "type": "choice",
+                        "label": "Tulosyy",
+                        "multiple": true,
+                        "allowOther": true,
+                        "options": [
+                          {
+                            "value": "rintakipu",
+                            "label": "Rintakipu",
+                            "text": "rintakivun"
+                          },
+                          {
+                            "value": "hengenahdistus",
+                            "label": "Hengenahdistus",
+                            "text": "hengenahdistuksen"
+                          },
+                          {
+                            "value": "rytmihairio",
+                            "label": "Sydämentykytys tai rytmihäiriö",
+                            "text": "sydämentykytyksen"
+                          },
+                          {
+                            "value": "pyortyminen",
+                            "label": "Pyörtyminen",
+                            "text": "pyörtymisen"
+                          },
+                          {
+                            "value": "huimaus",
+                            "label": "Huimaus",
+                            "text": "huimauksen"
+                          },
+                          {
+                            "value": "turvotus",
+                            "label": "Turvotus",
+                            "text": "turvotuksen"
+                          },
+                          {
+                            "value": "korkea_verenpaine",
+                            "label": "Kohonnut verenpaine",
+                            "text": "kohonneen verenpaineen"
+                          },
+                          {
+                            "value": "yska",
+                            "label": "Yskä",
+                            "text": "yskän"
+                          },
+                          {
+                            "value": "infektio",
+                            "label": "Kuume tai infektio",
+                            "text": "kuumeen"
+                          },
+                          {
+                            "value": "vatsaoire",
+                            "label": "Vatsakipu",
+                            "text": "vatsakivun"
+                          },
+                          {
+                            "value": "pahoinvointi",
+                            "label": "Pahoinvointi tai oksentelu",
+                            "text": "pahoinvoinnin"
+                          },
+                          {
+                            "value": "ripuli",
+                            "label": "Ripuli",
+                            "text": "ripulin"
+                          },
+                          {
+                            "value": "ummetus",
+                            "label": "Ummetus",
+                            "text": "ummetuksen"
+                          },
+                          {
+                            "value": "gi_verenvuoto",
+                            "label": "Ruoansulatuskanavan verenvuoto",
+                            "text": "ruoansulatuskanavan verenvuodon"
+                          },
+                          {
+                            "value": "virtsatie",
+                            "label": "Virtsatieoireet",
+                            "text": "virtsatieoireiden"
+                          },
+                          {
+                            "value": "paansarky",
+                            "label": "Päänsärky",
+                            "text": "päänsäryn"
+                          },
+                          {
+                            "value": "neurologinen",
+                            "label": "Neurologinen oire",
+                            "text": "neurologisten oireiden"
+                          },
+                          {
+                            "value": "halvaus",
+                            "label": "Halvausoireet",
+                            "text": "halvausoireiden"
+                          },
+                          {
+                            "value": "kouristus",
+                            "label": "Kouristuskohtaus",
+                            "text": "kouristuskohtauksen"
+                          },
+                          {
+                            "value": "sekavuus",
+                            "label": "Sekavuus",
+                            "text": "sekavuuden"
+                          },
+                          {
+                            "value": "tajunta",
+                            "label": "Tajunnan tason lasku",
+                            "text": "tajunnan tason laskun"
+                          },
+                          {
+                            "value": "selkakipu",
+                            "label": "Selkäkipu",
+                            "text": "selkäkivun"
+                          },
+                          {
+                            "value": "nivelkipu",
+                            "label": "Nivel- tai raajakipu",
+                            "text": "nivel- tai raajakivun"
+                          },
+                          {
+                            "value": "vamma",
+                            "label": "Vamma tai tapaturma",
+                            "text": "vamman"
+                          },
+                          {
+                            "value": "kaatuilu",
+                            "label": "Kaatuilu",
+                            "text": "kaatuilun"
+                          },
+                          {
+                            "value": "kipu_muu",
+                            "label": "Muu kipu",
+                            "text": "kivun"
+                          },
+                          {
+                            "value": "ihottuma",
+                            "label": "Ihottuma tai ihomuutos",
+                            "text": "ihottuman"
+                          },
+                          {
+                            "value": "allergia",
+                            "label": "Allerginen reaktio",
+                            "text": "allergisen reaktion"
+                          },
+                          {
+                            "value": "verenvuoto",
+                            "label": "Verenvuoto",
+                            "text": "verenvuodon"
+                          },
+                          {
+                            "value": "yleistila",
+                            "label": "Yleistilan lasku",
+                            "text": "yleistilan laskun"
+                          },
+                          {
+                            "value": "vasymys",
+                            "label": "Väsymys",
+                            "text": "väsymyksen"
+                          },
+                          {
+                            "value": "laihtuminen",
+                            "label": "Painon lasku",
+                            "text": "painon laskun"
+                          },
+                          {
+                            "value": "ruokahalu",
+                            "label": "Ruokahalun lasku",
+                            "text": "ruokahalun laskun"
+                          },
+                          {
+                            "value": "sokeri",
+                            "label": "Verensokerin vaihtelu",
+                            "text": "verensokerin vaihtelun"
+                          },
+                          {
+                            "value": "mieliala",
+                            "label": "Mielialaoireet tai ahdistus",
+                            "text": "mielialaoireiden"
+                          },
+                          {
+                            "value": "paihde",
+                            "label": "Päihtymys tai myrkytys",
+                            "text": "päihtymyksen tai myrkytyksen"
+                          }
+                        ],
+                        "hint": "Hae listasta tai kirjoita muu syy lauseeseen sopivassa muodossa, esim. \"nielemisvaikeuden\". Valinnat tulevat tekstiin ja korostavat tulosyyhyn liittyvät statusosiot."
+                      },
+                      {
+                        "id": "alkoi",
+                        "type": "choice",
+                        "label": "Alkoi",
+                        "options": [
+                          {
+                            "value": "tanaan",
+                            "label": "Tänään",
+                            "text": "tänään"
+                          },
+                          {
+                            "value": "aamulla",
+                            "label": "Tänä aamuna",
+                            "text": "tänä aamuna"
+                          },
+                          {
+                            "value": "yolla",
+                            "label": "Viime yönä",
+                            "text": "viime yönä"
+                          },
+                          {
+                            "value": "eilen",
+                            "label": "Eilen",
+                            "text": "eilen"
+                          },
+                          {
+                            "value": "eilen_illalla",
+                            "label": "Eilen illalla",
+                            "text": "eilen illalla"
+                          },
+                          {
+                            "value": "tunteja",
+                            "label": "Muutama tunti sitten",
+                            "text": "muutama tunti sitten"
+                          },
+                          {
+                            "value": "kaksi_paivaa",
+                            "label": "2 päivää sitten",
+                            "text": "kaksi päivää sitten"
+                          },
+                          {
+                            "value": "kolme_paivaa",
+                            "label": "3 päivää sitten",
+                            "text": "kolme päivää sitten"
+                          },
+                          {
+                            "value": "viikko",
+                            "label": "Viikko sitten",
+                            "text": "viikko sitten"
+                          },
+                          {
+                            "value": "kaksi_viikkoa",
+                            "label": "2 viikkoa sitten",
+                            "text": "kaksi viikkoa sitten"
+                          },
+                          {
+                            "value": "kuukausi",
+                            "label": "Kuukausi sitten",
+                            "text": "kuukausi sitten"
+                          },
+                          {
+                            "value": "vuosia",
+                            "label": "Vuosia sitten",
+                            "text": "vuosia sitten"
+                          }
+                        ],
+                        "showIf": {
+                          "any": [
+                            {
+                              "field": "tilanne",
+                              "empty": true
+                            },
+                            {
+                              "field": "tilanne",
+                              "equals": "oire"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "lisatieto",
+                        "type": "text",
+                        "label": "Tarkenne tai lisätieto",
+                        "multiline": true,
+                        "snippets": [
+                          "Alkoi äkillisesti.",
+                          "Oireet ovat pahentuneet vähitellen.",
+                          "Vastaavia oireita on ollut aiemmin."
+                        ],
+                        "hint": "Esim. \"Kipu on puristavaa ja säteilee vasempaan käsivarteen.\""
+                      },
+                      {
+                        "id": "lahete",
+                        "type": "choice",
+                        "label": "Lähettävä taho",
+                        "options": [
+                          {
+                            "value": "itse",
+                            "label": "Hakeutunut itse",
+                            "text": "Hakeutunut itse hoitoon"
+                          },
+                          {
+                            "value": "paivystys",
+                            "label": "Päivystys",
+                            "text": "Tullut päivystyksen kautta"
+                          },
+                          {
+                            "value": "ensihoito",
+                            "label": "Ensihoito",
+                            "text": "Tuotu ensihoidon kuljettamana"
+                          },
+                          {
+                            "value": "terveyskeskus",
+                            "label": "Terveyskeskus",
+                            "text": "Lähete terveyskeskuksesta"
+                          },
+                          {
+                            "value": "tyoterveys",
+                            "label": "Työterveyshuolto",
+                            "text": "Lähete työterveyshuollosta"
+                          },
+                          {
+                            "value": "yksityinen",
+                            "label": "Yksityislääkäri",
+                            "text": "Lähete yksityislääkäriltä"
+                          },
+                          {
+                            "value": "toinen_sairaala",
+                            "label": "Toinen sairaala",
+                            "text": "Siirtynyt toisesta sairaalasta"
+                          },
+                          {
+                            "value": "ajanvaraus",
+                            "label": "Ajanvaraus",
+                            "text": "Tullut ajanvarauksella"
+                          }
+                        ]
+                      }
+                    ],
+                    "template": "[Tulee {valinta|ja} vuoksi.] [{lisatieto}] [{lahete}.]",
+                    "output": {
+                      "variants": [
+                        {
+                          "when": {
+                            "field": "tilanne",
+                            "equals": "kontrolli"
+                          },
+                          "template": "Tulee kontrollikäynnille[ {valinta|ja} vuoksi]. [{lisatieto}] [{lahete}.]"
+                        },
+                        {
+                          "when": {
+                            "field": "tilanne",
+                            "equals": "suunniteltu"
+                          },
+                          "template": "Tulee suunniteltuun tutkimukseen tai toimenpiteeseen[ {valinta|ja} vuoksi]. [{lisatieto}] [{lahete}.]"
+                        },
+                        {
+                          "when": {
+                            "field": "tilanne",
+                            "equals": "jatkohoito"
+                          },
+                          "template": "Tulee jatkohoitoon[ {valinta|ja} vuoksi]. [{lisatieto}] [{lahete}.]"
+                        },
+                        {
+                          "when": {
+                            "field": "alkoi",
+                            "empty": false
+                          },
+                          "template": "[Tulee {alkoi} alkaneen {valinta|ja} vuoksi.] [{lisatieto}] [{lahete}.]"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "as": "esitiedot",
+                "title": "Esitiedot",
+                "origin": {
+                  "id": "anamneesi.esitiedot",
+                  "version": "1.0.0"
+                },
+                "requires": [
+                  "potilas.sukupuoli"
+                ],
+                "skipLabel": "Ei kysytty",
+                "pdf": {
+                  "style": "prose"
+                },
+                "blocks": [
+                  {
+                    "id": "perustiedot",
+                    "label": "Sukupuoli ja ikä",
+                    "pdfLabel": "",
+                    "hideable": false,
+                    "query": [
+                      {
+                        "id": "ika",
+                        "type": "number",
+                        "label": "Ikä",
+                        "unit": "v",
+                        "range": [
+                          0,
+                          120
+                        ]
+                      },
+                      {
+                        "id": "sukupuoli",
+                        "type": "choice",
+                        "label": "Sukupuoli",
+                        "options": [
+                          {
+                            "value": "mies",
+                            "label": "Mies",
+                            "text": "mies"
+                          },
+                          {
+                            "value": "nainen",
+                            "label": "Nainen",
+                            "text": "nainen"
+                          },
+                          {
+                            "value": "muu",
+                            "label": "Muu",
+                            "text": "potilas"
+                          }
+                        ],
+                        "ui": {
+                          "widget": "segmented"
+                        }
+                      }
+                    ],
+                    "template": "[{ika}-vuotias] [{sukupuoli}]."
+                  },
+                  {
+                    "id": "herediteetti",
+                    "label": "Herediteetti",
+                    "hint": "Vanhempien ja sisarusten sairaudet ja sairastumisikä: sydän- ja verisuonisairaudet (varhain sairastuneet), diabetes, syövät, perinnölliset sairaudet.",
+                    "snippets": [
+                      "Suvussa ei tiedetä esiintyvän sydän- ja verisuonisairauksia, diabetesta eikä syöpiä.",
+                      "Isällä sepelvaltimotauti, todettu alle 55-vuotiaana.",
+                      "Äidillä tyypin 2 diabetes."
+                    ]
+                  },
+                  {
+                    "id": "toimintakyky",
+                    "label": "Päivittäiset toiminnot",
+                    "hint": "Henkinen ja älyllinen toimintakyky, liikkuminen, apuvälineet ja avuntarve.",
+                    "snippets": [
+                      "Omatoiminen päivittäisissä toimissa.",
+                      "Liikkuu ilman apuvälineitä.",
+                      "Liikkuu rollaattorin kanssa.",
+                      "Kotihoito käy kerran päivässä.",
+                      "Ei muistiongelmia."
+                    ]
+                  },
+                  {
+                    "id": "sosiaalinen",
+                    "label": "Sosiaalinen tilanne",
+                    "hint": "Asuminen, perhe, työ ja harrastukset. Älä kirjaa työnantajaa tai paikkakuntaa.",
+                    "query": [
+                      {
+                        "id": "asuminen",
+                        "type": "choice",
+                        "label": "Asuminen",
+                        "options": [
+                          {
+                            "value": "yksin",
+                            "label": "Yksin",
+                            "text": "Asuu yksin"
+                          },
+                          {
+                            "value": "puoliso",
+                            "label": "Puolison kanssa",
+                            "text": "Asuu puolison kanssa"
+                          },
+                          {
+                            "value": "perhe",
+                            "label": "Perheen kanssa",
+                            "text": "Asuu perheen kanssa"
+                          },
+                          {
+                            "value": "palveluasuminen",
+                            "label": "Palveluasuminen",
+                            "text": "Asuu palveluasumisyksikössä"
+                          },
+                          {
+                            "value": "hoivakoti",
+                            "label": "Hoivakoti",
+                            "text": "Asuu ympärivuorokautisessa hoivassa"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "asunto",
+                        "type": "text",
+                        "label": "Asunto",
+                        "snippets": [
+                          "kerrostalossa hissillä",
+                          "kerrostalossa ilman hissiä",
+                          "omakotitalossa"
+                        ]
+                      },
+                      {
+                        "id": "tyo",
+                        "type": "text",
+                        "label": "Työ",
+                        "hint": "Työnkuva tai eläkkeellä; vuorotyö, altisteet",
+                        "snippets": [
+                          "Eläkkeellä",
+                          "Opiskelija",
+                          "Työssä"
+                        ]
+                      },
+                      {
+                        "id": "harrastukset",
+                        "type": "text",
+                        "label": "Harrastukset ja liikunta"
+                      }
+                    ],
+                    "template": "[{asuminen}] [{asunto}]. [{tyo}.] [{harrastukset}.]"
+                  },
+                  {
+                    "id": "sairaudet",
+                    "label": "Aiemmat sairaudet",
+                    "snippets": [
+                      "Ei aiempia pitkäaikaissairauksia."
+                    ],
+                    "query": [
+                      {
+                        "id": "sairaus",
+                        "type": "group",
+                        "label": "Sairaus",
+                        "fields": [
+                          {
+                            "id": "nimi",
+                            "type": "text",
+                            "label": "Sairaus"
+                          },
+                          {
+                            "id": "todettu",
+                            "type": "text",
+                            "label": "Todettu",
+                            "hint": "Suhteellisena, esim. \"10 vuotta sitten\" tai \"50-vuotiaana\""
+                          },
+                          {
+                            "id": "lisatiedot",
+                            "type": "text",
+                            "label": "Hoito ja nykytila"
+                          }
+                        ],
+                        "repeat": true,
+                        "addLabel": "Lisää sairaus",
+                        "itemTemplate": "{nimi}[, todettu {todettu}][, {lisatiedot}]."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "leikkaukset",
+                    "label": "Aiemmat leikkaukset",
+                    "snippets": [
+                      "Ei aiempia leikkauksia."
+                    ],
+                    "query": [
+                      {
+                        "id": "leikkaus",
+                        "type": "group",
+                        "label": "Leikkaus",
+                        "fields": [
+                          {
+                            "id": "nimi",
+                            "type": "text",
+                            "label": "Toimenpide"
+                          },
+                          {
+                            "id": "ajankohta",
+                            "type": "text",
+                            "label": "Ajankohta",
+                            "hint": "Suhteellisena, esim. \"5 vuotta sitten\""
+                          },
+                          {
+                            "id": "lisatiedot",
+                            "type": "text",
+                            "label": "Lisätiedot"
+                          }
+                        ],
+                        "repeat": true,
+                        "addLabel": "Lisää leikkaus",
+                        "itemTemplate": "{nimi}[ {ajankohta}][, {lisatiedot}]."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "laakitys",
+                    "label": "Lääkitys",
+                    "hint": "Säännölliset ja tarvittaessa otettavat lääkkeet, myös itsehoitolääkkeet ja luontaistuotteet. Kauppanimi, vaikuttava aine ja tarkka annostus.",
+                    "snippets": [
+                      "Ei säännöllistä lääkitystä."
+                    ],
+                    "query": [
+                      {
+                        "id": "taulukko",
+                        "type": "table",
+                        "label": "Lääkkeet",
+                        "repeat": true,
+                        "addLabel": "Lisää lääke",
+                        "columns": [
+                          {
+                            "id": "kauppanimi",
+                            "label": "Kauppanimi",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "vaikuttava_aine",
+                            "label": "Vaikuttava aine",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "vahvuus",
+                            "label": "Vahvuus",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "annostus",
+                            "label": "Annostus",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "kayttoaihe",
+                            "label": "Käyttöaihe",
+                            "answer": "text"
+                          }
+                        ]
+                      }
+                    ],
+                    "output": {
+                      "style": "table"
+                    }
+                  },
+                  {
+                    "id": "yliherkkyydet",
+                    "label": "Yliherkkyydet ja haittavaikutukset",
+                    "snippets": [
+                      "Ei tiedossa olevia lääkeaineyliherkkyyksiä."
+                    ],
+                    "query": [
+                      {
+                        "id": "aine",
+                        "type": "group",
+                        "label": "Aine",
+                        "fields": [
+                          {
+                            "id": "nimi",
+                            "type": "text",
+                            "label": "Lääke tai aine"
+                          },
+                          {
+                            "id": "reaktio",
+                            "type": "text",
+                            "label": "Reaktio",
+                            "snippets": [
+                              "ihottuma",
+                              "nokkosihottuma",
+                              "anafylaksia",
+                              "pahoinvointi"
+                            ]
+                          }
+                        ],
+                        "repeat": true,
+                        "addLabel": "Lisää yliherkkyys",
+                        "itemTemplate": "{nimi}[: {reaktio}]."
+                      }
+                    ]
+                  },
+                  {
+                    "id": "elintavat",
+                    "label": "Elintavat",
+                    "hint": "Tupakka (laatu, määrä, kesto, lopettamisajankohta), alkoholi annoksina viikossa, muut päihteet ja lääkkeiden väärinkäyttö.",
+                    "query": [
+                      {
+                        "id": "tupakointi",
+                        "type": "choice",
+                        "label": "Tupakointi",
+                        "options": [
+                          {
+                            "value": "ei",
+                            "label": "Ei koskaan",
+                            "text": "Ei ole tupakoinut"
+                          },
+                          {
+                            "value": "lopettanut",
+                            "label": "Lopettanut",
+                            "text": "Lopettanut tupakoinnin"
+                          },
+                          {
+                            "value": "tupakoi",
+                            "label": "Tupakoi",
+                            "text": "Tupakoi"
+                          }
+                        ],
+                        "ui": {
+                          "widget": "segmented"
+                        }
+                      },
+                      {
+                        "id": "tuote",
+                        "type": "text",
+                        "label": "Tuote ja määrä",
+                        "snippets": [
+                          "savukkeita 10/vrk",
+                          "nuuskaa",
+                          "sähkösavukkeita"
+                        ],
+                        "showIf": {
+                          "any": [
+                            {
+                              "field": "tupakointi",
+                              "equals": "tupakoi"
+                            },
+                            {
+                              "field": "tupakointi",
+                              "equals": "lopettanut"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "askivuodet",
+                        "type": "number",
+                        "label": "Askivuodet",
+                        "unit": "askivuotta",
+                        "range": [
+                          0,
+                          200
+                        ],
+                        "hint": "1 askivuosi = 20 savuketta vuorokaudessa vuoden ajan",
+                        "showIf": {
+                          "any": [
+                            {
+                              "field": "tupakointi",
+                              "equals": "tupakoi"
+                            },
+                            {
+                              "field": "tupakointi",
+                              "equals": "lopettanut"
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "id": "lopettanut",
+                        "type": "text",
+                        "label": "Lopettanut",
+                        "snippets": [
+                          "vuosi sitten",
+                          "10 vuotta sitten"
+                        ],
+                        "showIf": {
+                          "field": "tupakointi",
+                          "equals": "lopettanut"
+                        }
+                      },
+                      {
+                        "id": "alkoholi",
+                        "type": "number",
+                        "label": "Alkoholi",
+                        "unit": "annosta/vko",
+                        "range": [
+                          0,
+                          300
+                        ],
+                        "hint": "Keskimäärin viikossa. 1 annos = pullo keskiolutta (33 cl), 12 cl viiniä tai 4 cl väkeviä."
+                      },
+                      {
+                        "id": "paihteet",
+                        "type": "text",
+                        "label": "Muut päihteet",
+                        "snippets": [
+                          "Ei muiden päihteiden käyttöä",
+                          "Ei lääkkeiden väärinkäyttöä"
+                        ]
+                      }
+                    ],
+                    "template": "[{tupakointi}][ {lopettanut}] [({tuote})][, {askivuodet|luku:askivuosi:askivuotta}]. [Alkoholia {alkoholi|yksikkö}.] [{paihteet}.]"
+                  },
+                  {
+                    "id": "sukupuolielama",
+                    "label": "Sukupuolikäyttäytyminen",
+                    "hint": "Kysytään, jos oireisto sopii sukupuoliteitse tarttuvaan tautiin: suojaamattomat kontaktit, kumppanien määrä, kontaktit ulkomailla."
+                  },
+                  {
+                    "id": "gynekologiset",
+                    "label": "Kuukautiset, raskaudet ja synnytykset",
+                    "showIf": {
+                      "context": "potilas.sukupuoli",
+                      "equals": "nainen"
+                    },
+                    "skipText": "Gynekologisia tietoja ei kysytty.",
+                    "query": [
+                      {
+                        "id": "kuukautiset",
+                        "type": "choice",
+                        "label": "Kuukautiset",
+                        "options": [
+                          {
+                            "value": "saannolliset",
+                            "label": "Säännölliset",
+                            "text": "Kuukautiset säännölliset"
+                          },
+                          {
+                            "value": "epasaannolliset",
+                            "label": "Epäsäännölliset",
+                            "text": "Kuukautiset epäsäännölliset"
+                          },
+                          {
+                            "value": "menopaussi",
+                            "label": "Vaihdevuosien jälkeen",
+                            "text": "Vaihdevuodet ohitettu"
+                          },
+                          {
+                            "value": "ei",
+                            "label": "Ei kuukautisia",
+                            "text": "Ei kuukautisia"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "viimeiset",
+                        "type": "text",
+                        "label": "Viimeiset kuukautiset",
+                        "hint": "Suhteellisena, esim. \"kaksi viikkoa sitten\"",
+                        "showIf": {
+                          "not": {
+                            "field": "kuukautiset",
+                            "equals": "menopaussi"
+                          }
+                        }
+                      },
+                      {
+                        "id": "raskaudet",
+                        "type": "number",
+                        "label": "Raskaudet",
+                        "range": [
+                          0,
+                          30
+                        ]
+                      },
+                      {
+                        "id": "synnytykset",
+                        "type": "number",
+                        "label": "Synnytykset",
+                        "range": [
+                          0,
+                          30
+                        ]
+                      },
+                      {
+                        "id": "ehkaisy",
+                        "type": "text",
+                        "label": "Ehkäisy ja hormonihoito"
+                      }
+                    ],
+                    "template": "[{kuukautiset}.] [Viimeiset kuukautiset {viimeiset}.] [Raskauksia {raskaudet}.] [Synnytyksiä {synnytykset}.] [{ehkaisy}.]"
+                  },
+                  {
+                    "id": "matkat",
+                    "label": "Ulkomaanmatkat",
+                    "hint": "Erityisesti kuumeilevalta ja ripuloivalta: maa, kesto, paluuajankohta, olosuhteet, malarianesto.",
+                    "snippets": [
+                      "Ei ulkomaanmatkoja viime kuukausina."
+                    ]
+                  }
+                ]
+              },
+              {
+                "as": "nykysairaus",
+                "title": "Nykysairaus",
+                "origin": {
+                  "id": "anamneesi.nykysairaus",
+                  "version": "1.0.0"
+                },
+                "requires": [
+                  "potilas.sukupuoli"
+                ],
+                "skipLabel": "Ei kysytty",
+                "pdf": {
+                  "style": "prose"
+                },
+                "blocks": [
+                  {
+                    "id": "oireet",
+                    "label": "Oireet",
+                    "pdfLabel": "",
+                    "hint": "Kuvaa jokaisesta oireesta sijainti, laatu, voimakkuus, ajallinen kehitys, yhteydet muihin seikkoihin, pahentavat ja lievittävät tekijät sekä liitännäisoireet.",
+                    "query": [
+                      {
+                        "id": "oire",
+                        "type": "group",
+                        "label": "Oire",
+                        "fields": [
+                          {
+                            "id": "nimi",
+                            "type": "text",
+                            "label": "Oire"
+                          },
+                          {
+                            "id": "alku",
+                            "type": "text",
+                            "label": "Alkanut",
+                            "snippets": [
+                              "äkillisesti",
+                              "vähitellen",
+                              "eilen",
+                              "viikko sitten"
+                            ]
+                          },
+                          {
+                            "id": "sijainti",
+                            "type": "text",
+                            "label": "Sijainti ja säteily"
+                          },
+                          {
+                            "id": "laatu",
+                            "type": "text",
+                            "label": "Laatu",
+                            "snippets": [
+                              "puristava",
+                              "pistävä",
+                              "polttava",
+                              "jomottava",
+                              "aaltoileva"
+                            ]
+                          },
+                          {
+                            "id": "voimakkuus",
+                            "type": "number",
+                            "label": "Voimakkuus (0–10)",
+                            "range": [
+                              0,
+                              10
+                            ],
+                            "hint": "Numeerinen kipuasteikko 0–10"
+                          },
+                          {
+                            "id": "kulku",
+                            "type": "text",
+                            "label": "Ajallinen kehitys",
+                            "snippets": [
+                              "jatkuva",
+                              "ajoittainen",
+                              "pahenemassa",
+                              "helpottanut"
+                            ]
+                          },
+                          {
+                            "id": "tekijat",
+                            "type": "text",
+                            "label": "Pahentavat ja lievittävät tekijät",
+                            "snippets": [
+                              "Pahenee rasituksessa",
+                              "Helpottaa levossa"
+                            ]
+                          },
+                          {
+                            "id": "liitannaiset",
+                            "type": "text",
+                            "label": "Liitännäisoireet"
+                          }
+                        ],
+                        "repeat": true,
+                        "addLabel": "Lisää oire",
+                        "itemTemplate": "{nimi}[, alkanut {alku}][, sijainti {sijainti}][, laadultaan {laatu}][, voimakkuus {voimakkuus}/10][, {kulku}]. [{tekijat}.] [{liitannaiset}.]"
+                      }
+                    ]
+                  },
+                  {
+                    "id": "kulku",
+                    "label": "Taudinkulku",
+                    "hint": "Kertomus nykysairauden kehittymisestä aikajärjestyksessä: aiemmat käynnit, tutkimukset ja hoidot ennen tuloa sekä niiden vaste."
+                  },
+                  {
+                    "id": "yleisoireet",
+                    "label": "Yleisoireet",
+                    "query": [
+                      {
+                        "id": "kuume",
+                        "type": "yes_no",
+                        "label": "Kuume",
+                        "forms": {
+                          "part": "kuumetta"
+                        }
+                      },
+                      {
+                        "id": "vilunvaristykset",
+                        "type": "yes_no",
+                        "label": "Vilunväristykset",
+                        "forms": {
+                          "part": "vilunväristyksiä"
+                        }
+                      },
+                      {
+                        "id": "yohikoilu",
+                        "type": "yes_no",
+                        "label": "Yöhikoilu",
+                        "forms": {
+                          "part": "yöhikoilua"
+                        }
+                      },
+                      {
+                        "id": "vasymys",
+                        "type": "yes_no",
+                        "label": "Väsymys",
+                        "forms": {
+                          "part": "väsymystä"
+                        }
+                      },
+                      {
+                        "id": "laihtuminen",
+                        "type": "yes_no",
+                        "label": "Tahaton laihtuminen",
+                        "forms": {
+                          "part": "tahatonta laihtumista"
+                        }
+                      }
+                    ],
+                    "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+                  },
+                  {
+                    "id": "oirekysely",
+                    "label": "Muut oireet",
+                    "hint": "Elinjärjestelmittäin kysytyt oireet, joita ei ole kuvattu edellä.",
+                    "query": [
+                      {
+                        "id": "rintakipu",
+                        "type": "yes_no",
+                        "label": "Rintakipu",
+                        "forms": {
+                          "part": "rintakipua"
+                        }
+                      },
+                      {
+                        "id": "hengenahdistus",
+                        "type": "yes_no",
+                        "label": "Hengenahdistus",
+                        "forms": {
+                          "part": "hengenahdistusta"
+                        }
+                      },
+                      {
+                        "id": "sydamentykytys",
+                        "type": "yes_no",
+                        "label": "Sydämentykytys",
+                        "forms": {
+                          "part": "sydämentykytystä"
+                        }
+                      },
+                      {
+                        "id": "turvotukset",
+                        "type": "yes_no",
+                        "label": "Turvotukset",
+                        "forms": {
+                          "part": "turvotuksia"
+                        }
+                      },
+                      {
+                        "id": "yska",
+                        "type": "yes_no",
+                        "label": "Yskä",
+                        "forms": {
+                          "part": "yskää"
+                        }
+                      },
+                      {
+                        "id": "vatsakipu",
+                        "type": "yes_no",
+                        "label": "Vatsakipu",
+                        "forms": {
+                          "part": "vatsakipua"
+                        }
+                      },
+                      {
+                        "id": "pahoinvointi",
+                        "type": "yes_no",
+                        "label": "Pahoinvointi",
+                        "forms": {
+                          "part": "pahoinvointia"
+                        }
+                      },
+                      {
+                        "id": "narastys",
+                        "type": "yes_no",
+                        "label": "Närästys",
+                        "forms": {
+                          "part": "närästystä"
+                        }
+                      },
+                      {
+                        "id": "virtsaamisvaivat",
+                        "type": "yes_no",
+                        "label": "Virtsaamisvaivat",
+                        "forms": {
+                          "part": "virtsaamisvaivoja"
+                        }
+                      },
+                      {
+                        "id": "nivelkivut",
+                        "type": "yes_no",
+                        "label": "Nivelkivut",
+                        "forms": {
+                          "part": "nivelkipuja"
+                        }
+                      },
+                      {
+                        "id": "paansarky",
+                        "type": "yes_no",
+                        "label": "Päänsärky",
+                        "forms": {
+                          "part": "päänsärkyä"
+                        }
+                      },
+                      {
+                        "id": "huimaus",
+                        "type": "yes_no",
+                        "label": "Huimaus",
+                        "forms": {
+                          "part": "huimausta"
+                        }
+                      },
+                      {
+                        "id": "puutumiset",
+                        "type": "yes_no",
+                        "label": "Puutumiset",
+                        "forms": {
+                          "part": "puutumisia"
+                        }
+                      },
+                      {
+                        "id": "mieliala",
+                        "type": "yes_no",
+                        "label": "Masentuneisuus",
+                        "forms": {
+                          "part": "masentuneisuutta"
+                        }
+                      }
+                    ],
+                    "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+                  },
+                  {
+                    "id": "toiminnot",
+                    "label": "Vaikutus toimintoihin",
+                    "hint": "Sairauden vaikutus ruokahaluun, painoon, suolen toimintaan, virtsaamiseen, uneen, seksuaalitoimintoihin ja toimintakykyyn.",
+                    "query": [
+                      {
+                        "id": "ruokahalu",
+                        "type": "text",
+                        "label": "Ruokahalu",
+                        "snippets": [
+                          "hyvä",
+                          "heikentynyt"
+                        ]
+                      },
+                      {
+                        "id": "paino",
+                        "type": "text",
+                        "label": "Paino",
+                        "snippets": [
+                          "ennallaan",
+                          "laskenut 5 kg kolmessa kuukaudessa"
+                        ]
+                      },
+                      {
+                        "id": "suoli",
+                        "type": "text",
+                        "label": "Suolen toiminta",
+                        "snippets": [
+                          "normaali",
+                          "ripulia",
+                          "ummetusta",
+                          "veriulosteita"
+                        ]
+                      },
+                      {
+                        "id": "virtsaaminen",
+                        "type": "text",
+                        "label": "Virtsaaminen",
+                        "snippets": [
+                          "normaali",
+                          "tihentynyt",
+                          "kirvelyä"
+                        ]
+                      },
+                      {
+                        "id": "uni",
+                        "type": "text",
+                        "label": "Uni",
+                        "snippets": [
+                          "hyvä",
+                          "heikentynyt",
+                          "herää hengenahdistukseen"
+                        ]
+                      },
+                      {
+                        "id": "potenssi",
+                        "type": "text",
+                        "label": "Potenssi",
+                        "snippets": [
+                          "ennallaan",
+                          "heikentynyt"
+                        ],
+                        "showIf": {
+                          "context": "potilas.sukupuoli",
+                          "equals": "mies"
+                        }
+                      },
+                      {
+                        "id": "toimintakyky",
+                        "type": "text",
+                        "label": "Toiminta- ja työkyky",
+                        "snippets": [
+                          "ennallaan",
+                          "heikentynyt"
+                        ]
+                      }
+                    ],
+                    "template": "[Ruokahalu: {ruokahalu}.] [Paino: {paino}.] [Suolen toiminta: {suoli}.] [Virtsaaminen: {virtsaaminen}.] [Uni: {uni}.] [Potenssi: {potenssi}.] [Toimintakyky: {toimintakyky}.]"
+                  }
+                ]
+              },
+              {
+                "as": "tutkimustulokset",
+                "title": "Tähänastiset tutkimustulokset",
+                "origin": {
+                  "id": "anamneesi.tutkimustulokset",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei tehty",
+                "pdf": {
+                  "style": "prose"
+                },
+                "blocks": [
+                  {
+                    "id": "ekg",
+                    "label": "EKG",
+                    "skipText": "EKG:tä ei ole otettu.",
+                    "hint": "Tulovaiheen ja kliinisesti merkittävä EKG. Liitä kopio paperiversioon.",
+                    "query": [
+                      {
+                        "id": "rytmi",
+                        "type": "choice",
+                        "label": "Rytmi",
+                        "options": [
+                          {
+                            "value": "sinus",
+                            "label": "Sinusrytmi"
+                          },
+                          {
+                            "value": "eteisvarina",
+                            "label": "Eteisvärinä"
+                          },
+                          {
+                            "value": "eteislepatus",
+                            "label": "Eteislepatus"
+                          },
+                          {
+                            "value": "tahdistin",
+                            "label": "Tahdistinrytmi"
+                          },
+                          {
+                            "value": "muu",
+                            "label": "Muu rytmi"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "syke",
+                        "type": "number",
+                        "label": "Syke",
+                        "unit": "/min",
+                        "range": [
+                          20,
+                          300
+                        ]
+                      },
+                      {
+                        "id": "akseli",
+                        "type": "choice",
+                        "label": "Akseli",
+                        "options": [
+                          {
+                            "value": "normaali",
+                            "label": "Normaali",
+                            "text": "normaali"
+                          },
+                          {
+                            "value": "vasen",
+                            "label": "Vasen",
+                            "text": "vasen"
+                          },
+                          {
+                            "value": "oikea",
+                            "label": "Oikea",
+                            "text": "oikea"
+                          }
+                        ]
+                      },
+                      {
+                        "id": "pq",
+                        "type": "number",
+                        "label": "PQ",
+                        "unit": "ms",
+                        "range": [
+                          40,
+                          500
+                        ]
+                      },
+                      {
+                        "id": "qrs",
+                        "type": "number",
+                        "label": "QRS",
+                        "unit": "ms",
+                        "range": [
+                          40,
+                          300
+                        ]
+                      },
+                      {
+                        "id": "qtc",
+                        "type": "number",
+                        "label": "QTc",
+                        "unit": "ms",
+                        "range": [
+                          200,
+                          700
+                        ]
+                      },
+                      {
+                        "id": "johtuminen",
+                        "type": "text",
+                        "label": "Johtumishäiriöt",
+                        "snippets": [
+                          "Ei johtumishäiriöitä"
+                        ]
+                      },
+                      {
+                        "id": "st",
+                        "type": "text",
+                        "label": "ST-T-muutokset",
+                        "snippets": [
+                          "Ei ST-T-muutoksia"
+                        ]
+                      },
+                      {
+                        "id": "muut",
+                        "type": "text",
+                        "label": "Muuta"
+                      }
+                    ],
+                    "template": "[{rytmi}][, syke {syke}/min][, akseli {akseli}][, PQ {pq|yksikkö}][, QRS {qrs|yksikkö}][, QTc {qtc|yksikkö}]. [{johtuminen}.] [{st}.] [{muut}.]"
+                  },
+                  {
+                    "id": "laboratorio",
+                    "label": "Laboratoriotulokset",
+                    "query": [
+                      {
+                        "id": "taulukko",
+                        "type": "table",
+                        "label": "Laboratoriotutkimukset",
+                        "repeat": true,
+                        "addLabel": "Lisää tutkimus",
+                        "columns": [
+                          {
+                            "id": "tutkimus",
+                            "label": "Tutkimus",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "tulos",
+                            "label": "Tulos",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "yksikko",
+                            "label": "Yksikkö",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "viite",
+                            "label": "Viiteväli",
+                            "answer": "text"
+                          },
+                          {
+                            "id": "ajankohta",
+                            "label": "Ajankohta",
+                            "answer": "text"
+                          }
+                        ],
+                        "suggestions": [
+                          {
+                            "id": "b_hb",
+                            "label": "B-Hb",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "B-Hb"
+                              },
+                              "yksikko": {
+                                "default": "g/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "b_leuk",
+                            "label": "B-Leuk",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "B-Leuk"
+                              },
+                              "yksikko": {
+                                "default": "E9/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "b_trom",
+                            "label": "B-Trom",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "B-Trom"
+                              },
+                              "yksikko": {
+                                "default": "E9/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "p_crp",
+                            "label": "P-CRP",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "P-CRP"
+                              },
+                              "yksikko": {
+                                "default": "mg/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "p_na",
+                            "label": "P-Na",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "P-Na"
+                              },
+                              "yksikko": {
+                                "default": "mmol/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "p_k",
+                            "label": "P-K",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "P-K"
+                              },
+                              "yksikko": {
+                                "default": "mmol/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "p_krea",
+                            "label": "P-Krea",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "P-Krea"
+                              },
+                              "yksikko": {
+                                "default": "µmol/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "p_gluk",
+                            "label": "P-Gluk",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "P-Gluk"
+                              },
+                              "yksikko": {
+                                "default": "mmol/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "p_tnt",
+                            "label": "P-TnT",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "P-TnT"
+                              },
+                              "yksikko": {
+                                "default": "ng/l"
+                              }
+                            }
+                          },
+                          {
+                            "id": "p_alat",
+                            "label": "P-ALAT",
+                            "cells": {
+                              "tutkimus": {
+                                "default": "P-ALAT"
+                              },
+                              "yksikko": {
+                                "default": "U/l"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "output": {
+                      "style": "table"
+                    }
+                  },
+                  {
+                    "id": "kuvantaminen",
+                    "label": "Kuvantamistulokset",
+                    "query": [
+                      {
+                        "id": "tutkimus",
+                        "type": "group",
+                        "label": "Kuvantamistutkimus",
+                        "fields": [
+                          {
+                            "id": "nimi",
+                            "type": "text",
+                            "label": "Tutkimus",
+                            "snippets": [
+                              "Thoraxröntgen",
+                              "Sydämen ultraäänitutkimus",
+                              "Vatsan TT",
+                              "Pään TT"
+                            ]
+                          },
+                          {
+                            "id": "ajankohta",
+                            "type": "text",
+                            "label": "Ajankohta",
+                            "snippets": [
+                              "tulopäivänä",
+                              "eilen"
+                            ]
+                          },
+                          {
+                            "id": "lausunto",
+                            "type": "text",
+                            "label": "Löydös",
+                            "multiline": true
+                          }
+                        ],
+                        "repeat": true,
+                        "addLabel": "Lisää tutkimus",
+                        "itemTemplate": "{nimi}[ {ajankohta}]: {lausunto}"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "as": "sairaalassa",
+                "title": "Sairaalassa",
+                "origin": {
+                  "id": "anamneesi.sairaalassa",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei kirjattu",
+                "pdf": {
+                  "style": "prose"
+                },
+                "blocks": [
+                  {
+                    "id": "hoidot",
+                    "label": "Aloitetut hoidot ja hoitomuutokset"
+                  },
+                  {
+                    "id": "hoitovaste",
+                    "label": "Hoitovaste"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "as": "nykytila",
+            "title": "Nykytila",
+            "description": "Tutkimusajankohta ja seitsemän statusosiota. Status merkitään ensin normaaliksi ja sen jälkeen muutetaan poikkeavat löydökset.",
+            "origin": {
+              "id": "nykytila",
+              "version": "1.0.0"
+            },
+            "skipLabel": "Ei tutkittu",
+            "pdf": {
+              "pageBreakBefore": true,
+              "style": "labelColumn"
+            },
+            "blocks": [
+              {
+                "id": "ajankohta",
+                "label": "Tutkittu",
+                "hideable": false,
+                "query": [
+                  {
+                    "id": "aika",
+                    "type": "datetime",
+                    "label": "Tutkimusajankohta",
+                    "precision": "minute",
+                    "defaultNow": true
+                  }
+                ],
+                "template": "{aika}"
+              }
+            ],
+            "sections": [
+              {
+                "as": "universalis",
+                "title": "Status universalis",
+                "origin": {
+                  "id": "status.universalis",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei tutkittu",
+                "layout": "status",
+                "variants": [
+                  {
+                    "id": "suppea",
+                    "label": "Suppea"
+                  },
+                  {
+                    "id": "laaja",
+                    "label": "Laaja"
+                  }
+                ],
+                "defaultVariant": "suppea",
+                "pdf": {
+                  "style": "twoColumn"
+                },
+                "blocks": [
+                  {
+                    "id": "yleistila",
+                    "label": "Yleistila",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Terveen vai sairaan näköinen, hyvä- vai huonokuntoinen, väri, kivuliaisuus, liikkuminen.",
+                    "snippets": [
+                      "Sairaan oloinen.",
+                      "Kivulias.",
+                      "Kalpea.",
+                      "Hengästyy puhuessa.",
+                      "Liikkuu tuettuna."
+                    ],
+                    "finding": {
+                      "normalText": "Yleistila hyvä, ei akuutisti sairaan oloinen."
+                    }
+                  },
+                  {
+                    "id": "mielentila",
+                    "label": "Psyykkinen tila",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Ulkoinen olemus, motoriikka ja mimiikka, puhe, mieliala, ahdistuneisuus, ajattelu, psykoottisuus ja kontakti. Tajunta, orientaatio ja muisti kirjataan App. nervosumiin.",
+                    "snippets": [
+                      "Levoton.",
+                      "Ahdistunut.",
+                      "Mieliala laskenut."
+                    ],
+                    "finding": {
+                      "normalText": "Siisti ja asiallinen, kontakti hyvä. Mieliala tasainen, ei ahdistuneisuutta. Ajattelu johdonmukaista, ei viitteitä psykoottisuudesta."
+                    }
+                  },
+                  {
+                    "id": "rakenne",
+                    "label": "Rakenne",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Ruumiinrakenne, rasvakudoksen jakautuminen, lihasmassa.",
+                    "snippets": [
+                      "Ylipainoinen, rasvakudos jakautunut keskivartaloon.",
+                      "Hoikka.",
+                      "Kakektinen."
+                    ],
+                    "finding": {
+                      "normalText": "Rakenne normaali, ravitsemustila hyvä."
+                    }
+                  },
+                  {
+                    "id": "mittaukset",
+                    "label": "Mittaukset",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "query": [
+                      {
+                        "id": "pituus",
+                        "type": "number",
+                        "label": "Pituus",
+                        "unit": "cm",
+                        "range": [
+                          40,
+                          230
+                        ]
+                      },
+                      {
+                        "id": "paino",
+                        "type": "number",
+                        "label": "Paino",
+                        "unit": "kg",
+                        "range": [
+                          1,
+                          350
+                        ],
+                        "decimals": 1
+                      },
+                      {
+                        "id": "bmi",
+                        "type": "calculator",
+                        "label": "BMI",
+                        "calculator": "bmi@1",
+                        "inputs": {
+                          "height_cm": {
+                            "live": "pituus"
+                          },
+                          "weight_kg": {
+                            "live": "paino"
+                          }
+                        }
+                      },
+                      {
+                        "id": "vyotaro",
+                        "type": "number",
+                        "label": "Vyötärönympärys",
+                        "unit": "cm",
+                        "range": [
+                          30,
+                          250
+                        ]
+                      },
+                      {
+                        "id": "lampo",
+                        "type": "number",
+                        "label": "Lämpö",
+                        "unit": "°C",
+                        "range": [
+                          30,
+                          43
+                        ],
+                        "decimals": 1
+                      }
+                    ],
+                    "template": "[Pituus {pituus|yksikkö}][, paino {paino|yksikkö}][, BMI {bmi|yksikkö}][, vyötärönympärys {vyotaro|yksikkö}]. [Lämpö {lampo|yksikkö}.]"
+                  },
+                  {
+                    "id": "iho",
+                    "label": "Iho",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Lämpö, kosteus, kimmoisuus, väri (kalpeus, keltaisuus, syanoosi), pigmentaatio, ihottumat, arvet ja striat, verenpurkaumat. Ihottumasta sijainti, ryhmitys ja ihomuutosten laatu.",
+                    "finding": {
+                      "normalText": "Iho lämmin, kostea ja kimmoisa, väri normaali. Ei ihottumia, pigmenttimuutoksia, arpia eikä verenpurkaumia.",
+                      "subfindings": [
+                        {
+                          "id": "vari",
+                          "label": "Väri",
+                          "normalText": "Ihon väri normaali, ei kalpeutta eikä keltaisuutta.",
+                          "snippets": [
+                            "Iho kalpea.",
+                            "Iho ikterinen.",
+                            "Perifeeristä syanoosia."
+                          ]
+                        },
+                        {
+                          "id": "kosteus",
+                          "label": "Lämpö, kosteus ja kimmoisuus",
+                          "normalText": "Iho lämmin, kostea ja kimmoisa.",
+                          "snippets": [
+                            "Iho viileä ja kuiva.",
+                            "Iho kuuma ja kostea.",
+                            "Ihon kimmoisuus heikentynyt."
+                          ]
+                        },
+                        {
+                          "id": "ihottumat",
+                          "label": "Ihottumat ja pigmentaatiot",
+                          "normalText": "Ei ihottumia eikä pigmenttimuutoksia."
+                        },
+                        {
+                          "id": "arvet",
+                          "label": "Arvet ja striat",
+                          "normalText": "Ei arpia eikä strioja.",
+                          "snippets": [
+                            "Vanha leikkausarpi oikeassa alavatsassa."
+                          ]
+                        },
+                        {
+                          "id": "verenpurkaumat",
+                          "label": "Verenpurkaumat",
+                          "normalText": "Ei verenpurkaumia.",
+                          "snippets": [
+                            "Kyynärvarsissa mustelmia."
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "karvoitus",
+                    "label": "Karvoitus",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Jakautuminen ja määrä: miehillä parran-, kainalo- ja häpykarvoituksen niukkuus, naisilla liikakarvoitus.",
+                    "finding": {
+                      "normalText": "Karvoitus normaali ja normaalisti jakautunut."
+                    }
+                  },
+                  {
+                    "id": "kynnet",
+                    "label": "Kynnet",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Paksuuntuminen, hauraus, värimuutokset, uurteet, kynsivallit, kellonlasikynnet.",
+                    "snippets": [
+                      "Kellonlasikynnet.",
+                      "Kynnet tupakan värjäämät."
+                    ],
+                    "finding": {
+                      "normalText": "Kynnet ja kynsivallit siistit, ei kellonlasikynsiä."
+                    }
+                  },
+                  {
+                    "id": "limakalvot",
+                    "label": "Limakalvot",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "snippets": [
+                      "Limakalvot kuivat.",
+                      "Limakalvot kalpeat.",
+                      "Sentraalista syanoosia."
+                    ],
+                    "finding": {
+                      "normalText": "Limakalvot kosteat ja normaalin väriset."
+                    }
+                  },
+                  {
+                    "id": "silmat",
+                    "label": "Silmät",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Eksoftalmus tai enoftalmus, luomiraot ja luomien asento (ptoosi), luomispasmi ja luomiviive, luomiturvotus, verestys, skleerojen keltaisuus. Pupillat ja silmien liikkeet kirjataan aivohermoihin.",
+                    "finding": {
+                      "normalText": "Silmät symmetrisesti silmäkuopissa, luomiraot symmetriset, ei luomispasmia eikä luomiturvotusta. Sidekalvot ja skleerat siistit."
+                    }
+                  },
+                  {
+                    "id": "kilpirauhanen",
+                    "label": "Kilpirauhanen",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Koko, kiinteys (pehmeä, kiinteä, kova), pinta ja kyhmyt, aristus, liikkuvuus nieltäessä, suhinat.",
+                    "finding": {
+                      "normalText": "Kilpirauhanen ei ole suurentunut, pehmeä ja sileä, ei kyhmyjä eikä aristusta. Liikkuu nieltäessä."
+                    }
+                  },
+                  {
+                    "id": "imusolmukkeet",
+                    "label": "Imusolmukkeet",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Alueet: kaula, niska, soliskuopat, kainalot, kyynärtaipeet, nivuset. Suurentuneesta: sijainti, lukumäärä, suurin halkaisija, kiinteys (pehmeä, kumimainen, kova), liikkuvuus, aristus, yhteensulautuminen. Alle 1 cm:n pehmeät solmut kaulalla ja nivusissa ovat tavallisia.",
+                    "finding": {
+                      "normalText": "Ei suurentuneita imusolmukkeita kaulalla, niskassa, soliskuopissa, kainaloissa eikä nivusissa."
+                    }
+                  },
+                  {
+                    "id": "rintarauhaset",
+                    "label": "Rintarauhaset",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Tarkastelu: kokoero, epäsymmetria, nännien vetäytyminen, ihomuutokset, appelsiini-iho. Tunnustelu istuen ja makuulla sekä kainalon ja soliskuopan imusolmukkeet. Löydöksestä neljännes, koko ja etäisyys nännistä senttimetreinä.",
+                    "skipText": "Rintarauhasia ei tutkittu.",
+                    "snippets": [
+                      "Oikean rinnan ylälateraalisessa neljänneksessä 2 cm:n kova, aristamaton kyhmy 4 cm nännistä."
+                    ],
+                    "finding": {
+                      "normalText": "Rinnat symmetriset, ei ihon tai nännien vetäytymistä eikä ihomuutoksia. Ei tunnusteltavia kyhmyjä."
+                    }
+                  },
+                  {
+                    "id": "turvotukset",
+                    "label": "Turvotukset",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Yläraajat, alaraajat, kuoppautuva vai kuoppautumaton.",
+                    "snippets": [
+                      "Nilkoissa kuoppautuvaa turvotusta molemmin puolin.",
+                      "Säärissä kuoppautumatonta turvotusta."
+                    ],
+                    "finding": {
+                      "normalText": "Ei turvotuksia ylä- eikä alaraajoissa."
+                    }
+                  },
+                  {
+                    "id": "jalat",
+                    "label": "Jalat",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Asentomuutokset, kovettumat, haavaumat, varpaanvälit. Värinätunto kirjataan App. nervosumin tuntoaistiin.",
+                    "finding": {
+                      "normalText": "Jalkaterissä ei asentovirheitä, kovettumia eikä haavaumia, varpaanvälit siistit."
+                    }
+                  }
+                ]
+              },
+              {
+                "as": "nervosum",
+                "title": "App. nervosum",
+                "origin": {
+                  "id": "status.app-nervosum",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei tutkittu",
+                "layout": "status",
+                "variants": [
+                  {
+                    "id": "suppea",
+                    "label": "Suppea"
+                  },
+                  {
+                    "id": "laaja",
+                    "label": "Laaja"
+                  }
+                ],
+                "defaultVariant": "suppea",
+                "pdf": {
+                  "style": "twoColumn"
+                },
+                "blocks": [
+                  {
+                    "id": "tajunta",
+                    "label": "Tajunta ja orientaatio",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "skipText": "Orientaatiota ei tutkittu.",
+                    "snippets": [
+                      "Desorientoitunut aikaan.",
+                      "Uninen mutta herätettävissä."
+                    ],
+                    "finding": {
+                      "normalText": "Tajunta normaali, orientoitunut aikaan, paikkaan ja henkilöön."
+                    }
+                  },
+                  {
+                    "id": "puhe",
+                    "label": "Puhe",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Sujuvuus, ymmärrettävyys, sananlöytäminen (dysfasia), artikulaatio (dysartria).",
+                    "snippets": [
+                      "Puhe dysartrista.",
+                      "Sananlöytämisvaikeutta."
+                    ],
+                    "finding": {
+                      "normalText": "Puhe sujuvaa ja ymmärrettävää, ei dysfasiaa eikä dysartriaa."
+                    }
+                  },
+                  {
+                    "id": "muisti",
+                    "label": "Muisti",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "finding": {
+                      "normalText": "Muisti ja ajatuksenjuoksu keskustelun perusteella normaalit."
+                    }
+                  },
+                  {
+                    "id": "aivohermot",
+                    "label": "Aivohermot",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Seulontaan riittävät silmät, kasvot ja puhe: pupillat (koko, symmetria, valo- ja konvergenssireaktio), näkökentät sormiperimetrialla, silmien liikkeet ja nystagmus, kasvojen tunto (V) ja liikkeet (VII), kuulo (VIII), kitapurje ja nielu (IX–X), kieli (XII).",
+                    "finding": {
+                      "normalText": "Pupillat yhtä suuret ja reagoivat normaalisti, silmien liikkeet vapaat, ei nystagmusta. Kasvojen tunto ja liikkeet symmetriset, kuulo karkeasti normaali, kieli keskellä.",
+                      "subfindings": [
+                        {
+                          "id": "pupillat",
+                          "label": "Pupillat",
+                          "normalText": "Pupillat yhtä suuret, valo- ja konvergenssireaktiot normaalit."
+                        },
+                        {
+                          "id": "silmanliikkeet",
+                          "label": "Silmien liikkeet",
+                          "normalText": "Silmien liikkeet vapaat, ei nystagmusta."
+                        },
+                        {
+                          "id": "kasvot",
+                          "label": "Kasvot",
+                          "normalText": "Kasvojen tunto ja liikkeet symmetriset."
+                        },
+                        {
+                          "id": "kuulo",
+                          "label": "Kuulo",
+                          "variants": [
+                            "laaja"
+                          ],
+                          "normalText": "Kuulo karkeasti normaali."
+                        },
+                        {
+                          "id": "nielu_kieli",
+                          "label": "Nielu ja kieli",
+                          "variants": [
+                            "laaja"
+                          ],
+                          "normalText": "Kitapurje nousee symmetrisesti, kieli keskellä."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "silmanpohjat",
+                    "label": "Silmänpohjat",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Näköhermon pää (papilla), verisuonet ja laskimosykintä, vuodot, eksudaatit.",
+                    "skipText": "Silmänpohjia ei tutkittu.",
+                    "finding": {
+                      "normalText": "Papillat tarkkarajaiset, ei vuotoja eikä eksudaatteja."
+                    }
+                  },
+                  {
+                    "id": "motoriikka",
+                    "label": "Motoriikka ja lihasvoima",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Lihasmassa, atrofiat ja faskikulaatiot; peruskoe (yläraajat suorina eteen kämmenet ylöspäin silmät kiinni 20–30 s); puristusvoima; kanta- ja varvaskävely; kyykistyminen; lihastonus (spastisiteetti, rigiditeetti, hypotonia).",
+                    "snippets": [
+                      "Peruskokeessa vasen yläraaja pronatoituu ja laskee.",
+                      "Vasemman käden puristusvoima heikentynyt."
+                    ],
+                    "finding": {
+                      "normalText": "Ei atrofioita eikä faskikulaatioita. Peruskoe normaali, puristusvoimat symmetriset, kanta- ja varvaskävely sekä kyykistyminen onnistuvat. Lihastonus normaali."
+                    }
+                  },
+                  {
+                    "id": "vapina",
+                    "label": "Vapina ja pakkoliikkeet",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "finding": {
+                      "normalText": "Ei vapinaa eikä pakkoliikkeitä."
+                    }
+                  },
+                  {
+                    "id": "koordinaatio",
+                    "label": "Koordinaatio",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Sormi–nenäpää- ja kantapää–polvikokeet, diadokokineesi, Romberg.",
+                    "finding": {
+                      "normalText": "Sormi–nenäpää- ja kantapää–polvikokeet sekä diadokokineesi sujuvat, Romberg negatiivinen."
+                    }
+                  },
+                  {
+                    "id": "refleksit",
+                    "label": "Refleksit",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "finding": {
+                      "normalText": "Jänneheijasteet normaalit ja symmetriset, Babinski negatiivinen molemmin puolin.",
+                      "normalAnswers": {
+                        "taulukko": {
+                          "biceps": {
+                            "oikea": "+",
+                            "vasen": "+"
+                          },
+                          "triceps": {
+                            "oikea": "+",
+                            "vasen": "+"
+                          },
+                          "patella": {
+                            "oikea": "+",
+                            "vasen": "+"
+                          },
+                          "akilles": {
+                            "oikea": "+",
+                            "vasen": "+"
+                          },
+                          "babinski": {
+                            "oikea": "negatiivinen",
+                            "vasen": "negatiivinen"
+                          }
+                        }
+                      }
+                    },
+                    "query": [
+                      {
+                        "id": "taulukko",
+                        "type": "table",
+                        "label": "Jänneheijasteet",
+                        "columns": [
+                          {
+                            "id": "oikea",
+                            "label": "Oikea",
+                            "answer": "choice",
+                            "options": [
+                              "0",
+                              "heikko",
+                              "+",
+                              "++",
+                              "klonus"
+                            ]
+                          },
+                          {
+                            "id": "vasen",
+                            "label": "Vasen",
+                            "answer": "choice",
+                            "options": [
+                              "0",
+                              "heikko",
+                              "+",
+                              "++",
+                              "klonus"
+                            ]
+                          }
+                        ],
+                        "rows": [
+                          {
+                            "id": "biceps",
+                            "label": "Biceps"
+                          },
+                          {
+                            "id": "triceps",
+                            "label": "Triceps"
+                          },
+                          {
+                            "id": "patella",
+                            "label": "Patella"
+                          },
+                          {
+                            "id": "akilles",
+                            "label": "Akilles"
+                          },
+                          {
+                            "id": "babinski",
+                            "label": "Babinski",
+                            "options": [
+                              "negatiivinen",
+                              "positiivinen"
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "output": {
+                      "style": "table"
+                    }
+                  },
+                  {
+                    "id": "meningeaaliset",
+                    "label": "Niskajäykkyys ja ärsytyskokeet",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "snippets": [
+                      "Niskajäykkyys.",
+                      "Lasègue positiivinen oikealla.",
+                      "Kernig positiivinen."
+                    ],
+                    "finding": {
+                      "normalText": "Ei niskajäykkyyttä, Lasègue ja Kernig negatiiviset."
+                    }
+                  },
+                  {
+                    "id": "tunto",
+                    "label": "Tuntoaisti",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Kosketus- ja terävätunto sekä värinä- ja asentotunto raajoissa. Puolierot, tuntoraja vartalolla, dermatomi, ääreishermon alue, sukka–hansikasjakauma.",
+                    "snippets": [
+                      "Sukkamainen tuntoalue molemmissa alaraajoissa.",
+                      "Värinätunto heikentynyt molempien isovarpaiden kohdalla."
+                    ],
+                    "finding": {
+                      "normalText": "Kosketus- ja terävätunto symmetriset, värinä- ja asentotunto säilyneet alaraajojen kärkiosissa."
+                    }
+                  },
+                  {
+                    "id": "kavely",
+                    "label": "Kävely ja liikkuminen",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Tasapaino, symmetria, askelpituus, raideleveys, myötäliikkeet, viivakävely.",
+                    "snippets": [
+                      "Kävely leveäraiteista.",
+                      "Liikkuu rollaattorin kanssa."
+                    ],
+                    "finding": {
+                      "normalText": "Kävely symmetristä, myötäliikkeet normaalit, viivakävely onnistuu. Liikkuu ilman apuvälineitä."
+                    }
+                  }
+                ]
+              },
+              {
+                "as": "locomotorius",
+                "title": "App. locomotorius",
+                "origin": {
+                  "id": "status.app-locomotorius",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei tutkittu",
+                "layout": "status",
+                "pdf": {
+                  "style": "labelColumn"
+                },
+                "blocks": [
+                  {
+                    "id": "toiminnallinen",
+                    "label": "Toiminnallinen tutkimus",
+                    "hint": "Ryhti, apuvälineet, raajojen pituuserot; kädet yli vaakatason, kyynärpäiden ojennus, ranteiden taivutus, nyrkit kiinni ja auki, polvien ojennus. Kanta- ja varvaskävely sekä kyykistyminen kirjataan App. nervosumiin.",
+                    "finding": {
+                      "normalText": "Ryhti normaali, raajat symmetriset. Kädet nousevat yli vaakatason, kyynärpäät ja polvet ojentuvat, nyrkit puristuvat ja aukeavat."
+                    }
+                  },
+                  {
+                    "id": "selkaranka",
+                    "label": "Selkäranka",
+                    "hint": "Kaaret ja symmetria (kyfoosi, lordoosi, skolioosi), koputusarkuus, taivutukset ja kierrot, Schoberin koe (normaalisti yli 5 cm).",
+                    "finding": {
+                      "normalText": "Selän kaaret normaalit ja symmetriset, ei koputusarkuutta, liikkuvuus normaali."
+                    }
+                  },
+                  {
+                    "id": "luusto",
+                    "label": "Luusto",
+                    "hint": "Deformiteetit, murtumien jälkitilat.",
+                    "finding": {
+                      "normalText": "Ei luuston epämuodostumia."
+                    }
+                  },
+                  {
+                    "id": "lihakset",
+                    "label": "Lihakset",
+                    "hint": "Koko ja symmetria (tarvittaessa ympärysmitat), atrofiat, tunnusteluarkuus.",
+                    "finding": {
+                      "normalText": "Lihakset symmetriset, ei atrofioita eikä tunnusteluarkuutta."
+                    }
+                  },
+                  {
+                    "id": "janteet",
+                    "label": "Jänteet ja limapussit",
+                    "finding": {
+                      "normalText": "Jänteissä ja limapusseissa ei turvotusta, punoitusta eikä aristusta."
+                    }
+                  },
+                  {
+                    "id": "nivelet",
+                    "label": "Nivelet",
+                    "hint": "Liikelaajuus, tunnusteluarkuus, turvotus (neste vai paksuuntunut nivelkalvo), vakaus ja virheasennot, rutina. Reumapotilaasta tehdään erillinen nivelstatus.",
+                    "finding": {
+                      "normalText": "Nivelissä ei turvotusta, aristusta eikä virheasentoja, liikelaajuudet normaalit."
+                    }
+                  }
+                ]
+              },
+              {
+                "as": "circulatorius",
+                "title": "App. circulatorius",
+                "origin": {
+                  "id": "status.app-circulatorius",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei tutkittu",
+                "layout": "status",
+                "variants": [
+                  {
+                    "id": "suppea",
+                    "label": "Suppea"
+                  },
+                  {
+                    "id": "laaja",
+                    "label": "Laaja"
+                  }
+                ],
+                "defaultVariant": "suppea",
+                "pdf": {
+                  "style": "twoColumn"
+                },
+                "blocks": [
+                  {
+                    "id": "pulssi",
+                    "label": "Pulssi",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Radialispulssi vähintään 15 s, epäsäännöllinen 60 s. Pulssivajaus = sydämestä kuunneltu syke miinus radialispulssi.",
+                    "query": [
+                      {
+                        "id": "syke",
+                        "type": "number",
+                        "label": "Syke",
+                        "unit": "/min",
+                        "range": [
+                          20,
+                          250
+                        ]
+                      },
+                      {
+                        "id": "rytmi",
+                        "type": "choice",
+                        "label": "Rytmi",
+                        "options": [
+                          {
+                            "value": "saannollinen",
+                            "label": "Säännöllinen",
+                            "text": "säännöllinen"
+                          },
+                          {
+                            "value": "epasaannollinen",
+                            "label": "Epäsäännöllinen",
+                            "text": "epäsäännöllinen"
+                          },
+                          {
+                            "value": "lisalyonnit",
+                            "label": "Lisälyöntejä",
+                            "text": "lisälyöntejä"
+                          }
+                        ],
+                        "ui": {
+                          "widget": "segmented"
+                        }
+                      },
+                      {
+                        "id": "laatu",
+                        "type": "text",
+                        "label": "Laatu",
+                        "snippets": [
+                          "hyvin täyttyvä",
+                          "heikosti täyttyvä"
+                        ]
+                      },
+                      {
+                        "id": "vajaus",
+                        "type": "number",
+                        "label": "Pulssivajaus",
+                        "unit": "/min",
+                        "range": [
+                          0,
+                          150
+                        ],
+                        "variants": [
+                          "laaja"
+                        ]
+                      }
+                    ],
+                    "template": "[Syke {syke}/min][, {rytmi}][, {laatu}]. [Pulssivajaus {vajaus}/min.]"
+                  },
+                  {
+                    "id": "verenpaine",
+                    "label": "Verenpaine",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Oikeasta olkavarresta istuen tai maaten, kahdesti. Uudelta potilaalta molemmista käsivarsista. Seisten, jos ortostaattisia oireita.",
+                    "query": [
+                      {
+                        "id": "asento",
+                        "type": "choice",
+                        "label": "Asento",
+                        "options": [
+                          {
+                            "value": "istuen",
+                            "label": "Istuen",
+                            "text": "istuen"
+                          },
+                          {
+                            "value": "maaten",
+                            "label": "Maaten",
+                            "text": "maaten"
+                          }
+                        ],
+                        "ui": {
+                          "widget": "segmented"
+                        }
+                      },
+                      {
+                        "id": "oikea",
+                        "type": "number",
+                        "label": "Oikea olkavarsi",
+                        "unit": "mmHg",
+                        "range": [
+                          [
+                            40,
+                            300
+                          ],
+                          [
+                            20,
+                            200
+                          ]
+                        ],
+                        "pair": true
+                      },
+                      {
+                        "id": "vasen",
+                        "type": "number",
+                        "label": "Vasen olkavarsi",
+                        "unit": "mmHg",
+                        "range": [
+                          [
+                            40,
+                            300
+                          ],
+                          [
+                            20,
+                            200
+                          ]
+                        ],
+                        "pair": true
+                      },
+                      {
+                        "id": "seisten",
+                        "type": "number",
+                        "label": "Seisten",
+                        "unit": "mmHg",
+                        "range": [
+                          [
+                            40,
+                            300
+                          ],
+                          [
+                            20,
+                            200
+                          ]
+                        ],
+                        "pair": true,
+                        "hint": "Ortostaattinen koe: 1–3 min seisomaan nousun jälkeen",
+                        "variants": [
+                          "laaja"
+                        ]
+                      }
+                    ],
+                    "template": "[RR oikealta {oikea|yksikkö}][, vasemmalta {vasen|yksikkö}][ {asento}]. [Seisten {seisten|yksikkö}.]"
+                  },
+                  {
+                    "id": "kaulavaltimopulssi",
+                    "label": "Kaulavaltimon pulssiaalto",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "snippets": [
+                      "Pulssiaalto hitaasti nouseva ja pienentynyt."
+                    ],
+                    "finding": {
+                      "normalText": "Kaulavaltimon pulssiaalto normaali."
+                    },
+                    "variants": [
+                      "laaja"
+                    ]
+                  },
+                  {
+                    "id": "kaulalaskimot",
+                    "label": "Kaulalaskimot",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Laskimopulsaation huippu rintalastan kulmasta 30–45 asteen kulmassa, normaalisti enintään 3 cm. Hepatojugulaarinen refluksi.",
+                    "snippets": [
+                      "Kaulalaskimot täyttyneet 6 cm rintalastan kulman yläpuolelle."
+                    ],
+                    "finding": {
+                      "normalText": "Kaulalaskimopaine ei ole koholla, hepatojugulaarinen refluksi negatiivinen."
+                    },
+                    "variants": [
+                      "laaja"
+                    ]
+                  },
+                  {
+                    "id": "sydan_palpaatio",
+                    "label": "Sydämen palpaatio",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Selinmakuulla 30–40 asteen kohoasennossa. Kärkisysäyksestä paikka (normaalisti 5. vasen kylkiluuväli keskisolisviivassa tai hieman mediaalisesti), koko (noin 2–3 cm), voimakkuus ja kesto. Oikean kammion pulsaatio, trilli, paradoksaalinen kärkisysäys.",
+                    "snippets": [
+                      "Kärkisysäys siirtynyt lateraalisesti, laaja-alainen ja pitkäkestoinen.",
+                      "Kärkisysäys ei tunnu."
+                    ],
+                    "finding": {
+                      "normalText": "Kärkisysäys 5. vasemmassa kylkiluuvälissä keskisolisviivassa, normaalikokoinen ja lyhytkestoinen. Ei oikean kammion pulsaatiota eikä trilliä."
+                    },
+                    "variants": [
+                      "laaja"
+                    ]
+                  },
+                  {
+                    "id": "sydan_auskultaatio",
+                    "label": "Sydämen auskultaatio",
+                    "pdf": {
+                      "column": "right"
+                    },
+                    "hint": "Kuuntele ainakin kärjestä, rintalastan vasemmasta reunasta 4. ja 2. kylkiluuvälistä sekä oikeasta reunasta 2. kylkiluuvälistä; tarvittaessa vasemmalla kyljellä, istuen ja selästä. Kierrokset: S1 ja S2 (S2:n jakautuminen), S3, S4 ja lisä-äänet (ejektioääni, klikki, avautumisääni), systoliset ja diastoliset sivuäänet. Sivuäänestä ajoitus ja muoto, taajuus, voimakkuus (gradus 1–6), punctum maximum ja johtumisalue. Trilliä ei käytetä voimakkuuden arviointiin.",
+                    "query": [
+                      {
+                        "id": "kuva",
+                        "type": "figure",
+                        "figure": "thorax",
+                        "label": "Kuva",
+                        "hint": "Merkitse kuvaan sydänäänten kuuluvuusalueet ja sivuäänen johtumissuunta."
+                      }
+                    ],
+                    "finding": {
+                      "normalText": "Rytmi säännöllinen, sydänäänet normaalit, ei lisä- eikä sivuääniä.",
+                      "subfindings": [
+                        {
+                          "id": "rytmi",
+                          "label": "Rytmi",
+                          "normalText": "Rytmi säännöllinen.",
+                          "snippets": [
+                            "Rytmi epäsäännöllinen."
+                          ]
+                        },
+                        {
+                          "id": "aanet",
+                          "label": "Sydänäänet",
+                          "normalText": "S1 ja S2 normaalit.",
+                          "snippets": [
+                            "S2A korostunut."
+                          ]
+                        },
+                        {
+                          "id": "lisaaanet",
+                          "label": "Lisä-äänet",
+                          "normalText": "Ei S3:a, S4:ää eikä muita lisä-ääniä.",
+                          "snippets": [
+                            "S4 kuuluu kärjessä.",
+                            "S3 kuuluu kärjessä vasemmalla kyljellä."
+                          ],
+                          "variants": [
+                            "laaja"
+                          ]
+                        },
+                        {
+                          "id": "sivuaanet",
+                          "label": "Sivuäänet",
+                          "normalText": "Ei systolisia eikä diastolisia sivuääniä.",
+                          "snippets": [
+                            "Ejektiotyyppinen, karhea systolinen sivuääni gradus 3, punctum maximum aorttaläpän kuuntelualueella, johtuu kaulalle.",
+                            "Pansystolinen puhaltava sivuääni gradus 2 kärjessä, johtuu kainaloon."
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "valtimot",
+                    "label": "Valtimot",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Palpaatio ja auskultaatio molemmin puolin. Aorta abdominalis palpoidaan ja kuunnellaan keskiviivasta.",
+                    "finding": {
+                      "normalText": "Valtimopulssit tuntuvat symmetrisesti, ei suhinoita kaulavaltimoiden, vatsa-aortan eikä reisivaltimoiden päällä.",
+                      "normalAnswers": {
+                        "taulukko": {
+                          "carotis": {
+                            "palp_o": "tuntuu",
+                            "palp_v": "tuntuu",
+                            "suh_o": "ei",
+                            "suh_v": "ei"
+                          },
+                          "radialis": {
+                            "palp_o": "tuntuu",
+                            "palp_v": "tuntuu"
+                          },
+                          "aorta": {
+                            "suh_o": "ei"
+                          },
+                          "femoralis": {
+                            "palp_o": "tuntuu",
+                            "palp_v": "tuntuu",
+                            "suh_o": "ei",
+                            "suh_v": "ei"
+                          },
+                          "poplitea": {
+                            "palp_o": "tuntuu",
+                            "palp_v": "tuntuu"
+                          },
+                          "tibialis_post": {
+                            "palp_o": "tuntuu",
+                            "palp_v": "tuntuu"
+                          },
+                          "dorsalis_pedis": {
+                            "palp_o": "tuntuu",
+                            "palp_v": "tuntuu"
+                          }
+                        }
+                      }
+                    },
+                    "query": [
+                      {
+                        "id": "taulukko",
+                        "type": "table",
+                        "label": "Valtimot",
+                        "columns": [
+                          {
+                            "id": "palp_o",
+                            "label": "Oikea",
+                            "answer": "choice",
+                            "options": [
+                              "tuntuu",
+                              "heikko",
+                              "ei tunnu"
+                            ]
+                          },
+                          {
+                            "id": "palp_v",
+                            "label": "Vasen",
+                            "answer": "choice",
+                            "options": [
+                              "tuntuu",
+                              "heikko",
+                              "ei tunnu"
+                            ]
+                          },
+                          {
+                            "id": "suh_o",
+                            "label": "Oikea",
+                            "answer": "choice",
+                            "options": [
+                              "ei",
+                              "kyllä"
+                            ]
+                          },
+                          {
+                            "id": "suh_v",
+                            "label": "Vasen",
+                            "answer": "choice",
+                            "options": [
+                              "ei",
+                              "kyllä"
+                            ]
+                          }
+                        ],
+                        "columnGroups": [
+                          {
+                            "label": "Palpaatio",
+                            "columns": [
+                              "palp_o",
+                              "palp_v"
+                            ]
+                          },
+                          {
+                            "label": "Suhina",
+                            "columns": [
+                              "suh_o",
+                              "suh_v"
+                            ]
+                          }
+                        ],
+                        "rows": [
+                          {
+                            "id": "carotis",
+                            "label": "A. carotis"
+                          },
+                          {
+                            "id": "radialis",
+                            "label": "A. radialis",
+                            "cells": {
+                              "suh_o": {
+                                "disabled": true
+                              },
+                              "suh_v": {
+                                "disabled": true
+                              }
+                            }
+                          },
+                          {
+                            "id": "aorta",
+                            "label": "Aorta abdominalis",
+                            "cells": {
+                              "palp_v": {
+                                "disabled": true
+                              },
+                              "suh_v": {
+                                "disabled": true
+                              }
+                            }
+                          },
+                          {
+                            "id": "femoralis",
+                            "label": "A. femoralis"
+                          },
+                          {
+                            "id": "poplitea",
+                            "label": "A. poplitea",
+                            "cells": {
+                              "suh_o": {
+                                "disabled": true
+                              },
+                              "suh_v": {
+                                "disabled": true
+                              }
+                            }
+                          },
+                          {
+                            "id": "tibialis_post",
+                            "label": "A. tibialis posterior",
+                            "cells": {
+                              "suh_o": {
+                                "disabled": true
+                              },
+                              "suh_v": {
+                                "disabled": true
+                              }
+                            }
+                          },
+                          {
+                            "id": "dorsalis_pedis",
+                            "label": "A. dorsalis pedis",
+                            "cells": {
+                              "suh_o": {
+                                "disabled": true
+                              },
+                              "suh_v": {
+                                "disabled": true
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "output": {
+                      "style": "table"
+                    },
+                    "variants": [
+                      "laaja"
+                    ]
+                  },
+                  {
+                    "id": "laskimot",
+                    "label": "Laskimot",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "hint": "Alaraajat tarkastellaan seisten: teleangiektasiat, suonikohjut, turvotus, ihomuutokset (pigmentaatio, ekseema, lipodermatoskleroosi), haavaumat (CEAP C0–C6). Lisäksi kaulan ja vartalon laskimot.",
+                    "snippets": [
+                      "Vasemmassa sääressä suonikohjuja, ei turvotusta eikä ihomuutoksia."
+                    ],
+                    "finding": {
+                      "normalText": "Ei suonikohjuja, teleangiektasioita eikä laskimoperäisiä ihomuutoksia."
+                    },
+                    "variants": [
+                      "laaja"
+                    ]
+                  },
+                  {
+                    "id": "perifeerinen_kierto",
+                    "label": "Perifeerinen verenkierto",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "variants": [
+                      "laaja"
+                    ],
+                    "hint": "Raajojen lämpö ja väri, kapillaaritäyttöaika kämmenessä tai sormenpäässä (normaalisti alle 2 s) ja ihon marmoroituminen.",
+                    "snippets": [
+                      "Raajat kylmät ja marmoroituneet, kapillaaritäyttöaika yli 3 sekuntia."
+                    ],
+                    "finding": {
+                      "normalText": "Raajat lämpimät ja hyvin perfusoituneet, kapillaaritäyttöaika alle 2 sekuntia."
+                    }
+                  },
+                  {
+                    "id": "ereisturvotus",
+                    "label": "Ääreisturvotus",
+                    "pdf": {
+                      "column": "left"
+                    },
+                    "variants": [
+                      "laaja"
+                    ],
+                    "hint": "Alaraajat, nilkat ja ristiluun alue. Painuva (kuoppa) vai ei-painuva turvotus, symmetria ja ulottuvuus.",
+                    "snippets": [
+                      "Painuvaa turvotusta molemmissa nilkoissa ja säärissä."
+                    ],
+                    "finding": {
+                      "normalText": "Ei ääreisturvotusta."
+                    }
+                  }
+                ]
+              },
+              {
+                "as": "respiratorius",
+                "title": "App. respiratorius",
+                "origin": {
+                  "id": "status.app-respiratorius",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei tutkittu",
+                "layout": "status",
+                "variants": [
+                  {
+                    "id": "suppea",
+                    "label": "Suppea"
+                  },
+                  {
+                    "id": "laaja",
+                    "label": "Laaja"
+                  }
+                ],
+                "defaultVariant": "suppea",
+                "pdf": {
+                  "style": "labelColumn"
+                },
+                "blocks": [
+                  {
+                    "id": "hengitys",
+                    "label": "Hengitystiheys ja saturaatio",
+                    "query": [
+                      {
+                        "id": "tiheys",
+                        "type": "number",
+                        "label": "Hengitystiheys",
+                        "unit": "/min",
+                        "range": [
+                          4,
+                          60
+                        ]
+                      },
+                      {
+                        "id": "spo2",
+                        "type": "number",
+                        "label": "Happisaturaatio (SpO₂)",
+                        "unit": "%",
+                        "range": [
+                          50,
+                          100
+                        ]
+                      },
+                      {
+                        "id": "lisahappi",
+                        "type": "text",
+                        "label": "Lisähappi",
+                        "snippets": [
+                          "huoneilmalla",
+                          "2 l/min lisähapella"
+                        ]
+                      }
+                    ],
+                    "template": "[Hengitystiheys {tiheys}/min.] [SpO₂ {spo2|yksikkö}][ {lisahappi}]."
+                  },
+                  {
+                    "id": "hengenahdistus",
+                    "label": "Hengenahdistus",
+                    "hint": "Puhuuko lauseita vai sanoja, apulihasten käyttö, asento, huulihengitys, hengitystyyppi.",
+                    "finding": {
+                      "normalText": "Ei hengenahdistusta levossa, puhuu kokonaisia lauseita, ei apulihasten käyttöä."
+                    }
+                  },
+                  {
+                    "id": "rintakeha",
+                    "label": "Rintakehä",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "hint": "Muoto ja symmetria, liikkuvuus syvään hengittäessä, kipupisteiden palpaatio, ihonalainen ritinä.",
+                    "finding": {
+                      "normalText": "Rintakehä normaalin muotoinen ja liikkuu symmetrisesti.",
+                      "subfindings": [
+                        {
+                          "id": "muoto",
+                          "label": "Muoto",
+                          "normalText": "Rintakehän muoto normaali.",
+                          "snippets": [
+                            "Rintakehä tynnyrimäinen.",
+                            "Kuopparinta."
+                          ]
+                        },
+                        {
+                          "id": "liikkuvuus",
+                          "label": "Liikkuvuus",
+                          "normalText": "Rintakehä liikkuu symmetrisesti.",
+                          "snippets": [
+                            "Rintakehän liikkuvuus heikentynyt."
+                          ]
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "aani",
+                    "label": "Ääni",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "finding": {
+                      "normalText": "Ääni normaali, ei käheyttä."
+                    }
+                  },
+                  {
+                    "id": "yska",
+                    "label": "Yskä ja ysköset",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "snippets": [
+                      "Limaista yskää."
+                    ],
+                    "finding": {
+                      "normalText": "Ei yskää tutkimuksen aikana."
+                    }
+                  },
+                  {
+                    "id": "haju",
+                    "label": "Hengitysilman haju",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "finding": {
+                      "normalText": "Ei poikkeavaa hengityksen hajua."
+                    }
+                  },
+                  {
+                    "id": "perkussio",
+                    "label": "Perkussio",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "hint": "Koputusäänen symmetria, painumat, hypersonori tai tympaniittinen ääni, pallean sijainti edessä ja takana.",
+                    "snippets": [
+                      "Painumus basaalisesti oikealla.",
+                      "Koputusääni hypersonori molemmin puolin."
+                    ],
+                    "finding": {
+                      "normalText": "Koputusääni sointuva ja symmetrinen, ei painumia."
+                    }
+                  },
+                  {
+                    "id": "auskultaatio",
+                    "label": "Auskultaatio",
+                    "hint": "Poikkeavista äänistä käytetään vain termejä rahina (karkea tai hienojakoinen) ja vinkuna sekä hiljentyneet hengitysäänet ja hankausääni. Kerro sijainti ja hengityksen vaihe.",
+                    "finding": {
+                      "normalText": "Hengitysäänet normaalit ja symmetriset, ei rahinoita eikä vinkunoita.",
+                      "subfindings": [
+                        {
+                          "id": "hengitysaanet",
+                          "label": "Hengitysäänet",
+                          "normalText": "Hengitysäänet normaalit ja symmetriset.",
+                          "snippets": [
+                            "Hiljentyneet hengitysäänet basaalisesti oikealla.",
+                            "Bronkiaalinen hengitysääni oikealla."
+                          ]
+                        },
+                        {
+                          "id": "rahinat",
+                          "label": "Rahinat",
+                          "normalText": "Ei rahinoita.",
+                          "snippets": [
+                            "Hienojakoisia rahinoita basaalisesti molemmin puolin sisäänhengityksen lopussa."
+                          ]
+                        },
+                        {
+                          "id": "vinkunat",
+                          "label": "Vinkunat",
+                          "normalText": "Ei vinkunoita.",
+                          "snippets": [
+                            "Uloshengityksen lopussa vinkunoita molemmin puolin."
+                          ]
+                        },
+                        {
+                          "id": "hankaus",
+                          "label": "Hankausääni",
+                          "normalText": "Ei hankausääntä."
+                        }
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "as": "digestorius",
+                "title": "App. digestorius",
+                "origin": {
+                  "id": "status.app-digestorius",
+                  "version": "1.0.0"
+                },
+                "skipLabel": "Ei tutkittu",
+                "layout": "status",
+                "variants": [
+                  {
+                    "id": "suppea",
+                    "label": "Suppea"
+                  },
+                  {
+                    "id": "laaja",
+                    "label": "Laaja"
+                  }
+                ],
+                "defaultVariant": "suppea",
+                "pdf": {
+                  "style": "labelColumn"
+                },
+                "blocks": [
+                  {
+                    "id": "suu",
+                    "label": "Suu ja nielu",
+                    "finding": {
+                      "normalText": "Huulet ja suun limakalvot siistit, kieli kostea, hampaat ja ikenet hyväkuntoiset, nielu siisti.",
+                      "subfindings": [
+                        {
+                          "id": "huulet",
+                          "label": "Huulet ja suun limakalvot",
+                          "normalText": "Huulet ja suun limakalvot siistit."
+                        },
+                        {
+                          "id": "kieli",
+                          "label": "Kieli",
+                          "normalText": "Kieli kostea, ei katteita.",
+                          "snippets": [
+                            "Kieli kuiva."
+                          ]
+                        },
+                        {
+                          "id": "ikenet",
+                          "label": "Ikenet",
+                          "normalText": "Ikenet terveet."
+                        },
+                        {
+                          "id": "hampaat",
+                          "label": "Hampaat",
+                          "normalText": "Hampaat hyväkuntoiset.",
+                          "snippets": [
+                            "Yläleuan kokoproteesi.",
+                            "Useita karioituneita hampaita."
+                          ]
+                        },
+                        {
+                          "id": "nielu",
+                          "label": "Nielu ja nielurisat",
+                          "normalText": "Nielu ja nielurisat siistit."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "inspektio",
+                    "label": "Vatsan inspektio",
+                    "hint": "Muoto, striat, arvet, tyrät, pullistumat, laajentuneet laskimot.",
+                    "snippets": [
+                      "Laparoskopia-arvet.",
+                      "Vatsa pullea."
+                    ],
+                    "query": [
+                      {
+                        "id": "kuva",
+                        "type": "figure",
+                        "figure": "abdomen",
+                        "label": "Kuva",
+                        "hint": "Piirrä kuvaan patologiset löydökset, myös arvet."
+                      }
+                    ],
+                    "finding": {
+                      "normalText": "Vatsa tasainen, ei arpia, tyriä eikä laajentuneita laskimoita."
+                    }
+                  },
+                  {
+                    "id": "suoliaanet",
+                    "label": "Suolistoäänet",
+                    "snippets": [
+                      "Suolistoäänet vilkkaat.",
+                      "Suolistoäänet hiljaiset.",
+                      "Metallinsointisia suolistoääniä."
+                    ],
+                    "finding": {
+                      "normalText": "Suolistoäänet normaalit."
+                    }
+                  },
+                  {
+                    "id": "palpaatio",
+                    "label": "Palpaatio",
+                    "finding": {
+                      "normalText": "Vatsa pehmeä ja aristamaton, ei poikkeavia resistenssejä.",
+                      "subfindings": [
+                        {
+                          "id": "arkuus",
+                          "label": "Painoarkuus",
+                          "normalText": "Vatsa pehmeä ja aristamaton.",
+                          "snippets": [
+                            "Painoarkuutta oikealla alavatsalla.",
+                            "Vatsanpeitteet jännittyneet."
+                          ]
+                        },
+                        {
+                          "id": "resistenssit",
+                          "label": "Resistenssit",
+                          "normalText": "Ei poikkeavia resistenssejä."
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "id": "maksa",
+                    "label": "Maksa",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "hint": "Alareunan etäisyys kylkikaaresta keskisolisviivassa, reunan terävyys ja tasaisuus, kiinteys, aristus, Murphyn merkki.",
+                    "snippets": [
+                      "Maksan reuna palpoituu 3 cm kylkikaaren alla, sileä ja aristamaton."
+                    ],
+                    "finding": {
+                      "normalText": "Maksa ei palpoidu kylkikaaren alla, Murphyn merkki negatiivinen."
+                    }
+                  },
+                  {
+                    "id": "perna",
+                    "label": "Perna",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "finding": {
+                      "normalText": "Perna ei palpoidu."
+                    }
+                  },
+                  {
+                    "id": "perkussio",
+                    "label": "Koputusääni ja askites",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "snippets": [
+                      "Kylkiin siirtyvä vaimentuma."
+                    ],
+                    "finding": {
+                      "normalText": "Koputusääni tympaaninen, ei viitteitä askiteksesta."
+                    }
+                  },
+                  {
+                    "id": "per_rectum",
+                    "label": "Per rectum",
+                    "variants": [
+                      "laaja"
+                    ],
+                    "hint": "Peräaukon tarkastelu, sulkijalihaksen tonus, resistenssit ja aristus, uloste sormikkaassa. Miehellä prostata kirjataan App. urogenitalikseen.",
+                    "skipText": "Per rectum ei tutkittu.",
+                    "finding": {
+                      "normalText": "Peräaukko siisti, sulkijalihaksen tonus normaali, ei resistenssejä. Sormikkaassa normaalia ulostetta."
+                    }
+                  }
+                ]
+              },
+              {
+                "as": "urogenitalis",
+                "title": "App. urogenitalis",
+                "description": "Naisen gynekologinen status ei kuulu tavanomaiseen statukseen, ja se tehdään tarvittaessa erillisenä.",
+                "origin": {
+                  "id": "status.app-urogenitalis",
+                  "version": "1.0.0"
+                },
+                "requires": [
+                  "potilas.sukupuoli"
+                ],
+                "skipLabel": "Ei tutkittu",
+                "layout": "status",
+                "pdf": {
+                  "style": "labelColumn"
+                },
+                "blocks": [
+                  {
+                    "id": "munuaiset",
+                    "label": "Munuaiset",
+                    "hint": "Tunnustelu selin ja istuen, koputusarkuus selkärangan ja alimman kylkiluun välisestä kulmasta.",
+                    "finding": {
+                      "normalText": "Munuaiset eivät tunnu, munuaisseudut eivät ole koputusarat."
+                    }
+                  },
+                  {
+                    "id": "virtsarakko",
+                    "label": "Virtsarakko",
+                    "hint": "Tutkitaan virtsaamisen jälkeen; painumuksen ylärajan etäisyys häpyluusta.",
+                    "finding": {
+                      "normalText": "Virtsarakko ei tunnu, alavatsalla ei painumusta."
+                    }
+                  },
+                  {
+                    "id": "tyraportit",
+                    "label": "Tyräportit",
+                    "hint": "Tarkistetaan myös seisten.",
+                    "skipText": "Tyräportteja ei tutkittu.",
+                    "finding": {
+                      "normalText": "Ei tyriä nivusissa."
+                    }
+                  },
+                  {
+                    "id": "prostata",
+                    "label": "Prostata",
+                    "hint": "Per rectum: koko senttimetreinä, kiinteys, pinta ja kyhmyt, keskivako, aristus, rakkularauhaset.",
+                    "skipText": "Prostataa ei tutkittu.",
+                    "finding": {
+                      "normalText": "Prostata noin 3 × 3 cm, sileä, kimmoisa ja aristamaton, keskivako tuntuu."
+                    },
+                    "showIf": {
+                      "context": "potilas.sukupuoli",
+                      "equals": "mies"
+                    }
+                  },
+                  {
+                    "id": "kivekset",
+                    "label": "Kivekset ja kivespussi",
+                    "hint": "Kivekset, lisäkivekset ja siemennuora erikseen; koko, pinta, kyhmyt; kiveskohjut seisten.",
+                    "skipText": "Kiveksiä ei tutkittu.",
+                    "finding": {
+                      "normalText": "Kivekset normaalikokoiset, sileät ja kimmoisat, lisäkivekset ja siemennuorat tuntuvat erikseen, ei kyhmyjä."
+                    },
+                    "showIf": {
+                      "context": "potilas.sukupuoli",
+                      "equals": "mies"
+                    }
+                  },
+                  {
+                    "id": "penis",
+                    "label": "Penis",
+                    "skipText": "Penistä ei tutkittu.",
+                    "finding": {
+                      "normalText": "Peniksen iho ja terska ilman poikkeavaa, virtsaputken aukko normaali, esinahka liikkuu väljästi."
+                    },
+                    "showIf": {
+                      "context": "potilas.sukupuoli",
+                      "equals": "mies"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "as": "suunnitelma",
+            "title": "Tutkimus- ja hoitosuunnitelma",
+            "origin": {
+              "id": "suunnitelma",
+              "version": "1.0.0"
+            },
+            "skipLabel": "Ei kirjattu",
+            "blocks": [
+              {
+                "id": "yhteenveto",
+                "label": "Yhteenveto",
+                "hideable": false,
+                "hint": "Oleellinen anamneesista ja statuksesta 3–7 virkkeellä."
+              },
+              {
+                "id": "ongelma",
+                "label": "Ongelma",
+                "hint": "1–5 sanalla."
+              },
+              {
+                "id": "diagnoosit",
+                "label": "Työdiagnoosit",
+                "hint": "Kaikki työdiagnoosit ICD-10-koodeineen tämänkertaisessa tärkeysjärjestyksessä.",
+                "query": [
+                  {
+                    "id": "taulukko",
+                    "type": "table",
+                    "label": "Diagnoosit",
+                    "repeat": true,
+                    "addLabel": "Lisää diagnoosi",
+                    "lookup": {
+                      "source": "icd10@1",
+                      "label": "Hae diagnoosi ICD-10-koodilla tai nimellä",
+                      "fill": {
+                        "diagnoosi": "label",
+                        "koodi": "code"
+                      }
+                    },
+                    "columns": [
+                      {
+                        "id": "diagnoosi",
+                        "label": "Diagnoosi",
+                        "answer": "text"
+                      },
+                      {
+                        "id": "koodi",
+                        "label": "ICD-10",
+                        "answer": "text"
+                      }
+                    ]
+                  }
+                ],
+                "output": {
+                  "style": "table"
+                }
+              },
+              {
+                "id": "suunnitelma",
+                "label": "Suunnitelma",
+                "query": [
+                  {
+                    "id": "tutkimukset",
+                    "type": "text",
+                    "label": "Tutkimukset",
+                    "multiline": true
+                  },
+                  {
+                    "id": "hoito",
+                    "type": "text",
+                    "label": "Hoito",
+                    "multiline": true
+                  },
+                  {
+                    "id": "seuranta",
+                    "type": "text",
+                    "label": "Seuranta ja kontrollit",
+                    "multiline": true
+                  }
+                ],
+                "template": "[Tutkimukset: {tutkimukset}.] [Hoito: {hoito}.] [Seuranta: {seuranta}.]"
+              },
+              {
+                "id": "jatkohoito",
+                "label": "Jatkohoitosuunnitelma",
+                "hint": "Sairauden vaikutus tuleviin toimintoihin, avun- ja apuvälinetarve."
+              }
+            ]
+          },
+          {
+            "as": "laakelista",
+            "title": "Lääkelista",
+            "origin": {
+              "id": "laakelista",
+              "version": "1.0.0"
+            },
+            "skipLabel": "Ei kirjattu",
+            "blocks": [
+              {
+                "id": "laakkeet",
+                "label": "Per os -lääkkeet",
+                "hint": "Potilaan per os -lääkkeet kotiutuessa. Reseptit kirjoitetaan erikseen reseptilomakkeelle.",
+                "query": [
+                  {
+                    "id": "taulukko",
+                    "type": "table",
+                    "label": "Lääkkeet",
+                    "repeat": true,
+                    "addLabel": "Lisää lääke",
+                    "lookup": {
+                      "source": "laakkeet@1",
+                      "label": "Hae lääke kauppanimellä, vaikuttavalla aineella tai ATC-koodilla",
+                      "fill": {
+                        "kauppanimi": "data.kauppanimi",
+                        "vaikuttava_aine": "data.vaikuttava_aine",
+                        "vahvuus": "data.vahvuus"
+                      }
+                    },
+                    "columns": [
+                      {
+                        "id": "kauppanimi",
+                        "label": "Kauppanimi",
+                        "answer": "text"
+                      },
+                      {
+                        "id": "vaikuttava_aine",
+                        "label": "Vaikuttava aine",
+                        "answer": "text"
+                      },
+                      {
+                        "id": "vahvuus",
+                        "label": "Vahvuus",
+                        "answer": "text"
+                      },
+                      {
+                        "id": "annostus",
+                        "label": "Annostus",
+                        "answer": "text"
+                      },
+                      {
+                        "id": "kayttoaihe",
+                        "label": "Käyttöaihe",
+                        "answer": "text"
+                      },
+                      {
+                        "id": "muutos",
+                        "label": "Muutos",
+                        "answer": "choice",
+                        "options": [
+                          "ennallaan",
+                          "aloitettu",
+                          "muutettu",
+                          "lopetettu"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "output": {
+                  "style": "table"
+                }
+              }
+            ]
+          },
+          {
+            "as": "palaute",
+            "title": "Lisätiedot",
+            "origin": {
+              "id": "opettajan-palaute",
+              "version": "1.0.0"
+            },
+            "skipLabel": "Ei kirjattu",
+            "blocks": [
+              {
+                "id": "kysymykset",
+                "label": "Kysymyksiä opettajalle",
+                "hint": "Kandidaatti kirjoittaa. Jätä tyhjäksi, jos kysyttävää ei ole."
+              }
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "title": "Anamneesi",
+            "sections": [
+              "anamneesi"
+            ]
+          },
+          {
+            "title": "Nykytila",
+            "sections": [
+              "nykytila"
+            ]
+          },
+          {
+            "title": "Suunnitelma ja liitteet",
+            "sections": [
+              "suunnitelma",
+              "laakelista",
+              "palaute"
+            ]
+          }
+        ],
+        "rules": [
+          {
+            "id": "rintakipu",
+            "when": {
+              "field": "anamneesi.tulosyy.syy.valinta",
+              "includes": "rintakipu"
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.circulatorius",
+                  "nykytila.respiratorius"
+                ]
+              },
+              {
+                "variant": {
+                  "section": "nykytila.circulatorius",
+                  "to": "laaja"
+                }
+              }
+            ]
+          },
+          {
+            "id": "hengenahdistus",
+            "when": {
+              "field": "anamneesi.tulosyy.syy.valinta",
+              "includes": "hengenahdistus"
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.respiratorius",
+                  "nykytila.circulatorius"
+                ]
+              },
+              {
+                "variant": {
+                  "section": "nykytila.respiratorius",
+                  "to": "laaja"
+                }
+              }
+            ]
+          },
+          {
+            "id": "sydan",
+            "when": {
+              "any": [
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "rytmihairio"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "pyortyminen"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "huimaus"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "turvotus"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "korkea_verenpaine"
+                }
+              ]
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.circulatorius"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "hengitys",
+            "when": {
+              "field": "anamneesi.tulosyy.syy.valinta",
+              "includes": "yska"
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.respiratorius"
+                ]
+              },
+              {
+                "variant": {
+                  "section": "nykytila.respiratorius",
+                  "to": "laaja"
+                }
+              }
+            ]
+          },
+          {
+            "id": "vatsa",
+            "when": {
+              "any": [
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "vatsaoire"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "pahoinvointi"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "ripuli"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "ummetus"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "gi_verenvuoto"
+                }
+              ]
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.digestorius"
+                ]
+              },
+              {
+                "variant": {
+                  "section": "nykytila.digestorius",
+                  "to": "laaja"
+                }
+              }
+            ]
+          },
+          {
+            "id": "neurologia",
+            "when": {
+              "any": [
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "paansarky"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "neurologinen"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "halvaus"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "kouristus"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "sekavuus"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "tajunta"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "huimaus"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "pyortyminen"
+                }
+              ]
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.nervosum"
+                ]
+              },
+              {
+                "variant": {
+                  "section": "nykytila.nervosum",
+                  "to": "laaja"
+                }
+              }
+            ]
+          },
+          {
+            "id": "virtsatie",
+            "when": {
+              "field": "anamneesi.tulosyy.syy.valinta",
+              "includes": "virtsatie"
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.urogenitalis"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tuki",
+            "when": {
+              "any": [
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "selkakipu"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "nivelkipu"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "vamma"
+                },
+                {
+                  "field": "anamneesi.tulosyy.syy.valinta",
+                  "includes": "kaatuilu"
+                }
+              ]
+            },
+            "then": [
+              {
+                "highlight": [
+                  "nykytila.locomotorius"
+                ]
+              }
+            ]
+          }
+        ],
+        "calculators": {
+          "bmi@1.0.0": {
+            "$schema": "../schema/calculator.schema.json",
+            "schemaVersion": 1,
+            "id": "bmi",
+            "version": "1.0.0",
+            "title": "Painoindeksi",
+            "method": "formula",
+            "inputs": [
+              {
+                "id": "height_cm",
+                "label": "Pituus",
+                "type": "number",
+                "unit": "cm",
+                "range": [
+                  40,
+                  230
+                ]
+              },
+              {
+                "id": "weight_kg",
+                "label": "Paino",
+                "type": "number",
+                "unit": "kg",
+                "range": [
+                  1,
+                  350
+                ]
+              }
+            ],
+            "formula": "weight_kg / (height_cm / 100)^2",
+            "decimals": 1,
+            "unit": "kg/m²",
+            "thresholds": [
+              {
+                "max": 18.5,
+                "text": "alipaino"
+              },
+              {
+                "min": 18.5,
+                "max": 25,
+                "text": "normaalipaino"
+              },
+              {
+                "min": 25,
+                "max": 30,
+                "text": "ylipaino"
+              },
+              {
+                "min": 30,
+                "text": "lihavuus"
+              }
+            ],
+            "output": {
+              "mode": "valueWithInterpretation"
+            }
+          }
+        },
+        "interview": {
+          "schemaVersion": 1,
+          "id": "haastattelu.yleiskertomus",
+          "version": "1.0.0",
+          "title": "Haastattelu vuoteen vierellä",
+          "description": "Testijärjestys: anamneesi ensin, sitten tutkimus niin, ettei potilasta tarvitse nostaa tai riisua turhaan ja hän voi maata mahdollisimman pitkään. Suunnitelma, lääkelista ja lisätiedot jäävät täytettäväksi tekstinäkymässä.",
+          "steps": [
+            {
+              "id": "anamneesi",
+              "title": "Anamneesi",
+              "hint": "Potilas istuu tai makaa. Tulosyy ja nykysairaus ensin, sitten esitiedot.",
+              "blocks": [
+                "anamneesi.tulosyy.syy",
+                "anamneesi.nykysairaus.oireet",
+                "anamneesi.nykysairaus.kulku",
+                "anamneesi.nykysairaus.yleisoireet",
+                "anamneesi.nykysairaus.oirekysely",
+                "anamneesi.nykysairaus.toiminnot",
+                "anamneesi.esitiedot.perustiedot",
+                "anamneesi.esitiedot.sairaudet",
+                "anamneesi.esitiedot.leikkaukset",
+                "anamneesi.esitiedot.laakitys",
+                "anamneesi.esitiedot.yliherkkyydet",
+                "anamneesi.esitiedot.herediteetti",
+                "anamneesi.esitiedot.toimintakyky",
+                "anamneesi.esitiedot.sosiaalinen",
+                "anamneesi.esitiedot.elintavat",
+                "anamneesi.esitiedot.sukupuolielama",
+                "anamneesi.esitiedot.gynekologiset",
+                "anamneesi.esitiedot.matkat",
+                "anamneesi.tutkimustulokset.ekg",
+                "anamneesi.tutkimustulokset.laboratorio",
+                "anamneesi.tutkimustulokset.kuvantaminen"
+              ]
+            },
+            {
+              "id": "alkutarkastelu",
+              "title": "Alkutarkastelu ja mittaukset",
+              "hint": "Havainnot ja mittaukset ilman riisumista; potilas pysyy asennossa, jossa hän on.",
+              "blocks": [
+                "nykytila.ajankohta",
+                "nykytila.universalis.yleistila",
+                "nykytila.universalis.mielentila",
+                "nykytila.universalis.rakenne",
+                "nykytila.universalis.mittaukset",
+                "nykytila.circulatorius.pulssi",
+                "nykytila.circulatorius.verenpaine",
+                "nykytila.respiratorius.hengitys",
+                "nykytila.respiratorius.hengenahdistus",
+                "nykytila.respiratorius.aani",
+                "nykytila.respiratorius.yska",
+                "nykytila.respiratorius.haju",
+                "nykytila.universalis.iho",
+                "nykytila.universalis.karvoitus",
+                "nykytila.universalis.kynnet",
+                "nykytila.universalis.silmat",
+                "nykytila.universalis.limakalvot",
+                "nykytila.digestorius.suu"
+              ]
+            },
+            {
+              "id": "paan_hermosto",
+              "title": "Tajunta ja aivohermot",
+              "hint": "Keskustelun ja pään tutkimuksen yhteydessä; potilas pysyy asennossa, jossa hän on.",
+              "blocks": [
+                "nykytila.nervosum.tajunta",
+                "nykytila.nervosum.puhe",
+                "nykytila.nervosum.muisti",
+                "nykytila.nervosum.aivohermot",
+                "nykytila.nervosum.silmanpohjat"
+              ]
+            },
+            {
+              "id": "kaula",
+              "title": "Kaula ja yläraajat",
+              "hint": "Potilas makaa selällään, pää hieman koholla.",
+              "blocks": [
+                "nykytila.circulatorius.kaulavaltimopulssi",
+                "nykytila.circulatorius.kaulalaskimot",
+                "nykytila.universalis.kilpirauhanen",
+                "nykytila.universalis.imusolmukkeet",
+                "nykytila.nervosum.meningeaaliset"
+              ]
+            },
+            {
+              "id": "rintakeha_ja_sydan",
+              "title": "Rintakehä ja sydän",
+              "hint": "Potilas makaa selällään; paita auki.",
+              "blocks": [
+                "nykytila.respiratorius.rintakeha",
+                "nykytila.universalis.rintarauhaset",
+                "nykytila.circulatorius.sydan_palpaatio",
+                "nykytila.circulatorius.sydan_auskultaatio",
+                "nykytila.respiratorius.perkussio",
+                "nykytila.respiratorius.auskultaatio"
+              ]
+            },
+            {
+              "id": "vatsa",
+              "title": "Vatsa",
+              "hint": "Potilas makaa selällään, polvet koukussa.",
+              "blocks": [
+                "nykytila.digestorius.inspektio",
+                "nykytila.digestorius.suoliaanet",
+                "nykytila.digestorius.perkussio",
+                "nykytila.digestorius.palpaatio",
+                "nykytila.digestorius.maksa",
+                "nykytila.digestorius.perna",
+                "nykytila.urogenitalis.munuaiset",
+                "nykytila.urogenitalis.virtsarakko",
+                "nykytila.urogenitalis.tyraportit"
+              ]
+            },
+            {
+              "id": "raajat",
+              "title": "Raajat: verenkierto, hermosto ja tuki",
+              "hint": "Potilas makaa edelleen selällään.",
+              "blocks": [
+                "nykytila.circulatorius.valtimot",
+                "nykytila.circulatorius.laskimot",
+                "nykytila.circulatorius.perifeerinen_kierto",
+                "nykytila.circulatorius.ereisturvotus",
+                "nykytila.universalis.turvotukset",
+                "nykytila.universalis.jalat",
+                "nykytila.nervosum.motoriikka",
+                "nykytila.nervosum.vapina",
+                "nykytila.nervosum.koordinaatio",
+                "nykytila.nervosum.refleksit",
+                "nykytila.nervosum.tunto",
+                "nykytila.locomotorius.luusto",
+                "nykytila.locomotorius.lihakset",
+                "nykytila.locomotorius.janteet",
+                "nykytila.locomotorius.nivelet"
+              ]
+            },
+            {
+              "id": "lopuksi",
+              "title": "Lopuksi: ylös nousten tai käännettynä",
+              "hint": "Tutkimukset, joissa potilas nousee, kääntyy tai riisutaan.",
+              "blocks": [
+                "nykytila.nervosum.kavely",
+                "nykytila.locomotorius.toiminnallinen",
+                "nykytila.locomotorius.selkaranka",
+                "nykytila.urogenitalis.prostata",
+                "nykytila.urogenitalis.kivekset",
+                "nykytila.urogenitalis.penis",
+                "nykytila.digestorius.per_rectum"
+              ]
+            }
+          ]
+        }
+      },
+      "answers": {
+        "anamneesi.tulosyy.syy.lahete": "paivystys",
+        "anamneesi.tulosyy.syy.valinta": [
+          "rintakipu"
+        ],
+        "anamneesi.esitiedot.perustiedot.ika": 64,
+        "anamneesi.esitiedot.perustiedot.sukupuoli": "mies",
+        "anamneesi.esitiedot.sosiaalinen.asuminen": "puoliso",
+        "anamneesi.esitiedot.sosiaalinen.asunto": "kerrostalossa ilman hissiä",
+        "anamneesi.esitiedot.sosiaalinen.tyo": "Eläkkeellä, aiemmin sähköasentaja",
+        "anamneesi.esitiedot.sairaudet.sairaus": [
+          {
+            "nimi": "Verenpainetauti",
+            "todettu": "10 vuotta sitten",
+            "lisatiedot": "lääkehoidossa"
+          },
+          {
+            "nimi": "Tyypin 2 diabetes",
+            "todettu": "5 vuotta sitten"
+          }
+        ],
+        "anamneesi.esitiedot.leikkaukset.leikkaus": [
+          {
+            "nimi": "Umpilisäkkeen poisto",
+            "ajankohta": "nuoruudessa"
+          }
+        ],
+        "anamneesi.esitiedot.laakitys.taulukko": [
+          {
+            "kauppanimi": "Amlodipin",
+            "vaikuttava_aine": "amlodipiini",
+            "vahvuus": "5 mg",
+            "annostus": "1 x 1",
+            "kayttoaihe": "verenpainetauti"
+          },
+          {
+            "kauppanimi": "Metformin",
+            "vaikuttava_aine": "metformiini",
+            "vahvuus": "500 mg",
+            "annostus": "1 x 2",
+            "kayttoaihe": "diabetes"
+          }
+        ],
+        "anamneesi.esitiedot.yliherkkyydet.aine": [
+          {
+            "nimi": "Penisilliini",
+            "reaktio": "nokkosihottuma"
+          }
+        ],
+        "anamneesi.esitiedot.elintavat.tupakointi": "lopettanut",
+        "anamneesi.esitiedot.elintavat.tuote": "savukkeita 20/vrk",
+        "anamneesi.esitiedot.elintavat.askivuodet": 30,
+        "anamneesi.esitiedot.elintavat.lopettanut": "5 vuotta sitten",
+        "anamneesi.esitiedot.elintavat.alkoholi": 4,
+        "anamneesi.esitiedot.elintavat.paihteet": "Ei muiden päihteiden käyttöä",
+        "anamneesi.nykysairaus.oireet.oire": [
+          {
+            "nimi": "Rintakipu",
+            "alku": "eilen illalla äkillisesti",
+            "sijainti": "rintalastan takana, säteilee vasempaan käsivarteen",
+            "laatu": "puristava",
+            "voimakkuus": 7,
+            "kulku": "jatkuva",
+            "tekijat": "Ei helpota levossa",
+            "liitannaiset": "Kylmänhikinen ja pahoinvoiva"
+          }
+        ],
+        "anamneesi.nykysairaus.yleisoireet.kuume": "no",
+        "anamneesi.nykysairaus.yleisoireet.vilunvaristykset": "no",
+        "anamneesi.nykysairaus.yleisoireet.vasymys": "yes",
+        "anamneesi.nykysairaus.oirekysely.rintakipu": "yes",
+        "anamneesi.nykysairaus.oirekysely.hengenahdistus": "yes",
+        "anamneesi.nykysairaus.oirekysely.yska": "no",
+        "anamneesi.nykysairaus.oirekysely.turvotukset": "no",
+        "anamneesi.nykysairaus.oirekysely.vatsakipu": "no",
+        "anamneesi.nykysairaus.toiminnot.ruokahalu": "heikentynyt",
+        "anamneesi.nykysairaus.toiminnot.paino": "ennallaan",
+        "anamneesi.nykysairaus.toiminnot.potenssi": "ennallaan",
+        "anamneesi.tutkimustulokset.ekg.rytmi": "sinus",
+        "anamneesi.tutkimustulokset.ekg.syke": 88,
+        "anamneesi.tutkimustulokset.ekg.akseli": "normaali",
+        "anamneesi.tutkimustulokset.ekg.pq": 170,
+        "anamneesi.tutkimustulokset.ekg.qrs": 96,
+        "anamneesi.tutkimustulokset.ekg.st": "ST-nousut johdoissa II, III ja aVF",
+        "anamneesi.tutkimustulokset.laboratorio.taulukko": [
+          {
+            "tutkimus": "P-TnT",
+            "tulos": "245",
+            "yksikko": "ng/l",
+            "viite": "< 15",
+            "ajankohta": "tulovaiheessa"
+          },
+          {
+            "tutkimus": "B-Hb",
+            "tulos": "142",
+            "yksikko": "g/l",
+            "viite": "134–167",
+            "ajankohta": "tulovaiheessa"
+          }
+        ],
+        "nykytila.ajankohta.aika": "2026-11-05T09:30",
+        "nykytila.universalis.mittaukset.pituus": 178,
+        "nykytila.universalis.mittaukset.paino": 92.5,
+        "nykytila.universalis.mittaukset.lampo": 36.9,
+        "nykytila.circulatorius.pulssi.syke": 84,
+        "nykytila.circulatorius.pulssi.rytmi": "saannollinen",
+        "nykytila.circulatorius.verenpaine.asento": "istuen",
+        "nykytila.circulatorius.verenpaine.oikea": [
+          142,
+          88
+        ],
+        "nykytila.circulatorius.verenpaine.vasen": [
+          138,
+          86
+        ],
+        "nykytila.respiratorius.hengitys.tiheys": 18,
+        "nykytila.respiratorius.hengitys.spo2": 95,
+        "nykytila.respiratorius.hengitys.lisahappi": "huoneilmalla",
+        "nykytila.nervosum.refleksit.taulukko": {
+          "biceps": {
+            "oikea": "+",
+            "vasen": "+"
+          },
+          "patella": {
+            "oikea": "+",
+            "vasen": "+"
+          },
+          "akilles": {
+            "oikea": "heikko",
+            "vasen": "heikko"
+          },
+          "babinski": {
+            "oikea": "negatiivinen",
+            "vasen": "negatiivinen"
+          }
+        },
+        "suunnitelma.suunnitelma.tutkimukset": "Kiireellinen sepelvaltimoiden varjoainekuvaus",
+        "suunnitelma.suunnitelma.hoito": "ASA ja tikagrelori, nitro tarvittaessa",
+        "suunnitelma.suunnitelma.seuranta": "Monitorointi, toistettu TnT 3 tunnin kuluttua",
+        "anamneesi.tulosyy.syy.alkoi": "eilen_illalla",
+        "anamneesi.tulosyy.syy.lisatieto": "Kipu on puristavaa."
+      },
+      "blocks": {
+        "nykytila.universalis.yleistila": {
+          "state": "filled",
+          "finding": "abnormal",
+          "text": {
+            "generated": "",
+            "prefix": "Kivulias ja kalpea, kylmänhikinen.",
+            "textState": "synced"
+          }
+        },
+        "nykytila.universalis.iho": {
+          "state": "filled",
+          "finding": "abnormal",
+          "subfindings": {
+            "vari": {
+              "state": "abnormal",
+              "text": "Iho kalpea."
+            },
+            "arvet": {
+              "state": "abnormal",
+              "text": "Vanha leikkausarpi oikeassa alavatsassa."
+            }
+          }
+        },
+        "nykytila.universalis.rintarauhaset": {
+          "state": "skipped"
+        },
+        "nykytila.nervosum.refleksit": {
+          "state": "filled",
+          "finding": "abnormal"
+        },
+        "nykytila.nervosum.silmanpohjat": {
+          "state": "skipped"
+        },
+        "nykytila.digestorius.per_rectum": {
+          "state": "skipped",
+          "skipReason": "Ei kliinistä aihetta"
+        },
+        "nykytila.circulatorius.sydan_auskultaatio": {
+          "state": "filled",
+          "finding": "normal"
+        },
+        "nykytila.respiratorius.auskultaatio": {
+          "state": "filled",
+          "finding": "abnormal",
+          "subfindings": {
+            "rahinat": {
+              "state": "abnormal",
+              "text": "Hienojakoisia rahinoita basaalisesti molemmin puolin."
+            }
+          }
+        },
+        "anamneesi.esitiedot.herediteetti": {
+          "state": "filled",
+          "text": {
+            "generated": "",
+            "prefix": "Isällä sepelvaltimotauti, todettu alle 55-vuotiaana.",
+            "textState": "synced"
+          }
+        }
+      },
+      "sections": {
+        "nykytila.universalis": {
+          "variant": "laaja"
+        },
+        "nykytila.nervosum": {
+          "variant": "laaja"
+        },
+        "nykytila.digestorius": {
+          "variant": "laaja"
+        }
+      }
+    }
+  ]
+}

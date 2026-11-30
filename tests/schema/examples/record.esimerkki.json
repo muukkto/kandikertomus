@@ -1,0 +1,272 @@
+{
+  "recordFormatVersion": 1,
+  "id": "6f1c2b9e-3f4a-4c7d-9a51-2b8e0d4c7f10",
+  "name": "2026-11-05_1230_Yleiskertomus",
+  "tag": "osasto 4, potilas B",
+  "group": "Sisätaudit, ryhmä 3",
+  "organisation": "HUS Helsingin yliopistollinen sairaala",
+  "unit": "Meilahden sairaala, osasto 4",
+  "status": "draft",
+  "createdAt": "2026-11-05T10:30:00Z",
+  "updatedAt": "2026-11-05T11:05:00Z",
+  "template": {
+    "id": "yleiskertomus",
+    "version": "1.0.0"
+  },
+  "resolvedTemplate": {
+    "schemaVersion": 1,
+    "id": "yleiskertomus",
+    "version": "1.0.0",
+    "title": "Yleiskertomus",
+    "startSection": "anamneesi.nykysairaus",
+    "context": {
+      "potilas.sukupuoli": "anamneesi.esitiedot.perustiedot.sukupuoli"
+    },
+    "sections": [
+      {
+        "as": "nykytila",
+        "title": "Nykytila",
+        "pdf": {
+          "pageBreakBefore": true
+        },
+        "sections": [
+          {
+            "as": "nervosum",
+            "title": "App. nervosum",
+            "origin": {
+              "id": "status.app-nervosum",
+              "version": "1.0.0"
+            },
+            "skipLabel": "Ei tutkittu",
+            "blocks": [
+              {
+                "id": "tajunta",
+                "label": "Tajunta ja orientaatio",
+                "finding": {
+                  "normalText": "Tajunta normaali, orientoitunut aikaan, paikkaan ja henkilöön."
+                },
+                "skipText": "Orientaatiota ei tutkittu.",
+                "snippets": [
+                  "Desorientoitunut aikaan.",
+                  "Uninen mutta herätettävissä."
+                ]
+              },
+              {
+                "id": "gcs",
+                "label": "GCS",
+                "query": [
+                  {
+                    "id": "tulos",
+                    "type": "calculator",
+                    "calculator": "gcs@1"
+                  }
+                ]
+              },
+              {
+                "id": "refleksit",
+                "label": "Refleksit",
+                "query": [
+                  {
+                    "id": "taulukko",
+                    "type": "table",
+                    "columns": [
+                      {
+                        "id": "oikea",
+                        "label": "Oikea",
+                        "answer": "choice",
+                        "options": [
+                          "++",
+                          "+",
+                          "heikko",
+                          "0"
+                        ]
+                      },
+                      {
+                        "id": "vasen",
+                        "label": "Vasen",
+                        "answer": "choice",
+                        "options": [
+                          "++",
+                          "+",
+                          "heikko",
+                          "0"
+                        ]
+                      }
+                    ],
+                    "rows": [
+                      {
+                        "id": "biceps",
+                        "label": "Biceps"
+                      },
+                      {
+                        "id": "patella",
+                        "label": "Patella"
+                      },
+                      {
+                        "id": "akilles",
+                        "label": "Akilles"
+                      },
+                      {
+                        "id": "babinski",
+                        "label": "Babinski",
+                        "options": [
+                          "negatiivinen",
+                          "positiivinen"
+                        ]
+                      }
+                    ]
+                  }
+                ],
+                "finding": {
+                  "normalAnswers": {
+                    "taulukko": {
+                      "biceps": {
+                        "oikea": "+",
+                        "vasen": "+"
+                      },
+                      "patella": {
+                        "oikea": "+",
+                        "vasen": "+"
+                      },
+                      "akilles": {
+                        "oikea": "+",
+                        "vasen": "+"
+                      },
+                      "babinski": {
+                        "oikea": "negatiivinen",
+                        "vasen": "negatiivinen"
+                      }
+                    }
+                  }
+                },
+                "output": {
+                  "variants": [
+                    {
+                      "when": {
+                        "columnsEqual": [
+                          "taulukko.oikea",
+                          "taulukko.vasen"
+                        ]
+                      },
+                      "template": "Refleksit symmetriset."
+                    },
+                    {
+                      "style": "table"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "calculators": {
+      "bmi@1.0.0": {
+        "schemaVersion": 1,
+        "id": "bmi",
+        "version": "1.0.0",
+        "title": "Painoindeksi",
+        "method": "formula",
+        "inputs": [
+          {
+            "id": "height_cm",
+            "label": "Pituus",
+            "type": "number",
+            "unit": "cm",
+            "range": [
+              40,
+              230
+            ]
+          },
+          {
+            "id": "weight_kg",
+            "label": "Paino",
+            "type": "number",
+            "unit": "kg",
+            "range": [
+              1,
+              350
+            ]
+          }
+        ],
+        "formula": "weight_kg / (height_cm / 100)^2",
+        "decimals": 1,
+        "unit": "kg/m²",
+        "thresholds": [
+          {
+            "max": 18.5,
+            "text": "alipaino"
+          },
+          {
+            "min": 18.5,
+            "max": 25,
+            "text": "normaalipaino"
+          },
+          {
+            "min": 25,
+            "max": 30,
+            "text": "ylipaino"
+          },
+          {
+            "min": 30,
+            "text": "lihavuus"
+          }
+        ],
+        "output": {
+          "mode": "valueWithInterpretation"
+        }
+      }
+    }
+  },
+  "answers": {
+    "nykytila.nervosum.refleksit.taulukko": {
+      "biceps": {
+        "oikea": "+",
+        "vasen": "+"
+      },
+      "patella": {
+        "oikea": "+",
+        "vasen": "+"
+      },
+      "akilles": {
+        "oikea": "+",
+        "vasen": "+"
+      },
+      "babinski": {
+        "oikea": "negatiivinen",
+        "vasen": "negatiivinen"
+      }
+    },
+    "header.yksikko.organisaatio": "HUS Helsingin yliopistollinen sairaala",
+    "header.yksikko.yksikko": "Meilahden sairaala, osasto 4"
+  },
+  "blocks": {
+    "nykytila.nervosum.tajunta": {
+      "state": "filled",
+      "finding": "normal",
+      "text": {
+        "generated": "Tajunta normaali, orientoitunut aikaan, paikkaan ja henkilöön.",
+        "textState": "synced"
+      }
+    },
+    "nykytila.nervosum.refleksit": {
+      "state": "filled",
+      "finding": "normal",
+      "text": {
+        "generated": "Refleksit symmetriset.",
+        "suffix": " Testattu istuen.",
+        "textState": "synced"
+      }
+    },
+    "nykytila.nervosum.gcs": {
+      "state": "skipped",
+      "skipReason": "ei kliinistä aihetta",
+      "prevState": "missing",
+      "skipText": "GCS ei tutkittu, potilas orientoitunut."
+    }
+  },
+  "ruleOverrides": {
+    "nykytila.sydan_laaja": "hide"
+  }
+}

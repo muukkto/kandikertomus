@@ -1,0 +1,100 @@
+{
+  "$schema": "../../../public/schema/template.schema.json",
+  "schemaVersion": 1,
+  "id": "yleiskertomus",
+  "version": "1.0.0",
+  "title": "Yleiskertomus",
+  "description": "Kandikertomus osastojaksoille",
+  "startSection": "anamneesi.nykysairaus",
+  "context": {
+    "potilas.sukupuoli": "anamneesi.esitiedot.perustiedot.sukupuoli",
+    "potilas.ika": "anamneesi.esitiedot.perustiedot.ika"
+  },
+  "sections": [
+    {
+      "use": "header.kandikertomus@1",
+      "as": "header",
+      "params": {
+        "unit": "Meilahden sairaala, Sydän- ja keuhkokeskus"
+      }
+    },
+    {
+      "use": "anamneesi@1",
+      "as": "anamneesi"
+    },
+    {
+      "use": "nykytila@1",
+      "as": "nykytila",
+      "pdf": {
+        "pageBreakBefore": true
+      },
+      "omit": [
+        "nervosum.gcs"
+      ],
+      "fields": {
+        "nervosum.aivohermot": {
+          "label": "Aivohermot (II–XII)"
+        },
+        "nervosum.tajunta": {
+          "snippets": [
+            "Uusi lause."
+          ]
+        }
+      }
+    },
+    {
+      "use": "suunnitelma@1",
+      "as": "suunnitelma"
+    },
+    {
+      "use": "laakelista@1",
+      "as": "laakelista",
+      "fields": {
+        "laakkeet.taulukko": {
+          "from": {
+            "copy": "anamneesi.esitiedot.laakitys.taulukko"
+          }
+        }
+      }
+    },
+    {
+      "use": "opettajan-palaute@1",
+      "as": "palaute"
+    }
+  ],
+  "rules": [
+    {
+      "when": {
+        "field": "anamneesi.tulosyy.syy.valinta",
+        "includes": "rintakipu"
+      },
+      "then": [
+        {
+          "add": "status.sydan-laaja@1",
+          "as": "sydan_laaja",
+          "after": "nykytila.circulatorius"
+        },
+        {
+          "highlight": [
+            "nykytila.circulatorius",
+            "nykytila.respiratorius"
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "normaali_status",
+      "label": "Normaali somaattinen status",
+      "setFindings": {
+        "under": "nykytila",
+        "state": "normal"
+      }
+    }
+  ],
+  "carryOver": [
+    "anamneesi.esitiedot",
+    "laakelista"
+  ]
+}

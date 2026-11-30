@@ -1,0 +1,81 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.app-urogenitalis",
+  "version": "1.0.0",
+  "title": "App. urogenitalis",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "requires": [
+    "potilas.sukupuoli"
+  ],
+  "description": "Naisen gynekologinen status ei kuulu tavanomaiseen statukseen, ja se tehdään tarvittaessa erillisenä.",
+  "pdf": {
+    "style": "labelColumn"
+  },
+  "blocks": [
+    {
+      "id": "munuaiset",
+      "label": "Munuaiset",
+      "hint": "Tunnustelu selin ja istuen, koputusarkuus selkärangan ja alimman kylkiluun välisestä kulmasta.",
+      "finding": {
+        "normalText": "Munuaiset eivät tunnu, munuaisseudut eivät ole koputusarat."
+      }
+    },
+    {
+      "id": "virtsarakko",
+      "label": "Virtsarakko",
+      "hint": "Tutkitaan virtsaamisen jälkeen; painumuksen ylärajan etäisyys häpyluusta.",
+      "finding": {
+        "normalText": "Virtsarakko ei tunnu, alavatsalla ei painumusta."
+      }
+    },
+    {
+      "id": "tyraportit",
+      "label": "Tyräportit",
+      "hint": "Tarkistetaan myös seisten.",
+      "skipText": "Tyräportteja ei tutkittu.",
+      "finding": {
+        "normalText": "Ei tyriä nivusissa."
+      }
+    },
+    {
+      "id": "prostata",
+      "label": "Prostata",
+      "hint": "Per rectum: koko senttimetreinä, kiinteys, pinta ja kyhmyt, keskivako, aristus, rakkularauhaset.",
+      "skipText": "Prostataa ei tutkittu.",
+      "finding": {
+        "normalText": "Prostata noin 3 × 3 cm, sileä, kimmoisa ja aristamaton, keskivako tuntuu."
+      },
+      "showIf": {
+        "context": "potilas.sukupuoli",
+        "equals": "mies"
+      }
+    },
+    {
+      "id": "kivekset",
+      "label": "Kivekset ja kivespussi",
+      "hint": "Kivekset, lisäkivekset ja siemennuora erikseen; koko, pinta, kyhmyt; kiveskohjut seisten.",
+      "skipText": "Kiveksiä ei tutkittu.",
+      "finding": {
+        "normalText": "Kivekset normaalikokoiset, sileät ja kimmoisat, lisäkivekset ja siemennuorat tuntuvat erikseen, ei kyhmyjä."
+      },
+      "showIf": {
+        "context": "potilas.sukupuoli",
+        "equals": "mies"
+      }
+    },
+    {
+      "id": "penis",
+      "label": "Penis",
+      "skipText": "Penistä ei tutkittu.",
+      "finding": {
+        "normalText": "Peniksen iho ja terska ilman poikkeavaa, virtsaputken aukko normaali, esinahka liikkuu väljästi."
+      },
+      "showIf": {
+        "context": "potilas.sukupuoli",
+        "equals": "mies"
+      }
+    }
+  ]
+}

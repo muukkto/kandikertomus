@@ -1,0 +1,15 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "opettajan-palaute",
+  "version": "1.0.0",
+  "title": "Lisätiedot",
+  "skipLabel": "Ei kirjattu",
+  "blocks": [
+    {
+      "id": "kysymykset",
+      "label": "Kysymyksiä opettajalle",
+      "hint": "Kandidaatti kirjoittaa. Jätä tyhjäksi, jos kysyttävää ei ole."
+    }
+  ]
+}

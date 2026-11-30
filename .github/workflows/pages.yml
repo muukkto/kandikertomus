@@ -1,0 +1,66 @@
+name: Julkaisu
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Pull requestin uusi push peruu saman pull requestin vanhan ajon, mutta julkaisua ei peruuteta kesken.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # versiotarkistus vertaa muutoksia perushaaraan
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Pohjien versiot (julkaistu versiotiedosto on muuttumaton)
+        if: github.event_name == 'pull_request'
+        run: node tools/check-versions.mjs "origin/$BASE_REF"
+        env:
+          BASE_REF: ${{ github.base_ref }}
+      - name: Pohjat, esimerkit ja virhetestit skeemoja vasten
+        run: npm run validate && npm run validate:invalid
+      - name: Yksikkötestit
+        run: npm test
+      - name: Käännös
+        run: npm run build
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - name: Käännöksen tarkistus (CSP, ei ulkoisia osoitteita, alipolku)
+        run: node tools/check-build.mjs dist "--base=/$REPO_NAME/"
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

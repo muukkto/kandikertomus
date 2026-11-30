@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "bmi",
+  "version": "1.0.0",
+  "title": "Painoindeksi",
+  "method": "formula",
+  "inputs": [
+    {
+      "id": "height_cm",
+      "label": "Pituus",
+      "type": "number",
+      "unit": "cm",
+      "range": [
+        40,
+        230
+      ]
+    },
+    {
+      "id": "weight_kg",
+      "label": "Paino",
+      "type": "number",
+      "unit": "kg",
+      "range": [
+        1,
+        350
+      ]
+    }
+  ],
+  "formula": "weight_kg / (height_cm / 100)^2",
+  "decimals": 1,
+  "unit": "kg/m²",
+  "thresholds": [
+    {
+      "max": 18.5,
+      "text": "alipaino"
+    },
+    {
+      "min": 18.5,
+      "max": 25,
+      "text": "normaalipaino"
+    },
+    {
+      "min": 25,
+      "max": 30,
+      "text": "ylipaino"
+    },
+    {
+      "min": 30,
+      "text": "lihavuus"
+    },
+    {
+      "text": "virhe"
+    }
+  ],
+  "output": {
+    "mode": "valueWithInterpretation"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "theme.schema.json",
+  "title": "Kandikertomus: PDF-teema",
+  "description": "Yhteinen PDF-ulkoasu kaikille pohjille (PDF-12).",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": 1 },
+    "id": { "const": "theme" },
+    "version": { "$ref": "common.schema.json#/$defs/SemVer" },
+    "fonts": {
+      "type": "object",
+      "properties": {
+        "family": { "type": "string", "minLength": 1 },
+        "files": {
+          "type": "object",
+          "properties": {
+            "regular": { "type": "string", "minLength": 1 },
+            "bold": { "type": "string", "minLength": 1 },
+            "italic": { "type": "string", "minLength": 1 },
+            "boldItalic": { "type": "string", "minLength": 1 }
+          },
+          "required": ["regular", "bold", "italic", "boldItalic"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["family", "files"],
+      "additionalProperties": false
+    },
+    "sizes": {
+      "description": "Fonttikoot pisteinä.",
+      "type": "object",
+      "properties": {
+        "body": { "$ref": "#/$defs/Pt" },
+        "label": { "$ref": "#/$defs/Pt" },
+        "heading": { "$ref": "#/$defs/Pt" },
+        "header": { "$ref": "#/$defs/Pt" }
+      },
+      "required": ["body", "label", "heading", "header"],
+      "additionalProperties": false
+    },
+    "lineHeight": { "type": "number", "minimum": 1, "maximum": 3 },
+    "labelColumnWidth": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+    "colors": {
+      "type": "object",
+      "properties": {
+        "text": { "$ref": "#/$defs/Hex" },
+        "muted": { "$ref": "#/$defs/Hex" },
+        "rule": { "$ref": "#/$defs/Hex" }
+      },
+      "required": ["text", "muted", "rule"],
+      "additionalProperties": false
+    },
+    "table": {
+      "type": "object",
+      "properties": {
+        "lineWidth": { "type": "number", "minimum": 0 },
+        "cellPadding": { "type": "number", "minimum": 0 }
+      },
+      "required": ["lineWidth", "cellPadding"],
+      "additionalProperties": false
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "size": { "$ref": "common.schema.json#/$defs/PageSize" },
+        "margins": { "$ref": "common.schema.json#/$defs/Margins" }
+      },
+      "required": ["size", "margins"],
+      "additionalProperties": false
+    },
+    "header": { "$ref": "#/$defs/Band" },
+    "footer": { "$ref": "#/$defs/Band" }
+  },
+  "required": ["schemaVersion", "id", "version", "fonts", "sizes", "lineHeight", "labelColumnWidth", "colors", "table", "page"],
+  "additionalProperties": false,
+  "$defs": {
+    "Pt": { "type": "number", "minimum": 6, "maximum": 24 },
+    "Hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "Band": {
+      "type": "object",
+      "properties": {
+        "left": { "$ref": "common.schema.json#/$defs/TemplateString" },
+        "center": { "$ref": "common.schema.json#/$defs/TemplateString" },
+        "right": { "$ref": "common.schema.json#/$defs/TemplateString" }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    }
+  }
+}

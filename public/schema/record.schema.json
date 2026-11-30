@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "record.schema.json",
+  "title": "Kandikertomus: kertomus",
+  "description": "Kertomus IndexedDB:ssä ja vientitiedostossa. Sisältää kopion kootusta pohjasta (MAL-02).",
+  "type": "object",
+  "properties": {
+    "recordFormatVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tag": {
+      "type": "string"
+    },
+    "group": {
+      "type": "string",
+      "description": "Ryhmä tai kurssi (PDF-08)"
+    },
+    "organisation": {
+      "type": "string",
+      "description": "Sairaala tai organisaatio (PDF-08)"
+    },
+    "unit": {
+      "type": "string",
+      "description": "Yksikkö tai osasto (PDF-08)"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "done"
+      ]
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "template": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/FileId"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/SemVer"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "resolvedTemplate": {
+      "$ref": "#/$defs/ResolvedTemplate"
+    },
+    "answers": {
+      "description": "Vastaukset kentän osoitteella (MAL-03). Muoto riippuu kentän tyypistä.",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/Path"
+      }
+    },
+    "blocks": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/Path"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/BlockRecord"
+      }
+    },
+    "sections": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/Path"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "skipped": {
+            "type": "boolean"
+          },
+          "skipReason": {
+            "type": "string"
+          },
+          "hidden": {
+            "type": "boolean"
+          },
+          "variant": {
+            "$ref": "common.schema.json#/$defs/LocalId"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "ruleOverrides": {
+      "description": "Käsin tehdyt valinnat, jotka ohittavat säännön (KEN-14).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/Path"
+      },
+      "additionalProperties": {
+        "enum": [
+          "show",
+          "hide"
+        ]
+      }
+    }
+  },
+  "required": [
+    "recordFormatVersion",
+    "id",
+    "name",
+    "status",
+    "createdAt",
+    "updatedAt",
+    "template",
+    "resolvedTemplate",
+    "answers",
+    "blocks"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "BlockRecord": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "missing",
+            "filled",
+            "skipped"
+          ]
+        },
+        "finding": {
+          "enum": [
+            "normal",
+            "abnormal"
+          ]
+        },
+        "subfindings": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/LocalId"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "state": {
+                "enum": [
+                  "normal",
+                  "abnormal"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "state"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "skipReason": {
+          "type": "string"
+        },
+        "skipText": {
+          "description": "Käsin muokattu ohitusteksti; korvaa lohkon skipText-oletuksen.",
+          "type": "string"
+        },
+        "prevState": {
+          "description": "Tila ennen ohitusta, jotta ohituksen voi perua.",
+          "enum": [
+            "missing",
+            "filled",
+            "normal",
+            "abnormal"
+          ]
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "text": {
+          "$ref": "#/$defs/TextRecord"
+        },
+        "review": {
+          "type": "boolean",
+          "description": "Käsitelty lohko on merkitty tarkistettavaksi"
+        }
+      },
+      "required": [
+        "state"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "finding"
+            ]
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "filled"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "skipReason"
+            ]
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "skipped"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "anyOf": [
+              {
+                "required": [
+                  "skipText"
+                ]
+              },
+              {
+                "required": [
+                  "prevState"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "properties": {
+              "state": {
+                "const": "skipped"
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "TextRecord": {
+      "description": "Lopullinen teksti on synced-tilassa prefix + generated + suffix, muuten edited (GEN-06).",
+      "type": "object",
+      "properties": {
+        "generated": {
+          "type": "string"
+        },
+        "prefix": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        },
+        "edited": {
+          "type": "string"
+        },
+        "textState": {
+          "enum": [
+            "synced",
+            "edited",
+            "stale"
+          ]
+        }
+      },
+      "required": [
+        "generated",
+        "textState"
+      ],
+      "if": {
+        "properties": {
+          "textState": {
+            "enum": [
+              "edited",
+              "stale"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "edited"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "ResolvedTemplate": {
+      "description": "Pohja kokoamisen jälkeen: ei use-, omit-, add- eikä fields-avaimia.",
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/FileId"
+        },
+        "version": {
+          "$ref": "common.schema.json#/$defs/SemVer"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locale": {
+          "type": "string"
+        },
+        "startSection": {
+          "$ref": "common.schema.json#/$defs/Path"
+        },
+        "skipLabel": {
+          "type": "string"
+        },
+        "context": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/ContextName"
+          },
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/Path"
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResolvedSection"
+          },
+          "minItems": 1
+        },
+        "groups": {
+          "$ref": "common.schema.json#/$defs/Groups"
+        },
+        "rules": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Rule"
+          }
+        },
+        "pdf": {
+          "$ref": "common.schema.json#/$defs/PagePdf"
+        },
+        "interview": {
+          "description": "Haastattelunäkymän järjestys kopiona (NOP-16, MAL-02).",
+          "$ref": "interview.schema.json"
+        },
+        "calculators": {
+          "description": "Käytettyjen laskurien määrittelyt, avaimena id@version.",
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          },
+          "additionalProperties": {
+            "$ref": "calculator.schema.json"
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "id",
+        "version",
+        "title",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "ResolvedSection": {
+      "type": "object",
+      "properties": {
+        "as": {
+          "$ref": "common.schema.json#/$defs/LocalId"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "description": "Komponentin kuvaus, joka näkyy osion otsikon alla (tietomalli, Komponentti).",
+          "type": "string"
+        },
+        "origin": {
+          "description": "Komponentti, josta osio on koottu. Puuttuu pohjan omilta osioilta.",
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/FileId"
+            },
+            "version": {
+              "$ref": "common.schema.json#/$defs/SemVer"
+            }
+          },
+          "required": [
+            "id",
+            "version"
+          ],
+          "additionalProperties": false
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/ContextName"
+          }
+        },
+        "params": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "common.schema.json#/$defs/LocalId"
+          },
+          "additionalProperties": {
+            "$ref": "common.schema.json#/$defs/Scalar"
+          }
+        },
+        "skipLabel": {
+          "type": "string"
+        },
+        "layout": {
+          "enum": [
+            "default",
+            "status"
+          ]
+        },
+        "showIf": {
+          "$ref": "common.schema.json#/$defs/Condition"
+        },
+        "hideable": {
+          "type": "boolean"
+        },
+        "pdf": {
+          "$ref": "common.schema.json#/$defs/SectionPdf"
+        },
+        "addedByRule": {
+          "$ref": "common.schema.json#/$defs/LocalId"
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Block"
+          }
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResolvedSection"
+          }
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Variant"
+          },
+          "minItems": 2
+        },
+        "defaultVariant": {
+          "$ref": "common.schema.json#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "as",
+        "title"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "blocks"
+          ]
+        },
+        {
+          "required": [
+            "sections"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "Settings": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "autoDeleteDays": {
+          "enum": [
+            null,
+            30,
+            90,
+            180
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

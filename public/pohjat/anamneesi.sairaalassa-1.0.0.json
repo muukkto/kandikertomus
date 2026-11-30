@@ -1,0 +1,21 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "anamneesi.sairaalassa",
+  "version": "1.0.0",
+  "title": "Sairaalassa",
+  "skipLabel": "Ei kirjattu",
+  "pdf": {
+    "style": "prose"
+  },
+  "blocks": [
+    {
+      "id": "hoidot",
+      "label": "Aloitetut hoidot ja hoitomuutokset"
+    },
+    {
+      "id": "hoitovaste",
+      "label": "Hoitovaste"
+    }
+  ]
+}

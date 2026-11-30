@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "suunnitelma",
+  "version": "1.0.0",
+  "title": "Tutkimus- ja hoitosuunnitelma",
+  "blocks": [
+    {
+      "id": "yhteenveto",
+      "label": "Oleellinen anamneesista ja statuksesta 3–7 virkkeellä",
+      "pdfLabel": "Yhteenveto",
+      "hideable": false
+    },
+    {
+      "id": "ongelma",
+      "label": "Ongelma 1–5 sanalla",
+      "pdfLabel": "Ongelma"
+    },
+    {
+      "id": "diagnoosit",
+      "label": "Työdiagnoosit ICD-koodeineen tärkeysjärjestyksessä",
+      "pdfLabel": "Työdiagnoosit",
+      "query": [
+        {
+          "id": "lista",
+          "type": "group",
+          "repeat": true,
+          "addLabel": "Lisää diagnoosi",
+          "fields": [
+            {
+              "id": "koodi",
+              "label": "Diagnoosi",
+              "type": "choice",
+              "optionsSource": "icd10@1",
+              "ui": {
+                "widget": "search"
+              }
+            }
+          ],
+          "itemTemplate": "{koodi}"
+        }
+      ]
+    },
+    {
+      "id": "suunnitelma",
+      "label": "Suunnitelma",
+      "hint": "Tutkimukset, hoito, seuranta, kontrollien tarve"
+    },
+    {
+      "id": "jatkohoito",
+      "label": "Jatkohoitosuunnitelma"
+    }
+  ]
+}

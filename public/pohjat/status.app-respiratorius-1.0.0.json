@@ -1,0 +1,187 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.app-respiratorius",
+  "version": "1.0.0",
+  "title": "App. respiratorius",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "variants": [
+    {
+      "id": "suppea",
+      "label": "Suppea"
+    },
+    {
+      "id": "laaja",
+      "label": "Laaja"
+    }
+  ],
+  "defaultVariant": "suppea",
+  "pdf": {
+    "style": "labelColumn"
+  },
+  "blocks": [
+    {
+      "id": "hengitys",
+      "label": "Hengitystiheys ja saturaatio",
+      "query": [
+        {
+          "id": "tiheys",
+          "type": "number",
+          "label": "Hengitystiheys",
+          "unit": "/min",
+          "range": [
+            4,
+            60
+          ]
+        },
+        {
+          "id": "spo2",
+          "type": "number",
+          "label": "Happisaturaatio (SpO₂)",
+          "unit": "%",
+          "range": [
+            50,
+            100
+          ]
+        },
+        {
+          "id": "lisahappi",
+          "type": "text",
+          "label": "Lisähappi",
+          "snippets": [
+            "huoneilmalla",
+            "2 l/min lisähapella"
+          ]
+        }
+      ],
+      "template": "[Hengitystiheys {tiheys}/min.] [SpO₂ {spo2|yksikkö}][ {lisahappi}]."
+    },
+    {
+      "id": "hengenahdistus",
+      "label": "Hengenahdistus",
+      "hint": "Puhuuko lauseita vai sanoja, apulihasten käyttö, asento, huulihengitys, hengitystyyppi.",
+      "finding": {
+        "normalText": "Ei hengenahdistusta levossa, puhuu kokonaisia lauseita, ei apulihasten käyttöä."
+      }
+    },
+    {
+      "id": "rintakeha",
+      "label": "Rintakehä",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Muoto ja symmetria, liikkuvuus syvään hengittäessä, kipupisteiden palpaatio, ihonalainen ritinä.",
+      "finding": {
+        "normalText": "Rintakehä normaalin muotoinen ja liikkuu symmetrisesti.",
+        "subfindings": [
+          {
+            "id": "muoto",
+            "label": "Muoto",
+            "normalText": "Rintakehän muoto normaali.",
+            "snippets": [
+              "Rintakehä tynnyrimäinen.",
+              "Kuopparinta."
+            ]
+          },
+          {
+            "id": "liikkuvuus",
+            "label": "Liikkuvuus",
+            "normalText": "Rintakehä liikkuu symmetrisesti.",
+            "snippets": [
+              "Rintakehän liikkuvuus heikentynyt."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "aani",
+      "label": "Ääni",
+      "variants": [
+        "laaja"
+      ],
+      "finding": {
+        "normalText": "Ääni normaali, ei käheyttä."
+      }
+    },
+    {
+      "id": "yska",
+      "label": "Yskä ja ysköset",
+      "variants": [
+        "laaja"
+      ],
+      "snippets": [
+        "Limaista yskää."
+      ],
+      "finding": {
+        "normalText": "Ei yskää tutkimuksen aikana."
+      }
+    },
+    {
+      "id": "haju",
+      "label": "Hengitysilman haju",
+      "variants": [
+        "laaja"
+      ],
+      "finding": {
+        "normalText": "Ei poikkeavaa hengityksen hajua."
+      }
+    },
+    {
+      "id": "perkussio",
+      "label": "Perkussio",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Koputusäänen symmetria, painumat, hypersonori tai tympaniittinen ääni, pallean sijainti edessä ja takana.",
+      "snippets": [
+        "Painumus basaalisesti oikealla.",
+        "Koputusääni hypersonori molemmin puolin."
+      ],
+      "finding": {
+        "normalText": "Koputusääni sointuva ja symmetrinen, ei painumia."
+      }
+    },
+    {
+      "id": "auskultaatio",
+      "label": "Auskultaatio",
+      "hint": "Poikkeavista äänistä käytetään vain termejä rahina (karkea tai hienojakoinen) ja vinkuna sekä hiljentyneet hengitysäänet ja hankausääni. Kerro sijainti ja hengityksen vaihe.",
+      "finding": {
+        "normalText": "Hengitysäänet normaalit ja symmetriset, ei rahinoita eikä vinkunoita.",
+        "subfindings": [
+          {
+            "id": "hengitysaanet",
+            "label": "Hengitysäänet",
+            "normalText": "Hengitysäänet normaalit ja symmetriset.",
+            "snippets": [
+              "Hiljentyneet hengitysäänet basaalisesti oikealla.",
+              "Bronkiaalinen hengitysääni oikealla."
+            ]
+          },
+          {
+            "id": "rahinat",
+            "label": "Rahinat",
+            "normalText": "Ei rahinoita.",
+            "snippets": [
+              "Hienojakoisia rahinoita basaalisesti molemmin puolin sisäänhengityksen lopussa."
+            ]
+          },
+          {
+            "id": "vinkunat",
+            "label": "Vinkunat",
+            "normalText": "Ei vinkunoita.",
+            "snippets": [
+              "Uloshengityksen lopussa vinkunoita molemmin puolin."
+            ]
+          },
+          {
+            "id": "hankaus",
+            "label": "Hankausääni",
+            "normalText": "Ei hankausääntä."
+          }
+        ]
+      }
+    }
+  ]
+}

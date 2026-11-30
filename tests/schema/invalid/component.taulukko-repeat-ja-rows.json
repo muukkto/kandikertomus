@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "laakelista",
+  "version": "1.0.0",
+  "title": "Lääkelista",
+  "skipLabel": "Ei laadittu",
+  "blocks": [
+    {
+      "id": "laakkeet",
+      "label": "Per os -lääkkeet",
+      "output": {
+        "style": "table"
+      },
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "repeat": true,
+          "addLabel": "Lisää lääke",
+          "columns": [
+            {
+              "id": "laake",
+              "label": "Lääke",
+              "answer": "text"
+            },
+            {
+              "id": "vahvuus",
+              "label": "Vahvuus",
+              "answer": "text"
+            },
+            {
+              "id": "annostus",
+              "label": "Annostus",
+              "answer": "text"
+            }
+          ],
+          "rows": [
+            {
+              "id": "r1",
+              "label": "Rivi"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

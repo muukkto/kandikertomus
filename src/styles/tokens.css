@@ -1,0 +1,52 @@
+/* Design tokenit, teema "petrooli" (docs/HANDOFF.md, kohta Design tokenit). */
+:root {
+  --color-bg: #ffffff;
+  --color-surface: #f5f7fa;
+  --color-text: #1f2430;
+  --color-divider: #e1e5eb;
+  --rule-w: 1px;
+
+  --color-neutral-100: #ffffff;
+  --color-neutral-200: #eef0f3;
+  --color-neutral-300: #e4e8ed;
+  --color-neutral-400: #c5cbd3;
+  --color-neutral-500: #a1a9b4;
+  --color-neutral-600: #7b8491;
+  --color-neutral-700: #5a6270;
+  --color-neutral-800: #3d4450;
+  --color-neutral-900: #252a33;
+
+  --color-accent-100: #e9f6f4;
+  --color-accent-200: #cdece7;
+  --color-accent-300: #a3dcd4;
+  --color-accent-400: #69c2b6;
+  --color-accent-500: #2fa294;
+  --color-accent-600: #0f857a;
+  --color-accent: var(--color-accent-600);
+  --color-accent-700: #0c6b62;
+  --color-accent-800: #0a534c;
+  --color-accent-900: #073a35;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(31, 36, 48, 0.06);
+  --shadow-md: 0 4px 16px rgba(31, 36, 48, 0.08);
+  --shadow-lg: 0 16px 40px rgba(31, 36, 48, 0.14);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  --font-sans: "Archivo", system-ui, sans-serif;
+  --tap: 36px;
+}
+
+@media (max-width: 759px) {
+  :root {
+    --tap: 44px;
+  }
+}

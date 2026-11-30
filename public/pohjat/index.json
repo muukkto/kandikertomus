@@ -1,0 +1,170 @@
+{
+  "$schema": "../schema/index.schema.json",
+  "schemaVersion": 1,
+  "generated": "2026-11-30T23:15:28Z",
+  "files": [
+    {
+      "kind": "component",
+      "id": "anamneesi",
+      "version": "1.0.0",
+      "path": "anamneesi-1.0.0.json",
+      "sha256": "04707cda4b17086cb17e4025f0adf4d1d06bb2629bf94f3a1ccb8d030cb25f00"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.esitiedot",
+      "version": "1.0.0",
+      "path": "anamneesi.esitiedot-1.0.0.json",
+      "sha256": "4cc71a5dc4738457f60471a850d285937b21d296d0d6f4c4d043dffb20434360"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.nykysairaus",
+      "version": "1.0.0",
+      "path": "anamneesi.nykysairaus-1.0.0.json",
+      "sha256": "6b6c15e0c48d89dc9b72ebd2988d00668943060279f88a9e9cb5617e595bfaa8"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.sairaalassa",
+      "version": "1.0.0",
+      "path": "anamneesi.sairaalassa-1.0.0.json",
+      "sha256": "a729bb16f6c27db94e8f27211004716d11660d2297527ce4e9d57b3db4ccc32b"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.tulosyy",
+      "version": "1.0.0",
+      "path": "anamneesi.tulosyy-1.0.0.json",
+      "sha256": "cfb3c5f56b653a3896f963d9637cb3a9c4e2b963182e4cf7cbdaf72a11aacbf5"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.tutkimustulokset",
+      "version": "1.0.0",
+      "path": "anamneesi.tutkimustulokset-1.0.0.json",
+      "sha256": "1a1454c347d9c977e19e78474e73ba43d10c56e301e4ee16d15010047e20e176"
+    },
+    {
+      "kind": "component",
+      "id": "laakelista",
+      "version": "1.0.0",
+      "path": "laakelista-1.0.0.json",
+      "sha256": "bdf498f71d00416ab05dc5200d18dc3b5ad54b86a9747e2efa1230db091eac91"
+    },
+    {
+      "kind": "component",
+      "id": "nykytila",
+      "version": "1.0.0",
+      "path": "nykytila-1.0.0.json",
+      "sha256": "8cfb99bebb1d7b3697454a55c1061350f60f472eaf339958c3d29226ce898492"
+    },
+    {
+      "kind": "component",
+      "id": "opettajan-palaute",
+      "version": "1.0.0",
+      "path": "opettajan-palaute-1.0.0.json",
+      "sha256": "7402ec006b825253e7dae76718c4366a9126ce6380ec8910d61a70e39a25e315"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-circulatorius",
+      "version": "1.0.0",
+      "path": "status.app-circulatorius-1.0.0.json",
+      "sha256": "4c9958a5acefe8bb85564443f1cbcd3b4827513a548d92587963f125c35a52c4"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-digestorius",
+      "version": "1.0.0",
+      "path": "status.app-digestorius-1.0.0.json",
+      "sha256": "25b4b4fcfff6305011e4ae0dbd48e69b084137e775df4c91fb9a0c00c747c5c2"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-locomotorius",
+      "version": "1.0.0",
+      "path": "status.app-locomotorius-1.0.0.json",
+      "sha256": "8aabc25662154f219f59bd6dddd378b07ab00868fa349573aa9c4991b62dd1ef"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-nervosum",
+      "version": "1.0.0",
+      "path": "status.app-nervosum-1.0.0.json",
+      "sha256": "d6552b23928e52e54fe2f9021c7c6c4b0fe4670c352f0577e5a7687a73343bba"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-respiratorius",
+      "version": "1.0.0",
+      "path": "status.app-respiratorius-1.0.0.json",
+      "sha256": "d66f57e3fabbb1e22bc042dc959bf7490ec92437565c264b8786dc68b374a63b"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-urogenitalis",
+      "version": "1.0.0",
+      "path": "status.app-urogenitalis-1.0.0.json",
+      "sha256": "8de1cb38e7cc6ee548e9637e4d341f52000278956ab3d1fb008c6029b7017c3f"
+    },
+    {
+      "kind": "component",
+      "id": "status.universalis",
+      "version": "1.0.0",
+      "path": "status.universalis-1.0.0.json",
+      "sha256": "905a6c83a1dd2749cbd72823023dd55557087135ee2cc3b00c09513f7740912a"
+    },
+    {
+      "kind": "component",
+      "id": "suunnitelma",
+      "version": "1.0.0",
+      "path": "suunnitelma-1.0.0.json",
+      "sha256": "eba11bee43025ab1f1e2ef64ef8cbb4fcc0509c2ad72e4698624808b28ede46c"
+    },
+    {
+      "kind": "template",
+      "id": "yleiskertomus",
+      "version": "1.0.0",
+      "path": "yleiskertomus-1.0.0.json",
+      "sha256": "3bed366d941d8157dfe64bae9fe41794d4007a63662b66753c248d6503551500",
+      "title": "Yleiskertomus",
+      "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja opettajan palaute."
+    },
+    {
+      "kind": "theme",
+      "id": "theme",
+      "version": "1.0.0",
+      "path": "theme-1.0.0.json",
+      "sha256": "970e1dde796aa447e737f352f5686357c9b401e65405be3055325c44e45d8914"
+    },
+    {
+      "kind": "source",
+      "id": "icd10",
+      "version": "1.0.0",
+      "path": "icd10-1.0.0.json",
+      "sha256": "886058b90804dd947da29f76d39e85f9664f0abd4f01d1b57e98de246aa6987d"
+    },
+    {
+      "kind": "source",
+      "id": "laakkeet",
+      "version": "1.0.0",
+      "path": "laakkeet-1.0.0.json",
+      "sha256": "7d191cd635bb8d00cdb46dd69754eaf2cf5cd822104b6406639a80a51168ee01"
+    },
+    {
+      "kind": "interview",
+      "id": "haastattelu.yleiskertomus",
+      "version": "1.0.0",
+      "path": "haastattelu.yleiskertomus-1.0.0.json",
+      "sha256": "1d6440dca8abe4a7a69c8fa6b39eb4c41dfb0466de5572080a87436749971e73"
+    },
+    {
+      "kind": "calculator",
+      "id": "bmi",
+      "version": "1.0.0",
+      "path": "bmi-1.0.0.json",
+      "sha256": "dd2db6a1c5c88dd684c8e672bda819ebac9e98ade126f3576202f2c88eba3be2"
+    }
+  ]
+}

@@ -1,0 +1,408 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "anamneesi.tulosyy",
+  "version": "1.0.0",
+  "title": "Tulosyy",
+  "skipLabel": "Ei kysytty",
+  "hideable": false,
+  "pdf": {
+    "style": "prose"
+  },
+  "blocks": [
+    {
+      "id": "syy",
+      "label": "Tulosyy",
+      "pdfLabel": "",
+      "hideable": false,
+      "hint": "Miksi potilas tulee, milloin oire alkoi tai kuinka kauan se on kestänyt, ja mistä potilas tulee. Ajankohta suhteellisena, esim. \"eilen illalla\" (ei päivämääriä).",
+      "query": [
+        {
+          "id": "tilanne",
+          "type": "choice",
+          "label": "Tilanne",
+          "options": [
+            {
+              "value": "oire",
+              "label": "Oire tai vaiva"
+            },
+            {
+              "value": "suunniteltu",
+              "label": "Suunniteltu tutkimus tai toimenpide"
+            },
+            {
+              "value": "kontrolli",
+              "label": "Kontrolli"
+            },
+            {
+              "value": "jatkohoito",
+              "label": "Jatkohoito"
+            }
+          ],
+          "hint": "Oletuksena oire tai vaiva. Muut tilanteet muuttavat lauseen muotoa."
+        },
+        {
+          "id": "valinta",
+          "type": "choice",
+          "label": "Tulosyy",
+          "multiple": true,
+          "allowOther": true,
+          "options": [
+            {
+              "value": "rintakipu",
+              "label": "Rintakipu",
+              "text": "rintakivun"
+            },
+            {
+              "value": "hengenahdistus",
+              "label": "Hengenahdistus",
+              "text": "hengenahdistuksen"
+            },
+            {
+              "value": "rytmihairio",
+              "label": "Sydämentykytys tai rytmihäiriö",
+              "text": "sydämentykytyksen"
+            },
+            {
+              "value": "pyortyminen",
+              "label": "Pyörtyminen",
+              "text": "pyörtymisen"
+            },
+            {
+              "value": "huimaus",
+              "label": "Huimaus",
+              "text": "huimauksen"
+            },
+            {
+              "value": "turvotus",
+              "label": "Turvotus",
+              "text": "turvotuksen"
+            },
+            {
+              "value": "korkea_verenpaine",
+              "label": "Kohonnut verenpaine",
+              "text": "kohonneen verenpaineen"
+            },
+            {
+              "value": "yska",
+              "label": "Yskä",
+              "text": "yskän"
+            },
+            {
+              "value": "infektio",
+              "label": "Kuume tai infektio",
+              "text": "kuumeen"
+            },
+            {
+              "value": "vatsaoire",
+              "label": "Vatsakipu",
+              "text": "vatsakivun"
+            },
+            {
+              "value": "pahoinvointi",
+              "label": "Pahoinvointi tai oksentelu",
+              "text": "pahoinvoinnin"
+            },
+            {
+              "value": "ripuli",
+              "label": "Ripuli",
+              "text": "ripulin"
+            },
+            {
+              "value": "ummetus",
+              "label": "Ummetus",
+              "text": "ummetuksen"
+            },
+            {
+              "value": "gi_verenvuoto",
+              "label": "Ruoansulatuskanavan verenvuoto",
+              "text": "ruoansulatuskanavan verenvuodon"
+            },
+            {
+              "value": "virtsatie",
+              "label": "Virtsatieoireet",
+              "text": "virtsatieoireiden"
+            },
+            {
+              "value": "paansarky",
+              "label": "Päänsärky",
+              "text": "päänsäryn"
+            },
+            {
+              "value": "neurologinen",
+              "label": "Neurologinen oire",
+              "text": "neurologisten oireiden"
+            },
+            {
+              "value": "halvaus",
+              "label": "Halvausoireet",
+              "text": "halvausoireiden"
+            },
+            {
+              "value": "kouristus",
+              "label": "Kouristuskohtaus",
+              "text": "kouristuskohtauksen"
+            },
+            {
+              "value": "sekavuus",
+              "label": "Sekavuus",
+              "text": "sekavuuden"
+            },
+            {
+              "value": "tajunta",
+              "label": "Tajunnan tason lasku",
+              "text": "tajunnan tason laskun"
+            },
+            {
+              "value": "selkakipu",
+              "label": "Selkäkipu",
+              "text": "selkäkivun"
+            },
+            {
+              "value": "nivelkipu",
+              "label": "Nivel- tai raajakipu",
+              "text": "nivel- tai raajakivun"
+            },
+            {
+              "value": "vamma",
+              "label": "Vamma tai tapaturma",
+              "text": "vamman"
+            },
+            {
+              "value": "kaatuilu",
+              "label": "Kaatuilu",
+              "text": "kaatuilun"
+            },
+            {
+              "value": "kipu_muu",
+              "label": "Muu kipu",
+              "text": "kivun"
+            },
+            {
+              "value": "ihottuma",
+              "label": "Ihottuma tai ihomuutos",
+              "text": "ihottuman"
+            },
+            {
+              "value": "allergia",
+              "label": "Allerginen reaktio",
+              "text": "allergisen reaktion"
+            },
+            {
+              "value": "verenvuoto",
+              "label": "Verenvuoto",
+              "text": "verenvuodon"
+            },
+            {
+              "value": "yleistila",
+              "label": "Yleistilan lasku",
+              "text": "yleistilan laskun"
+            },
+            {
+              "value": "vasymys",
+              "label": "Väsymys",
+              "text": "väsymyksen"
+            },
+            {
+              "value": "laihtuminen",
+              "label": "Painon lasku",
+              "text": "painon laskun"
+            },
+            {
+              "value": "ruokahalu",
+              "label": "Ruokahalun lasku",
+              "text": "ruokahalun laskun"
+            },
+            {
+              "value": "sokeri",
+              "label": "Verensokerin vaihtelu",
+              "text": "verensokerin vaihtelun"
+            },
+            {
+              "value": "mieliala",
+              "label": "Mielialaoireet tai ahdistus",
+              "text": "mielialaoireiden"
+            },
+            {
+              "value": "paihde",
+              "label": "Päihtymys tai myrkytys",
+              "text": "päihtymyksen tai myrkytyksen"
+            }
+          ],
+          "hint": "Hae listasta tai kirjoita muu syy lauseeseen sopivassa muodossa, esim. \"nielemisvaikeuden\". Valinnat tulevat tekstiin ja korostavat tulosyyhyn liittyvät statusosiot."
+        },
+        {
+          "id": "alkoi",
+          "type": "choice",
+          "label": "Alkoi",
+          "options": [
+            {
+              "value": "tanaan",
+              "label": "Tänään",
+              "text": "tänään"
+            },
+            {
+              "value": "aamulla",
+              "label": "Tänä aamuna",
+              "text": "tänä aamuna"
+            },
+            {
+              "value": "yolla",
+              "label": "Viime yönä",
+              "text": "viime yönä"
+            },
+            {
+              "value": "eilen",
+              "label": "Eilen",
+              "text": "eilen"
+            },
+            {
+              "value": "eilen_illalla",
+              "label": "Eilen illalla",
+              "text": "eilen illalla"
+            },
+            {
+              "value": "tunteja",
+              "label": "Muutama tunti sitten",
+              "text": "muutama tunti sitten"
+            },
+            {
+              "value": "kaksi_paivaa",
+              "label": "2 päivää sitten",
+              "text": "kaksi päivää sitten"
+            },
+            {
+              "value": "kolme_paivaa",
+              "label": "3 päivää sitten",
+              "text": "kolme päivää sitten"
+            },
+            {
+              "value": "viikko",
+              "label": "Viikko sitten",
+              "text": "viikko sitten"
+            },
+            {
+              "value": "kaksi_viikkoa",
+              "label": "2 viikkoa sitten",
+              "text": "kaksi viikkoa sitten"
+            },
+            {
+              "value": "kuukausi",
+              "label": "Kuukausi sitten",
+              "text": "kuukausi sitten"
+            },
+            {
+              "value": "vuosia",
+              "label": "Vuosia sitten",
+              "text": "vuosia sitten"
+            }
+          ],
+          "showIf": {
+            "any": [
+              {
+                "field": "tilanne",
+                "empty": true
+              },
+              {
+                "field": "tilanne",
+                "equals": "oire"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lisatieto",
+          "type": "text",
+          "label": "Tarkenne tai lisätieto",
+          "multiline": true,
+          "snippets": [
+            "Alkoi äkillisesti.",
+            "Oireet ovat pahentuneet vähitellen.",
+            "Vastaavia oireita on ollut aiemmin."
+          ],
+          "hint": "Esim. \"Kipu on puristavaa ja säteilee vasempaan käsivarteen.\""
+        },
+        {
+          "id": "lahete",
+          "type": "choice",
+          "label": "Lähettävä taho",
+          "options": [
+            {
+              "value": "itse",
+              "label": "Hakeutunut itse",
+              "text": "Hakeutunut itse hoitoon"
+            },
+            {
+              "value": "paivystys",
+              "label": "Päivystys",
+              "text": "Tullut päivystyksen kautta"
+            },
+            {
+              "value": "ensihoito",
+              "label": "Ensihoito",
+              "text": "Tuotu ensihoidon kuljettamana"
+            },
+            {
+              "value": "terveyskeskus",
+              "label": "Terveyskeskus",
+              "text": "Lähete terveyskeskuksesta"
+            },
+            {
+              "value": "tyoterveys",
+              "label": "Työterveyshuolto",
+              "text": "Lähete työterveyshuollosta"
+            },
+            {
+              "value": "yksityinen",
+              "label": "Yksityislääkäri",
+              "text": "Lähete yksityislääkäriltä"
+            },
+            {
+              "value": "toinen_sairaala",
+              "label": "Toinen sairaala",
+              "text": "Siirtynyt toisesta sairaalasta"
+            },
+            {
+              "value": "ajanvaraus",
+              "label": "Ajanvaraus",
+              "text": "Tullut ajanvarauksella"
+            }
+          ]
+        }
+      ],
+      "template": "[Tulee {valinta|ja} vuoksi.] [{lisatieto}] [{lahete}.]",
+      "output": {
+        "variants": [
+          {
+            "when": {
+              "field": "tilanne",
+              "equals": "kontrolli"
+            },
+            "template": "Tulee kontrollikäynnille[ {valinta|ja} vuoksi]. [{lisatieto}] [{lahete}.]"
+          },
+          {
+            "when": {
+              "field": "tilanne",
+              "equals": "suunniteltu"
+            },
+            "template": "Tulee suunniteltuun tutkimukseen tai toimenpiteeseen[ {valinta|ja} vuoksi]. [{lisatieto}] [{lahete}.]"
+          },
+          {
+            "when": {
+              "field": "tilanne",
+              "equals": "jatkohoito"
+            },
+            "template": "Tulee jatkohoitoon[ {valinta|ja} vuoksi]. [{lisatieto}] [{lahete}.]"
+          },
+          {
+            "when": {
+              "field": "alkoi",
+              "empty": false
+            },
+            "template": "[Tulee {alkoi} alkaneen {valinta|ja} vuoksi.] [{lisatieto}] [{lahete}.]"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "status.app-nervosum",
+  "version": "1.0.0",
+  "title": "App. nervosum",
+  "blocks": [
+    {
+      "id": "tajunta",
+      "label": "Tajunta ja orientaatio",
+      "finding": {
+        "normalText": "Tajunta normaali, orientoitunut aikaan, paikkaan ja henkilöön."
+      },
+      "skipText": "Orientaatiota ei tutkittu.",
+      "snippets": [
+        "Desorientoitunut aikaan.",
+        "Uninen mutta herätettävissä."
+      ],
+      "lable": "Tajunta"
+    },
+    {
+      "id": "gcs",
+      "label": "GCS",
+      "query": [
+        {
+          "id": "tulos",
+          "type": "calculator",
+          "calculator": "gcs@1"
+        }
+      ]
+    },
+    {
+      "id": "refleksit",
+      "label": "Refleksit",
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "columns": [
+            {
+              "id": "oikea",
+              "label": "Oikea",
+              "answer": "choice",
+              "options": [
+                "++",
+                "+",
+                "heikko",
+                "0"
+              ]
+            },
+            {
+              "id": "vasen",
+              "label": "Vasen",
+              "answer": "choice",
+              "options": [
+                "++",
+                "+",
+                "heikko",
+                "0"
+              ]
+            }
+          ],
+          "rows": [
+            {
+              "id": "biceps",
+              "label": "Biceps"
+            },
+            {
+              "id": "patella",
+              "label": "Patella"
+            },
+            {
+              "id": "akilles",
+              "label": "Akilles"
+            },
+            {
+              "id": "babinski",
+              "label": "Babinski",
+              "options": [
+                "negatiivinen",
+                "positiivinen"
+              ]
+            }
+          ]
+        }
+      ],
+      "finding": {
+        "normalAnswers": {
+          "taulukko": {
+            "biceps": {
+              "oikea": "+",
+              "vasen": "+"
+            },
+            "patella": {
+              "oikea": "+",
+              "vasen": "+"
+            },
+            "akilles": {
+              "oikea": "+",
+              "vasen": "+"
+            },
+            "babinski": {
+              "oikea": "negatiivinen",
+              "vasen": "negatiivinen"
+            }
+          }
+        }
+      },
+      "output": {
+        "variants": [
+          {
+            "when": {
+              "columnsEqual": [
+                "taulukko.oikea",
+                "taulukko.vasen"
+              ]
+            },
+            "template": "Refleksit symmetriset."
+          },
+          {
+            "style": "table"
+          }
+        ]
+      }
+    }
+  ]
+}

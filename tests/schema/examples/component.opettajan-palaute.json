@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": "opettajan-palaute",
+  "version": "1.0.0",
+  "title": "Opettajan palaute",
+  "hideable": false,
+  "blocks": [
+    {
+      "id": "palaute",
+      "label": "Opettajan palaute, päiväys ja allekirjoitus",
+      "query": [
+        {
+          "id": "tila",
+          "type": "static",
+          "content": "blank",
+          "height": 120
+        },
+        {
+          "id": "arvio",
+          "type": "static",
+          "content": "checkboxes",
+          "options": [
+            "Hyväksytty",
+            "Hylätty"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysymykset",
+      "label": "Kysymyksiä opettajalle",
+      "query": [
+        {
+          "id": "teksti",
+          "label": "Kysymykset",
+          "type": "text",
+          "multiline": true
+        }
+      ]
+    }
+  ]
+}

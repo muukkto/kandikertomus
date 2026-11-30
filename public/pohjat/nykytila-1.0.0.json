@@ -1,0 +1,60 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "nykytila",
+  "version": "1.0.0",
+  "title": "Nykytila",
+  "description": "Tutkimusajankohta ja seitsemän statusosiota. Status merkitään ensin normaaliksi ja sen jälkeen muutetaan poikkeavat löydökset.",
+  "skipLabel": "Ei tutkittu",
+  "pdf": {
+    "pageBreakBefore": true,
+    "style": "labelColumn"
+  },
+  "blocks": [
+    {
+      "id": "ajankohta",
+      "label": "Tutkittu",
+      "hideable": false,
+      "query": [
+        {
+          "id": "aika",
+          "type": "datetime",
+          "label": "Tutkimusajankohta",
+          "precision": "minute",
+          "defaultNow": true
+        }
+      ],
+      "template": "{aika}"
+    }
+  ],
+  "sections": [
+    {
+      "use": "status.universalis@1",
+      "as": "universalis"
+    },
+    {
+      "use": "status.app-nervosum@1",
+      "as": "nervosum"
+    },
+    {
+      "use": "status.app-locomotorius@1",
+      "as": "locomotorius"
+    },
+    {
+      "use": "status.app-circulatorius@1",
+      "as": "circulatorius"
+    },
+    {
+      "use": "status.app-respiratorius@1",
+      "as": "respiratorius"
+    },
+    {
+      "use": "status.app-digestorius@1",
+      "as": "digestorius"
+    },
+    {
+      "use": "status.app-urogenitalis@1",
+      "as": "urogenitalis"
+    }
+  ]
+}

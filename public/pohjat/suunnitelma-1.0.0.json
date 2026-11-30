@@ -1,0 +1,88 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "suunnitelma",
+  "version": "1.0.0",
+  "title": "Tutkimus- ja hoitosuunnitelma",
+  "skipLabel": "Ei kirjattu",
+  "blocks": [
+    {
+      "id": "yhteenveto",
+      "label": "Yhteenveto",
+      "hideable": false,
+      "hint": "Oleellinen anamneesista ja statuksesta 3–7 virkkeellä."
+    },
+    {
+      "id": "ongelma",
+      "label": "Ongelma",
+      "hint": "1–5 sanalla."
+    },
+    {
+      "id": "diagnoosit",
+      "label": "Työdiagnoosit",
+      "hint": "Kaikki työdiagnoosit ICD-10-koodeineen tämänkertaisessa tärkeysjärjestyksessä.",
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "label": "Diagnoosit",
+          "repeat": true,
+          "addLabel": "Lisää diagnoosi",
+          "lookup": {
+            "source": "icd10@1",
+            "label": "Hae diagnoosi ICD-10-koodilla tai nimellä",
+            "fill": {
+              "diagnoosi": "label",
+              "koodi": "code"
+            }
+          },
+          "columns": [
+            {
+              "id": "diagnoosi",
+              "label": "Diagnoosi",
+              "answer": "text"
+            },
+            {
+              "id": "koodi",
+              "label": "ICD-10",
+              "answer": "text"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "style": "table"
+      }
+    },
+    {
+      "id": "suunnitelma",
+      "label": "Suunnitelma",
+      "query": [
+        {
+          "id": "tutkimukset",
+          "type": "text",
+          "label": "Tutkimukset",
+          "multiline": true
+        },
+        {
+          "id": "hoito",
+          "type": "text",
+          "label": "Hoito",
+          "multiline": true
+        },
+        {
+          "id": "seuranta",
+          "type": "text",
+          "label": "Seuranta ja kontrollit",
+          "multiline": true
+        }
+      ],
+      "template": "[Tutkimukset: {tutkimukset}.] [Hoito: {hoito}.] [Seuranta: {seuranta}.]"
+    },
+    {
+      "id": "jatkohoito",
+      "label": "Jatkohoitosuunnitelma",
+      "hint": "Sairauden vaikutus tuleviin toimintoihin, avun- ja apuvälinetarve."
+    }
+  ]
+}

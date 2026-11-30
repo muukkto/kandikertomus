@@ -1,0 +1,27 @@
+{
+  "$schema": "../../../public/schema/source.schema.json",
+  "schemaVersion": 1,
+  "id": "icd10",
+  "version": "2026.1.0",
+  "title": "ICD-10",
+  "origin": {
+    "name": "THL – Tautiluokitus ICD-10",
+    "oid": "1.2.246.537.6.1",
+    "url": "https://koodistopalvelu.kanta.fi/codeserver/pages/classification-view-page.xhtml?classificationKey=23&versionKey=58",
+    "retrieved": "2026-11-05"
+  },
+  "textTemplate": "{label} ({code})",
+  "items": [
+    {
+      "code": "I10",
+      "label": "Essentiaalinen verenpainetauti",
+      "search": [
+        "hypertensio"
+      ]
+    },
+    {
+      "code": "E11.9",
+      "label": "Tyypin 2 diabetes ilman komplikaatioita"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "laakelista",
+  "version": "1.0.0",
+  "title": "Lääkelista",
+  "skipLabel": "Ei kirjattu",
+  "blocks": [
+    {
+      "id": "laakkeet",
+      "label": "Per os -lääkkeet",
+      "hint": "Potilaan per os -lääkkeet kotiutuessa. Reseptit kirjoitetaan erikseen reseptilomakkeelle.",
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "label": "Lääkkeet",
+          "repeat": true,
+          "addLabel": "Lisää lääke",
+          "lookup": {
+            "source": "laakkeet@1",
+            "label": "Hae lääke kauppanimellä, vaikuttavalla aineella tai ATC-koodilla",
+            "fill": {
+              "kauppanimi": "data.kauppanimi",
+              "vaikuttava_aine": "data.vaikuttava_aine",
+              "vahvuus": "data.vahvuus"
+            }
+          },
+          "columns": [
+            {
+              "id": "kauppanimi",
+              "label": "Kauppanimi",
+              "answer": "text"
+            },
+            {
+              "id": "vaikuttava_aine",
+              "label": "Vaikuttava aine",
+              "answer": "text"
+            },
+            {
+              "id": "vahvuus",
+              "label": "Vahvuus",
+              "answer": "text"
+            },
+            {
+              "id": "annostus",
+              "label": "Annostus",
+              "answer": "text"
+            },
+            {
+              "id": "kayttoaihe",
+              "label": "Käyttöaihe",
+              "answer": "text"
+            },
+            {
+              "id": "muutos",
+              "label": "Muutos",
+              "answer": "choice",
+              "options": [
+                "ennallaan",
+                "aloitettu",
+                "muutettu",
+                "lopetettu"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "style": "table"
+      }
+    }
+  ]
+}

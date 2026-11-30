@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "component.schema.json",
+  "title": "Kandikertomus: komponentti",
+  "description": "Uudelleenkäytettävä osio. Lohkot tulevat ennen alaosioita (POH-07).",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/FileId"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/ContextName"
+      },
+      "uniqueItems": true
+    },
+    "params": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/LocalId"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/ParamDef"
+      }
+    },
+    "skipLabel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "layout": {
+      "description": "status: tiivis tila ja joukkomerkinnät käytössä (POH-20).",
+      "enum": [
+        "default",
+        "status"
+      ]
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Block"
+      },
+      "minItems": 1
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/SectionEntry"
+      },
+      "minItems": 1
+    },
+    "showIf": {
+      "$ref": "common.schema.json#/$defs/Condition"
+    },
+    "hideable": {
+      "type": "boolean"
+    },
+    "pdf": {
+      "$ref": "common.schema.json#/$defs/SectionPdf"
+    },
+    "variants": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Variant"
+      },
+      "minItems": 2
+    },
+    "defaultVariant": {
+      "$ref": "common.schema.json#/$defs/LocalId"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "title"
+  ],
+  "anyOf": [
+    {
+      "required": [
+        "blocks"
+      ]
+    },
+    {
+      "required": [
+        "sections"
+      ]
+    }
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ParamDef": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "string",
+            "number",
+            "boolean"
+          ]
+        },
+        "default": {
+          "$ref": "common.schema.json#/$defs/Scalar"
+        },
+        "description": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

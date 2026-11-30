@@ -1,0 +1,93 @@
+{
+  "$schema": "../../../public/schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.universalis",
+  "version": "1.0.0",
+  "title": "Status universalis",
+  "skipLabel": "Ei tutkittu",
+  "blocks": [
+    {
+      "id": "iho",
+      "label": "Iho",
+      "hint": "väri, kosteus, kimmoisuus, pigmentaatiot, ihottumat, arvet, verenpurkaumat",
+      "skipText": "Ihoa ei tutkittu.",
+      "finding": {
+        "normalText": "Iho normaalin värinen, kostea ja kimmoisa. Ei ihottumia, arpia eikä verenpurkaumia.",
+        "subfindings": [
+          {
+            "id": "vari",
+            "label": "Väri",
+            "normalText": "Ihon väri normaali.",
+            "snippets": [
+              "Iho kalpea.",
+              "Iho ikterinen."
+            ]
+          },
+          {
+            "id": "kosteus",
+            "label": "Kosteus ja kimmoisuus",
+            "normalText": "Iho kostea ja kimmoisa.",
+            "snippets": [
+              "Iho kuiva."
+            ]
+          },
+          {
+            "id": "ihottumat",
+            "label": "Ihottumat",
+            "normalText": "Ei ihottumia."
+          },
+          {
+            "id": "arvet",
+            "label": "Arvet",
+            "normalText": "Ei arpia.",
+            "snippets": [
+              "Vanha leikkausarpi oikeassa alavatsassa."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "mittaukset",
+      "label": "Mittaukset",
+      "query": [
+        {
+          "id": "pituus",
+          "label": "Pituus",
+          "type": "number",
+          "unit": "cm",
+          "range": [
+            40,
+            230
+          ]
+        },
+        {
+          "id": "paino",
+          "label": "Paino",
+          "type": "number",
+          "unit": "kg",
+          "range": [
+            1,
+            350
+          ],
+          "decimals": 1
+        },
+        {
+          "id": "bmi",
+          "label": "BMI",
+          "type": "calculator",
+          "calculator": "bmi",
+          "inputs": {
+            "height_cm": {
+              "live": "pituus"
+            },
+            "weight_kg": {
+              "live": "paino"
+            }
+          }
+        }
+      ],
+      "template": "Pituus {pituus|yksikkö}, paino {paino|yksikkö}[, BMI {bmi}]."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "id": "anamneesi.tutkimustulokset",
+  "version": "1.0.0",
+  "title": "Tähänastiset tutkimustulokset",
+  "skipLabel": "Ei tutkittu",
+  "blocks": [
+    {
+      "id": "ekg",
+      "label": "EKG"
+    },
+    {
+      "id": "laboratorio",
+      "label": "Laboratoriotulokset",
+      "output": {
+        "style": "table"
+      },
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "repeat": true,
+          "addLabel": "Lisää koe",
+          "columns": [
+            {
+              "id": "koe",
+              "label": "Koe",
+              "answer": "text"
+            },
+            {
+              "id": "tulos",
+              "label": "Tulos",
+              "answer": "number",
+              "decimals": 1
+            },
+            {
+              "id": "yksikko",
+              "label": "Yksikkö",
+              "answer": "text"
+            },
+            {
+              "id": "viite",
+              "label": "Viitearvot",
+              "answer": "text"
+            }
+          ],
+          "suggestions": [
+            {
+              "id": "hb",
+              "label": "B-Hb",
+              "cells": {
+                "koe": {
+                  "default": "B-Hb"
+                },
+                "tulos": {
+                  "decimals": 0
+                },
+                "yksikko": {
+                  "default": "g/l"
+                },
+                "viite": {
+                  "default": "117–155"
+                }
+              }
+            },
+            {
+              "id": "crp",
+              "label": "P-CRP",
+              "cells": {
+                "koe": {
+                  "default": "P-CRP"
+                },
+                "tulos": {
+                  "decimals": 0
+                },
+                "yksikko": {
+                  "default": "mg/l"
+                },
+                "viite": {
+                  "default": "< 3"
+                }
+              }
+            },
+            {
+              "id": "krea",
+              "label": "P-Krea",
+              "cells": {
+                "koe": {
+                  "default": "P-Krea"
+                },
+                "tulos": {
+                  "decimals": 0
+                },
+                "yksikko": {
+                  "default": "µmol/l"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kuvantaminen",
+      "label": "Kuvantamistulokset"
+    }
+  ]
+}

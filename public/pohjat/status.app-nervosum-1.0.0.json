@@ -1,0 +1,307 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.app-nervosum",
+  "version": "1.0.0",
+  "title": "App. nervosum",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "variants": [
+    {
+      "id": "suppea",
+      "label": "Suppea"
+    },
+    {
+      "id": "laaja",
+      "label": "Laaja"
+    }
+  ],
+  "defaultVariant": "suppea",
+  "pdf": {
+    "style": "twoColumn"
+  },
+  "blocks": [
+    {
+      "id": "tajunta",
+      "label": "Tajunta ja orientaatio",
+      "pdf": {
+        "column": "left"
+      },
+      "skipText": "Orientaatiota ei tutkittu.",
+      "snippets": [
+        "Desorientoitunut aikaan.",
+        "Uninen mutta herätettävissä."
+      ],
+      "finding": {
+        "normalText": "Tajunta normaali, orientoitunut aikaan, paikkaan ja henkilöön."
+      }
+    },
+    {
+      "id": "puhe",
+      "label": "Puhe",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Sujuvuus, ymmärrettävyys, sananlöytäminen (dysfasia), artikulaatio (dysartria).",
+      "snippets": [
+        "Puhe dysartrista.",
+        "Sananlöytämisvaikeutta."
+      ],
+      "finding": {
+        "normalText": "Puhe sujuvaa ja ymmärrettävää, ei dysfasiaa eikä dysartriaa."
+      }
+    },
+    {
+      "id": "muisti",
+      "label": "Muisti",
+      "pdf": {
+        "column": "left"
+      },
+      "finding": {
+        "normalText": "Muisti ja ajatuksenjuoksu keskustelun perusteella normaalit."
+      }
+    },
+    {
+      "id": "aivohermot",
+      "label": "Aivohermot",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Seulontaan riittävät silmät, kasvot ja puhe: pupillat (koko, symmetria, valo- ja konvergenssireaktio), näkökentät sormiperimetrialla, silmien liikkeet ja nystagmus, kasvojen tunto (V) ja liikkeet (VII), kuulo (VIII), kitapurje ja nielu (IX–X), kieli (XII).",
+      "finding": {
+        "normalText": "Pupillat yhtä suuret ja reagoivat normaalisti, silmien liikkeet vapaat, ei nystagmusta. Kasvojen tunto ja liikkeet symmetriset, kuulo karkeasti normaali, kieli keskellä.",
+        "subfindings": [
+          {
+            "id": "pupillat",
+            "label": "Pupillat",
+            "normalText": "Pupillat yhtä suuret, valo- ja konvergenssireaktiot normaalit."
+          },
+          {
+            "id": "silmanliikkeet",
+            "label": "Silmien liikkeet",
+            "normalText": "Silmien liikkeet vapaat, ei nystagmusta."
+          },
+          {
+            "id": "kasvot",
+            "label": "Kasvot",
+            "normalText": "Kasvojen tunto ja liikkeet symmetriset."
+          },
+          {
+            "id": "kuulo",
+            "label": "Kuulo",
+            "variants": [
+              "laaja"
+            ],
+            "normalText": "Kuulo karkeasti normaali."
+          },
+          {
+            "id": "nielu_kieli",
+            "label": "Nielu ja kieli",
+            "variants": [
+              "laaja"
+            ],
+            "normalText": "Kitapurje nousee symmetrisesti, kieli keskellä."
+          }
+        ]
+      }
+    },
+    {
+      "id": "silmanpohjat",
+      "label": "Silmänpohjat",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Näköhermon pää (papilla), verisuonet ja laskimosykintä, vuodot, eksudaatit.",
+      "skipText": "Silmänpohjia ei tutkittu.",
+      "finding": {
+        "normalText": "Papillat tarkkarajaiset, ei vuotoja eikä eksudaatteja."
+      }
+    },
+    {
+      "id": "motoriikka",
+      "label": "Motoriikka ja lihasvoima",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Lihasmassa, atrofiat ja faskikulaatiot; peruskoe (yläraajat suorina eteen kämmenet ylöspäin silmät kiinni 20–30 s); puristusvoima; kanta- ja varvaskävely; kyykistyminen; lihastonus (spastisiteetti, rigiditeetti, hypotonia).",
+      "snippets": [
+        "Peruskokeessa vasen yläraaja pronatoituu ja laskee.",
+        "Vasemman käden puristusvoima heikentynyt."
+      ],
+      "finding": {
+        "normalText": "Ei atrofioita eikä faskikulaatioita. Peruskoe normaali, puristusvoimat symmetriset, kanta- ja varvaskävely sekä kyykistyminen onnistuvat. Lihastonus normaali."
+      }
+    },
+    {
+      "id": "vapina",
+      "label": "Vapina ja pakkoliikkeet",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "right"
+      },
+      "finding": {
+        "normalText": "Ei vapinaa eikä pakkoliikkeitä."
+      }
+    },
+    {
+      "id": "koordinaatio",
+      "label": "Koordinaatio",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Sormi–nenäpää- ja kantapää–polvikokeet, diadokokineesi, Romberg.",
+      "finding": {
+        "normalText": "Sormi–nenäpää- ja kantapää–polvikokeet sekä diadokokineesi sujuvat, Romberg negatiivinen."
+      }
+    },
+    {
+      "id": "refleksit",
+      "label": "Refleksit",
+      "pdf": {
+        "column": "right"
+      },
+      "finding": {
+        "normalText": "Jänneheijasteet normaalit ja symmetriset, Babinski negatiivinen molemmin puolin.",
+        "normalAnswers": {
+          "taulukko": {
+            "biceps": {
+              "oikea": "+",
+              "vasen": "+"
+            },
+            "triceps": {
+              "oikea": "+",
+              "vasen": "+"
+            },
+            "patella": {
+              "oikea": "+",
+              "vasen": "+"
+            },
+            "akilles": {
+              "oikea": "+",
+              "vasen": "+"
+            },
+            "babinski": {
+              "oikea": "negatiivinen",
+              "vasen": "negatiivinen"
+            }
+          }
+        }
+      },
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "label": "Jänneheijasteet",
+          "columns": [
+            {
+              "id": "oikea",
+              "label": "Oikea",
+              "answer": "choice",
+              "options": [
+                "0",
+                "heikko",
+                "+",
+                "++",
+                "klonus"
+              ]
+            },
+            {
+              "id": "vasen",
+              "label": "Vasen",
+              "answer": "choice",
+              "options": [
+                "0",
+                "heikko",
+                "+",
+                "++",
+                "klonus"
+              ]
+            }
+          ],
+          "rows": [
+            {
+              "id": "biceps",
+              "label": "Biceps"
+            },
+            {
+              "id": "triceps",
+              "label": "Triceps"
+            },
+            {
+              "id": "patella",
+              "label": "Patella"
+            },
+            {
+              "id": "akilles",
+              "label": "Akilles"
+            },
+            {
+              "id": "babinski",
+              "label": "Babinski",
+              "options": [
+                "negatiivinen",
+                "positiivinen"
+              ]
+            }
+          ]
+        }
+      ],
+      "output": {
+        "style": "table"
+      }
+    },
+    {
+      "id": "meningeaaliset",
+      "label": "Niskajäykkyys ja ärsytyskokeet",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "left"
+      },
+      "snippets": [
+        "Niskajäykkyys.",
+        "Lasègue positiivinen oikealla.",
+        "Kernig positiivinen."
+      ],
+      "finding": {
+        "normalText": "Ei niskajäykkyyttä, Lasègue ja Kernig negatiiviset."
+      }
+    },
+    {
+      "id": "tunto",
+      "label": "Tuntoaisti",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Kosketus- ja terävätunto sekä värinä- ja asentotunto raajoissa. Puolierot, tuntoraja vartalolla, dermatomi, ääreishermon alue, sukka–hansikasjakauma.",
+      "snippets": [
+        "Sukkamainen tuntoalue molemmissa alaraajoissa.",
+        "Värinätunto heikentynyt molempien isovarpaiden kohdalla."
+      ],
+      "finding": {
+        "normalText": "Kosketus- ja terävätunto symmetriset, värinä- ja asentotunto säilyneet alaraajojen kärkiosissa."
+      }
+    },
+    {
+      "id": "kavely",
+      "label": "Kävely ja liikkuminen",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Tasapaino, symmetria, askelpituus, raideleveys, myötäliikkeet, viivakävely.",
+      "snippets": [
+        "Kävely leveäraiteista.",
+        "Liikkuu rollaattorin kanssa."
+      ],
+      "finding": {
+        "normalText": "Kävely symmetristä, myötäliikkeet normaalit, viivakävely onnistuu. Liikkuu ilman apuvälineitä."
+      }
+    }
+  ]
+}

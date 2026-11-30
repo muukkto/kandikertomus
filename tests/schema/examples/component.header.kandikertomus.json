@@ -1,0 +1,33 @@
+{
+  "$schema": "../../../public/schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "header.kandikertomus",
+  "version": "1.0.0",
+  "title": "Ylätunniste",
+  "hideable": false,
+  "params": {
+    "organisaatio": {
+      "type": "string",
+      "default": "HUS Helsingin yliopistollinen sairaala"
+    },
+    "yksikko": {
+      "type": "string",
+      "description": "Sairaalan ja yksikön nimi"
+    }
+  },
+  "blocks": [
+    {
+      "id": "otsikko",
+      "label": "Kertomus",
+      "hideable": false,
+      "query": [
+        {
+          "id": "teksti",
+          "type": "static",
+          "content": "text",
+          "text": "{params.organisaatio}, {params.yksikko}"
+        }
+      ]
+    }
+  ]
+}

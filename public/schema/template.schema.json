@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "template.schema.json",
+  "title": "Kandikertomus: pohja",
+  "description": "Kertomustyypin pohja, joka kootaan komponenteista (luku 4).",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/FileId"
+    },
+    "version": {
+      "$ref": "common.schema.json#/$defs/SemVer"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string",
+      "default": "fi"
+    },
+    "startSection": {
+      "$ref": "common.schema.json#/$defs/Path"
+    },
+    "interview": {
+      "description": "Haastattelunäkymän järjestys: viittaus tiedostoon pääversiolla, esim. haastattelu.yleiskertomus@1 (NOP-16).",
+      "$ref": "common.schema.json#/$defs/Ref"
+    },
+    "skipLabel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context": {
+      "description": "Kontekstiarvot ja kentät, joista ne tulevat (POH-12).",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/ContextName"
+      },
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/Path"
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/SectionEntry"
+      },
+      "minItems": 1
+    },
+    "groups": {
+      "$ref": "common.schema.json#/$defs/Groups"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Rule"
+      }
+    },
+    "pdf": {
+      "$ref": "common.schema.json#/$defs/PagePdf"
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "version",
+    "title",
+    "sections"
+  ],
+  "additionalProperties": false
+}

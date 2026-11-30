@@ -1,0 +1,50 @@
+{
+  "$schema": "../schema/theme.schema.json",
+  "schemaVersion": 1,
+  "id": "theme",
+  "version": "1.0.0",
+  "fonts": {
+    "family": "Archivo",
+    "files": {
+      "regular": "../fonts/Archivo-Regular.ttf",
+      "bold": "../fonts/Archivo-SemiBold.ttf",
+      "italic": "../fonts/Archivo-Italic.ttf",
+      "boldItalic": "../fonts/Archivo-SemiBoldItalic.ttf"
+    }
+  },
+  "sizes": {
+    "body": 10,
+    "label": 9,
+    "heading": 12,
+    "header": 8
+  },
+  "lineHeight": 1.3,
+  "labelColumnWidth": 0.25,
+  "colors": {
+    "text": "#1f2430",
+    "muted": "#5a6270",
+    "rule": "#c5cbd3"
+  },
+  "table": {
+    "lineWidth": 0.5,
+    "cellPadding": 3
+  },
+  "page": {
+    "size": "A4",
+    "margins": [
+      40,
+      40,
+      40,
+      40
+    ]
+  },
+  "header": {
+    "left": "[{kertomus.organisaatio}][, {kertomus.yksikko}]",
+    "center": "{kertomus.tyyppi}[ – {kertomus.tunniste}]",
+    "right": "{asetukset.nimi}[, {kertomus.ryhma}]"
+  },
+  "footer": {
+    "left": "{luotu}",
+    "right": "{sivu} / {sivuja}"
+  }
+}

@@ -1,0 +1,498 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "anamneesi.esitiedot",
+  "version": "1.0.0",
+  "title": "Esitiedot",
+  "skipLabel": "Ei kysytty",
+  "requires": [
+    "potilas.sukupuoli"
+  ],
+  "pdf": {
+    "style": "prose"
+  },
+  "blocks": [
+    {
+      "id": "perustiedot",
+      "label": "Sukupuoli ja ikä",
+      "pdfLabel": "",
+      "hideable": false,
+      "query": [
+        {
+          "id": "ika",
+          "type": "number",
+          "label": "Ikä",
+          "unit": "v",
+          "range": [
+            0,
+            120
+          ]
+        },
+        {
+          "id": "sukupuoli",
+          "type": "choice",
+          "label": "Sukupuoli",
+          "options": [
+            {
+              "value": "mies",
+              "label": "Mies",
+              "text": "mies"
+            },
+            {
+              "value": "nainen",
+              "label": "Nainen",
+              "text": "nainen"
+            },
+            {
+              "value": "muu",
+              "label": "Muu",
+              "text": "potilas"
+            }
+          ],
+          "ui": {
+            "widget": "segmented"
+          }
+        }
+      ],
+      "template": "[{ika}-vuotias] [{sukupuoli}]."
+    },
+    {
+      "id": "herediteetti",
+      "label": "Herediteetti",
+      "hint": "Vanhempien ja sisarusten sairaudet ja sairastumisikä: sydän- ja verisuonisairaudet (varhain sairastuneet), diabetes, syövät, perinnölliset sairaudet.",
+      "snippets": [
+        "Suvussa ei tiedetä esiintyvän sydän- ja verisuonisairauksia, diabetesta eikä syöpiä.",
+        "Isällä sepelvaltimotauti, todettu alle 55-vuotiaana.",
+        "Äidillä tyypin 2 diabetes."
+      ]
+    },
+    {
+      "id": "toimintakyky",
+      "label": "Päivittäiset toiminnot",
+      "hint": "Henkinen ja älyllinen toimintakyky, liikkuminen, apuvälineet ja avuntarve.",
+      "snippets": [
+        "Omatoiminen päivittäisissä toimissa.",
+        "Liikkuu ilman apuvälineitä.",
+        "Liikkuu rollaattorin kanssa.",
+        "Kotihoito käy kerran päivässä.",
+        "Ei muistiongelmia."
+      ]
+    },
+    {
+      "id": "sosiaalinen",
+      "label": "Sosiaalinen tilanne",
+      "hint": "Asuminen, perhe, työ ja harrastukset. Älä kirjaa työnantajaa tai paikkakuntaa.",
+      "query": [
+        {
+          "id": "asuminen",
+          "type": "choice",
+          "label": "Asuminen",
+          "options": [
+            {
+              "value": "yksin",
+              "label": "Yksin",
+              "text": "Asuu yksin"
+            },
+            {
+              "value": "puoliso",
+              "label": "Puolison kanssa",
+              "text": "Asuu puolison kanssa"
+            },
+            {
+              "value": "perhe",
+              "label": "Perheen kanssa",
+              "text": "Asuu perheen kanssa"
+            },
+            {
+              "value": "palveluasuminen",
+              "label": "Palveluasuminen",
+              "text": "Asuu palveluasumisyksikössä"
+            },
+            {
+              "value": "hoivakoti",
+              "label": "Hoivakoti",
+              "text": "Asuu ympärivuorokautisessa hoivassa"
+            }
+          ]
+        },
+        {
+          "id": "asunto",
+          "type": "text",
+          "label": "Asunto",
+          "snippets": [
+            "kerrostalossa hissillä",
+            "kerrostalossa ilman hissiä",
+            "omakotitalossa"
+          ]
+        },
+        {
+          "id": "tyo",
+          "type": "text",
+          "label": "Työ",
+          "hint": "Työnkuva tai eläkkeellä; vuorotyö, altisteet",
+          "snippets": [
+            "Eläkkeellä",
+            "Opiskelija",
+            "Työssä"
+          ]
+        },
+        {
+          "id": "harrastukset",
+          "type": "text",
+          "label": "Harrastukset ja liikunta"
+        }
+      ],
+      "template": "[{asuminen}] [{asunto}]. [{tyo}.] [{harrastukset}.]"
+    },
+    {
+      "id": "sairaudet",
+      "label": "Aiemmat sairaudet",
+      "snippets": [
+        "Ei aiempia pitkäaikaissairauksia."
+      ],
+      "query": [
+        {
+          "id": "sairaus",
+          "type": "group",
+          "label": "Sairaus",
+          "fields": [
+            {
+              "id": "nimi",
+              "type": "text",
+              "label": "Sairaus"
+            },
+            {
+              "id": "todettu",
+              "type": "text",
+              "label": "Todettu",
+              "hint": "Suhteellisena, esim. \"10 vuotta sitten\" tai \"50-vuotiaana\""
+            },
+            {
+              "id": "lisatiedot",
+              "type": "text",
+              "label": "Hoito ja nykytila"
+            }
+          ],
+          "repeat": true,
+          "addLabel": "Lisää sairaus",
+          "itemTemplate": "{nimi}[, todettu {todettu}][, {lisatiedot}]."
+        }
+      ]
+    },
+    {
+      "id": "leikkaukset",
+      "label": "Aiemmat leikkaukset",
+      "snippets": [
+        "Ei aiempia leikkauksia."
+      ],
+      "query": [
+        {
+          "id": "leikkaus",
+          "type": "group",
+          "label": "Leikkaus",
+          "fields": [
+            {
+              "id": "nimi",
+              "type": "text",
+              "label": "Toimenpide"
+            },
+            {
+              "id": "ajankohta",
+              "type": "text",
+              "label": "Ajankohta",
+              "hint": "Suhteellisena, esim. \"5 vuotta sitten\""
+            },
+            {
+              "id": "lisatiedot",
+              "type": "text",
+              "label": "Lisätiedot"
+            }
+          ],
+          "repeat": true,
+          "addLabel": "Lisää leikkaus",
+          "itemTemplate": "{nimi}[ {ajankohta}][, {lisatiedot}]."
+        }
+      ]
+    },
+    {
+      "id": "laakitys",
+      "label": "Lääkitys",
+      "hint": "Säännölliset ja tarvittaessa otettavat lääkkeet, myös itsehoitolääkkeet ja luontaistuotteet. Kauppanimi, vaikuttava aine ja tarkka annostus.",
+      "snippets": [
+        "Ei säännöllistä lääkitystä."
+      ],
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "label": "Lääkkeet",
+          "repeat": true,
+          "addLabel": "Lisää lääke",
+          "columns": [
+            {
+              "id": "kauppanimi",
+              "label": "Kauppanimi",
+              "answer": "text"
+            },
+            {
+              "id": "vaikuttava_aine",
+              "label": "Vaikuttava aine",
+              "answer": "text"
+            },
+            {
+              "id": "vahvuus",
+              "label": "Vahvuus",
+              "answer": "text"
+            },
+            {
+              "id": "annostus",
+              "label": "Annostus",
+              "answer": "text"
+            },
+            {
+              "id": "kayttoaihe",
+              "label": "Käyttöaihe",
+              "answer": "text"
+            }
+          ]
+        }
+      ],
+      "output": {
+        "style": "table"
+      }
+    },
+    {
+      "id": "yliherkkyydet",
+      "label": "Yliherkkyydet ja haittavaikutukset",
+      "snippets": [
+        "Ei tiedossa olevia lääkeaineyliherkkyyksiä."
+      ],
+      "query": [
+        {
+          "id": "aine",
+          "type": "group",
+          "label": "Aine",
+          "fields": [
+            {
+              "id": "nimi",
+              "type": "text",
+              "label": "Lääke tai aine"
+            },
+            {
+              "id": "reaktio",
+              "type": "text",
+              "label": "Reaktio",
+              "snippets": [
+                "ihottuma",
+                "nokkosihottuma",
+                "anafylaksia",
+                "pahoinvointi"
+              ]
+            }
+          ],
+          "repeat": true,
+          "addLabel": "Lisää yliherkkyys",
+          "itemTemplate": "{nimi}[: {reaktio}]."
+        }
+      ]
+    },
+    {
+      "id": "elintavat",
+      "label": "Elintavat",
+      "hint": "Tupakka (laatu, määrä, kesto, lopettamisajankohta), alkoholi annoksina viikossa, muut päihteet ja lääkkeiden väärinkäyttö.",
+      "query": [
+        {
+          "id": "tupakointi",
+          "type": "choice",
+          "label": "Tupakointi",
+          "options": [
+            {
+              "value": "ei",
+              "label": "Ei koskaan",
+              "text": "Ei ole tupakoinut"
+            },
+            {
+              "value": "lopettanut",
+              "label": "Lopettanut",
+              "text": "Lopettanut tupakoinnin"
+            },
+            {
+              "value": "tupakoi",
+              "label": "Tupakoi",
+              "text": "Tupakoi"
+            }
+          ],
+          "ui": {
+            "widget": "segmented"
+          }
+        },
+        {
+          "id": "tuote",
+          "type": "text",
+          "label": "Tuote ja määrä",
+          "snippets": [
+            "savukkeita 10/vrk",
+            "nuuskaa",
+            "sähkösavukkeita"
+          ],
+          "showIf": {
+            "any": [
+              {
+                "field": "tupakointi",
+                "equals": "tupakoi"
+              },
+              {
+                "field": "tupakointi",
+                "equals": "lopettanut"
+              }
+            ]
+          }
+        },
+        {
+          "id": "askivuodet",
+          "type": "number",
+          "label": "Askivuodet",
+          "unit": "askivuotta",
+          "range": [
+            0,
+            200
+          ],
+          "hint": "1 askivuosi = 20 savuketta vuorokaudessa vuoden ajan",
+          "showIf": {
+            "any": [
+              {
+                "field": "tupakointi",
+                "equals": "tupakoi"
+              },
+              {
+                "field": "tupakointi",
+                "equals": "lopettanut"
+              }
+            ]
+          }
+        },
+        {
+          "id": "lopettanut",
+          "type": "text",
+          "label": "Lopettanut",
+          "snippets": [
+            "vuosi sitten",
+            "10 vuotta sitten"
+          ],
+          "showIf": {
+            "field": "tupakointi",
+            "equals": "lopettanut"
+          }
+        },
+        {
+          "id": "alkoholi",
+          "type": "number",
+          "label": "Alkoholi",
+          "unit": "annosta/vko",
+          "range": [
+            0,
+            300
+          ],
+          "hint": "Keskimäärin viikossa. 1 annos = pullo keskiolutta (33 cl), 12 cl viiniä tai 4 cl väkeviä."
+        },
+        {
+          "id": "paihteet",
+          "type": "text",
+          "label": "Muut päihteet",
+          "snippets": [
+            "Ei muiden päihteiden käyttöä",
+            "Ei lääkkeiden väärinkäyttöä"
+          ]
+        }
+      ],
+      "template": "[{tupakointi}][ {lopettanut}] [({tuote})][, {askivuodet|luku:askivuosi:askivuotta}]. [Alkoholia {alkoholi|yksikkö}.] [{paihteet}.]"
+    },
+    {
+      "id": "sukupuolielama",
+      "label": "Sukupuolikäyttäytyminen",
+      "hint": "Kysytään, jos oireisto sopii sukupuoliteitse tarttuvaan tautiin: suojaamattomat kontaktit, kumppanien määrä, kontaktit ulkomailla."
+    },
+    {
+      "id": "gynekologiset",
+      "label": "Kuukautiset, raskaudet ja synnytykset",
+      "showIf": {
+        "context": "potilas.sukupuoli",
+        "equals": "nainen"
+      },
+      "skipText": "Gynekologisia tietoja ei kysytty.",
+      "query": [
+        {
+          "id": "kuukautiset",
+          "type": "choice",
+          "label": "Kuukautiset",
+          "options": [
+            {
+              "value": "saannolliset",
+              "label": "Säännölliset",
+              "text": "Kuukautiset säännölliset"
+            },
+            {
+              "value": "epasaannolliset",
+              "label": "Epäsäännölliset",
+              "text": "Kuukautiset epäsäännölliset"
+            },
+            {
+              "value": "menopaussi",
+              "label": "Vaihdevuosien jälkeen",
+              "text": "Vaihdevuodet ohitettu"
+            },
+            {
+              "value": "ei",
+              "label": "Ei kuukautisia",
+              "text": "Ei kuukautisia"
+            }
+          ]
+        },
+        {
+          "id": "viimeiset",
+          "type": "text",
+          "label": "Viimeiset kuukautiset",
+          "hint": "Suhteellisena, esim. \"kaksi viikkoa sitten\"",
+          "showIf": {
+            "not": {
+              "field": "kuukautiset",
+              "equals": "menopaussi"
+            }
+          }
+        },
+        {
+          "id": "raskaudet",
+          "type": "number",
+          "label": "Raskaudet",
+          "range": [
+            0,
+            30
+          ]
+        },
+        {
+          "id": "synnytykset",
+          "type": "number",
+          "label": "Synnytykset",
+          "range": [
+            0,
+            30
+          ]
+        },
+        {
+          "id": "ehkaisy",
+          "type": "text",
+          "label": "Ehkäisy ja hormonihoito"
+        }
+      ],
+      "template": "[{kuukautiset}.] [Viimeiset kuukautiset {viimeiset}.] [Raskauksia {raskaudet}.] [Synnytyksiä {synnytykset}.] [{ehkaisy}.]"
+    },
+    {
+      "id": "matkat",
+      "label": "Ulkomaanmatkat",
+      "hint": "Erityisesti kuumeilevalta ja ripuloivalta: maa, kesto, paluuajankohta, olosuhteet, malarianesto.",
+      "snippets": [
+        "Ei ulkomaanmatkoja viime kuukausina."
+      ]
+    }
+  ]
+}

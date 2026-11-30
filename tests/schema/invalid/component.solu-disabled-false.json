@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "status.app-circulatorius",
+  "version": "1.0.0",
+  "title": "App. circulatorius",
+  "skipLabel": "Ei tutkittu",
+  "blocks": [
+    {
+      "id": "rr",
+      "label": "Verenpaine",
+      "output": {
+        "style": "table"
+      },
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "columns": [
+            {
+              "id": "oikea",
+              "label": "Oik. olkavarsi",
+              "answer": "number",
+              "unit": "mmHg"
+            },
+            {
+              "id": "vasen",
+              "label": "Vas. olkavarsi",
+              "answer": "number",
+              "unit": "mmHg"
+            }
+          ],
+          "rows": [
+            {
+              "id": "maaten",
+              "label": "Maaten"
+            },
+            {
+              "id": "seisten",
+              "label": "Seisten"
+            },
+            {
+              "id": "istuen",
+              "label": "Istuen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "valtimot",
+      "label": "Valtimot",
+      "output": {
+        "style": "table"
+      },
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "columns": [
+            {
+              "id": "palp_o",
+              "label": "Oikea",
+              "answer": "choice",
+              "options": [
+                "+",
+                "heikko",
+                "-"
+              ]
+            },
+            {
+              "id": "palp_v",
+              "label": "Vasen",
+              "answer": "choice",
+              "options": [
+                "+",
+                "heikko",
+                "-"
+              ]
+            },
+            {
+              "id": "suh_o",
+              "label": "Oikea",
+              "answer": "yes_no"
+            },
+            {
+              "id": "suh_v",
+              "label": "Vasen",
+              "answer": "yes_no"
+            }
+          ],
+          "columnGroups": [
+            {
+              "label": "Palpaatio",
+              "columns": [
+                "palp_o",
+                "palp_v"
+              ]
+            },
+            {
+              "label": "Suhina",
+              "columns": [
+                "suh_o",
+                "suh_v"
+              ]
+            }
+          ],
+          "rows": [
+            {
+              "id": "carotis",
+              "label": "A. carotis"
+            },
+            {
+              "id": "radialis",
+              "label": "A. radialis",
+              "cells": {
+                "suh_o": {
+                  "disabled": false
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            },
+            {
+              "id": "femoralis",
+              "label": "A. femoralis"
+            },
+            {
+              "id": "poplitea",
+              "label": "A. poplitea",
+              "cells": {
+                "suh_o": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            },
+            {
+              "id": "tibialis_post",
+              "label": "A. tibialis post.",
+              "cells": {
+                "suh_o": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            },
+            {
+              "id": "dorsalis_pedis",
+              "label": "A. dorsalis pedis",
+              "cells": {
+                "suh_o": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sydan",
+      "label": "Sydämen auskultaatio",
+      "finding": {
+        "normalText": "Sydämen äänet tasaiset, ei sivuääniä."
+      },
+      "snippets": [
+        "Systolinen sivuääni I/VI punctum maximum aortta-alueella."
+      ]
+    }
+  ]
+}

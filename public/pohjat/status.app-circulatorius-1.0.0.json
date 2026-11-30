@@ -1,0 +1,525 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.app-circulatorius",
+  "version": "1.0.0",
+  "title": "App. circulatorius",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "variants": [
+    {
+      "id": "suppea",
+      "label": "Suppea"
+    },
+    {
+      "id": "laaja",
+      "label": "Laaja"
+    }
+  ],
+  "defaultVariant": "suppea",
+  "pdf": {
+    "style": "twoColumn"
+  },
+  "blocks": [
+    {
+      "id": "pulssi",
+      "label": "Pulssi",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Radialispulssi vähintään 15 s, epäsäännöllinen 60 s. Pulssivajaus = sydämestä kuunneltu syke miinus radialispulssi.",
+      "query": [
+        {
+          "id": "syke",
+          "type": "number",
+          "label": "Syke",
+          "unit": "/min",
+          "range": [
+            20,
+            250
+          ]
+        },
+        {
+          "id": "rytmi",
+          "type": "choice",
+          "label": "Rytmi",
+          "options": [
+            {
+              "value": "saannollinen",
+              "label": "Säännöllinen",
+              "text": "säännöllinen"
+            },
+            {
+              "value": "epasaannollinen",
+              "label": "Epäsäännöllinen",
+              "text": "epäsäännöllinen"
+            },
+            {
+              "value": "lisalyonnit",
+              "label": "Lisälyöntejä",
+              "text": "lisälyöntejä"
+            }
+          ],
+          "ui": {
+            "widget": "segmented"
+          }
+        },
+        {
+          "id": "laatu",
+          "type": "text",
+          "label": "Laatu",
+          "snippets": [
+            "hyvin täyttyvä",
+            "heikosti täyttyvä"
+          ]
+        },
+        {
+          "id": "vajaus",
+          "type": "number",
+          "label": "Pulssivajaus",
+          "unit": "/min",
+          "range": [
+            0,
+            150
+          ],
+          "variants": [
+            "laaja"
+          ]
+        }
+      ],
+      "template": "[Syke {syke}/min][, {rytmi}][, {laatu}]. [Pulssivajaus {vajaus}/min.]"
+    },
+    {
+      "id": "verenpaine",
+      "label": "Verenpaine",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Oikeasta olkavarresta istuen tai maaten, kahdesti. Uudelta potilaalta molemmista käsivarsista. Seisten, jos ortostaattisia oireita.",
+      "query": [
+        {
+          "id": "asento",
+          "type": "choice",
+          "label": "Asento",
+          "options": [
+            {
+              "value": "istuen",
+              "label": "Istuen",
+              "text": "istuen"
+            },
+            {
+              "value": "maaten",
+              "label": "Maaten",
+              "text": "maaten"
+            }
+          ],
+          "ui": {
+            "widget": "segmented"
+          }
+        },
+        {
+          "id": "oikea",
+          "type": "number",
+          "label": "Oikea olkavarsi",
+          "unit": "mmHg",
+          "range": [
+            [
+              40,
+              300
+            ],
+            [
+              20,
+              200
+            ]
+          ],
+          "pair": true
+        },
+        {
+          "id": "vasen",
+          "type": "number",
+          "label": "Vasen olkavarsi",
+          "unit": "mmHg",
+          "range": [
+            [
+              40,
+              300
+            ],
+            [
+              20,
+              200
+            ]
+          ],
+          "pair": true
+        },
+        {
+          "id": "seisten",
+          "type": "number",
+          "label": "Seisten",
+          "unit": "mmHg",
+          "range": [
+            [
+              40,
+              300
+            ],
+            [
+              20,
+              200
+            ]
+          ],
+          "pair": true,
+          "hint": "Ortostaattinen koe: 1–3 min seisomaan nousun jälkeen",
+          "variants": [
+            "laaja"
+          ]
+        }
+      ],
+      "template": "[RR oikealta {oikea|yksikkö}][, vasemmalta {vasen|yksikkö}][ {asento}]. [Seisten {seisten|yksikkö}.]"
+    },
+    {
+      "id": "kaulavaltimopulssi",
+      "label": "Kaulavaltimon pulssiaalto",
+      "pdf": {
+        "column": "left"
+      },
+      "snippets": [
+        "Pulssiaalto hitaasti nouseva ja pienentynyt."
+      ],
+      "finding": {
+        "normalText": "Kaulavaltimon pulssiaalto normaali."
+      },
+      "variants": [
+        "laaja"
+      ]
+    },
+    {
+      "id": "kaulalaskimot",
+      "label": "Kaulalaskimot",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Laskimopulsaation huippu rintalastan kulmasta 30–45 asteen kulmassa, normaalisti enintään 3 cm. Hepatojugulaarinen refluksi.",
+      "snippets": [
+        "Kaulalaskimot täyttyneet 6 cm rintalastan kulman yläpuolelle."
+      ],
+      "finding": {
+        "normalText": "Kaulalaskimopaine ei ole koholla, hepatojugulaarinen refluksi negatiivinen."
+      },
+      "variants": [
+        "laaja"
+      ]
+    },
+    {
+      "id": "sydan_palpaatio",
+      "label": "Sydämen palpaatio",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Selinmakuulla 30–40 asteen kohoasennossa. Kärkisysäyksestä paikka (normaalisti 5. vasen kylkiluuväli keskisolisviivassa tai hieman mediaalisesti), koko (noin 2–3 cm), voimakkuus ja kesto. Oikean kammion pulsaatio, trilli, paradoksaalinen kärkisysäys.",
+      "snippets": [
+        "Kärkisysäys siirtynyt lateraalisesti, laaja-alainen ja pitkäkestoinen.",
+        "Kärkisysäys ei tunnu."
+      ],
+      "finding": {
+        "normalText": "Kärkisysäys 5. vasemmassa kylkiluuvälissä keskisolisviivassa, normaalikokoinen ja lyhytkestoinen. Ei oikean kammion pulsaatiota eikä trilliä."
+      },
+      "variants": [
+        "laaja"
+      ]
+    },
+    {
+      "id": "sydan_auskultaatio",
+      "label": "Sydämen auskultaatio",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Kuuntele ainakin kärjestä, rintalastan vasemmasta reunasta 4. ja 2. kylkiluuvälistä sekä oikeasta reunasta 2. kylkiluuvälistä; tarvittaessa vasemmalla kyljellä, istuen ja selästä. Kierrokset: S1 ja S2 (S2:n jakautuminen), S3, S4 ja lisä-äänet (ejektioääni, klikki, avautumisääni), systoliset ja diastoliset sivuäänet. Sivuäänestä ajoitus ja muoto, taajuus, voimakkuus (gradus 1–6), punctum maximum ja johtumisalue. Trilliä ei käytetä voimakkuuden arviointiin.",
+      "query": [
+        {
+          "id": "kuva",
+          "type": "figure",
+          "figure": "thorax",
+          "label": "Kuva",
+          "hint": "Merkitse kuvaan sydänäänten kuuluvuusalueet ja sivuäänen johtumissuunta."
+        }
+      ],
+      "finding": {
+        "normalText": "Rytmi säännöllinen, sydänäänet normaalit, ei lisä- eikä sivuääniä.",
+        "subfindings": [
+          {
+            "id": "rytmi",
+            "label": "Rytmi",
+            "normalText": "Rytmi säännöllinen.",
+            "snippets": [
+              "Rytmi epäsäännöllinen."
+            ]
+          },
+          {
+            "id": "aanet",
+            "label": "Sydänäänet",
+            "normalText": "S1 ja S2 normaalit.",
+            "snippets": [
+              "S2A korostunut."
+            ]
+          },
+          {
+            "id": "lisaaanet",
+            "label": "Lisä-äänet",
+            "normalText": "Ei S3:a, S4:ää eikä muita lisä-ääniä.",
+            "snippets": [
+              "S4 kuuluu kärjessä.",
+              "S3 kuuluu kärjessä vasemmalla kyljellä."
+            ],
+            "variants": [
+              "laaja"
+            ]
+          },
+          {
+            "id": "sivuaanet",
+            "label": "Sivuäänet",
+            "normalText": "Ei systolisia eikä diastolisia sivuääniä.",
+            "snippets": [
+              "Ejektiotyyppinen, karhea systolinen sivuääni gradus 3, punctum maximum aorttaläpän kuuntelualueella, johtuu kaulalle.",
+              "Pansystolinen puhaltava sivuääni gradus 2 kärjessä, johtuu kainaloon."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "valtimot",
+      "label": "Valtimot",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Palpaatio ja auskultaatio molemmin puolin. Aorta abdominalis palpoidaan ja kuunnellaan keskiviivasta.",
+      "finding": {
+        "normalText": "Valtimopulssit tuntuvat symmetrisesti, ei suhinoita kaulavaltimoiden, vatsa-aortan eikä reisivaltimoiden päällä.",
+        "normalAnswers": {
+          "taulukko": {
+            "carotis": {
+              "palp_o": "tuntuu",
+              "palp_v": "tuntuu",
+              "suh_o": "ei",
+              "suh_v": "ei"
+            },
+            "radialis": {
+              "palp_o": "tuntuu",
+              "palp_v": "tuntuu"
+            },
+            "aorta": {
+              "suh_o": "ei"
+            },
+            "femoralis": {
+              "palp_o": "tuntuu",
+              "palp_v": "tuntuu",
+              "suh_o": "ei",
+              "suh_v": "ei"
+            },
+            "poplitea": {
+              "palp_o": "tuntuu",
+              "palp_v": "tuntuu"
+            },
+            "tibialis_post": {
+              "palp_o": "tuntuu",
+              "palp_v": "tuntuu"
+            },
+            "dorsalis_pedis": {
+              "palp_o": "tuntuu",
+              "palp_v": "tuntuu"
+            }
+          }
+        }
+      },
+      "query": [
+        {
+          "id": "taulukko",
+          "type": "table",
+          "label": "Valtimot",
+          "columns": [
+            {
+              "id": "palp_o",
+              "label": "Oikea",
+              "answer": "choice",
+              "options": [
+                "tuntuu",
+                "heikko",
+                "ei tunnu"
+              ]
+            },
+            {
+              "id": "palp_v",
+              "label": "Vasen",
+              "answer": "choice",
+              "options": [
+                "tuntuu",
+                "heikko",
+                "ei tunnu"
+              ]
+            },
+            {
+              "id": "suh_o",
+              "label": "Oikea",
+              "answer": "choice",
+              "options": [
+                "ei",
+                "kyllä"
+              ]
+            },
+            {
+              "id": "suh_v",
+              "label": "Vasen",
+              "answer": "choice",
+              "options": [
+                "ei",
+                "kyllä"
+              ]
+            }
+          ],
+          "columnGroups": [
+            {
+              "label": "Palpaatio",
+              "columns": [
+                "palp_o",
+                "palp_v"
+              ]
+            },
+            {
+              "label": "Suhina",
+              "columns": [
+                "suh_o",
+                "suh_v"
+              ]
+            }
+          ],
+          "rows": [
+            {
+              "id": "carotis",
+              "label": "A. carotis"
+            },
+            {
+              "id": "radialis",
+              "label": "A. radialis",
+              "cells": {
+                "suh_o": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            },
+            {
+              "id": "aorta",
+              "label": "Aorta abdominalis",
+              "cells": {
+                "palp_v": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            },
+            {
+              "id": "femoralis",
+              "label": "A. femoralis"
+            },
+            {
+              "id": "poplitea",
+              "label": "A. poplitea",
+              "cells": {
+                "suh_o": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            },
+            {
+              "id": "tibialis_post",
+              "label": "A. tibialis posterior",
+              "cells": {
+                "suh_o": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            },
+            {
+              "id": "dorsalis_pedis",
+              "label": "A. dorsalis pedis",
+              "cells": {
+                "suh_o": {
+                  "disabled": true
+                },
+                "suh_v": {
+                  "disabled": true
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "output": {
+        "style": "table"
+      },
+      "variants": [
+        "laaja"
+      ]
+    },
+    {
+      "id": "laskimot",
+      "label": "Laskimot",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Alaraajat tarkastellaan seisten: teleangiektasiat, suonikohjut, turvotus, ihomuutokset (pigmentaatio, ekseema, lipodermatoskleroosi), haavaumat (CEAP C0–C6). Lisäksi kaulan ja vartalon laskimot.",
+      "snippets": [
+        "Vasemmassa sääressä suonikohjuja, ei turvotusta eikä ihomuutoksia."
+      ],
+      "finding": {
+        "normalText": "Ei suonikohjuja, teleangiektasioita eikä laskimoperäisiä ihomuutoksia."
+      },
+      "variants": [
+        "laaja"
+      ]
+    },
+    {
+      "id": "perifeerinen_kierto",
+      "label": "Perifeerinen verenkierto",
+      "pdf": {
+        "column": "left"
+      },
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Raajojen lämpö ja väri, kapillaaritäyttöaika kämmenessä tai sormenpäässä (normaalisti alle 2 s) ja ihon marmoroituminen.",
+      "snippets": [
+        "Raajat kylmät ja marmoroituneet, kapillaaritäyttöaika yli 3 sekuntia."
+      ],
+      "finding": {
+        "normalText": "Raajat lämpimät ja hyvin perfusoituneet, kapillaaritäyttöaika alle 2 sekuntia."
+      }
+    },
+    {
+      "id": "ereisturvotus",
+      "label": "Ääreisturvotus",
+      "pdf": {
+        "column": "left"
+      },
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Alaraajat, nilkat ja ristiluun alue. Painuva (kuoppa) vai ei-painuva turvotus, symmetria ja ulottuvuus.",
+      "snippets": [
+        "Painuvaa turvotusta molemmissa nilkoissa ja säärissä."
+      ],
+      "finding": {
+        "normalText": "Ei ääreisturvotusta."
+      }
+    }
+  ]
+}

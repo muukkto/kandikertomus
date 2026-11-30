@@ -1,0 +1,321 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.universalis",
+  "version": "1.0.0",
+  "title": "Status universalis",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "variants": [
+    {
+      "id": "suppea",
+      "label": "Suppea"
+    },
+    {
+      "id": "laaja",
+      "label": "Laaja"
+    }
+  ],
+  "defaultVariant": "suppea",
+  "pdf": {
+    "style": "twoColumn"
+  },
+  "blocks": [
+    {
+      "id": "yleistila",
+      "label": "Yleistila",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Terveen vai sairaan näköinen, hyvä- vai huonokuntoinen, väri, kivuliaisuus, liikkuminen.",
+      "snippets": [
+        "Sairaan oloinen.",
+        "Kivulias.",
+        "Kalpea.",
+        "Hengästyy puhuessa.",
+        "Liikkuu tuettuna."
+      ],
+      "finding": {
+        "normalText": "Yleistila hyvä, ei akuutisti sairaan oloinen."
+      }
+    },
+    {
+      "id": "mielentila",
+      "label": "Psyykkinen tila",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Ulkoinen olemus, motoriikka ja mimiikka, puhe, mieliala, ahdistuneisuus, ajattelu, psykoottisuus ja kontakti. Tajunta, orientaatio ja muisti kirjataan App. nervosumiin.",
+      "snippets": [
+        "Levoton.",
+        "Ahdistunut.",
+        "Mieliala laskenut."
+      ],
+      "finding": {
+        "normalText": "Siisti ja asiallinen, kontakti hyvä. Mieliala tasainen, ei ahdistuneisuutta. Ajattelu johdonmukaista, ei viitteitä psykoottisuudesta."
+      }
+    },
+    {
+      "id": "rakenne",
+      "label": "Rakenne",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Ruumiinrakenne, rasvakudoksen jakautuminen, lihasmassa.",
+      "snippets": [
+        "Ylipainoinen, rasvakudos jakautunut keskivartaloon.",
+        "Hoikka.",
+        "Kakektinen."
+      ],
+      "finding": {
+        "normalText": "Rakenne normaali, ravitsemustila hyvä."
+      }
+    },
+    {
+      "id": "mittaukset",
+      "label": "Mittaukset",
+      "pdf": {
+        "column": "left"
+      },
+      "query": [
+        {
+          "id": "pituus",
+          "type": "number",
+          "label": "Pituus",
+          "unit": "cm",
+          "range": [
+            40,
+            230
+          ]
+        },
+        {
+          "id": "paino",
+          "type": "number",
+          "label": "Paino",
+          "unit": "kg",
+          "range": [
+            1,
+            350
+          ],
+          "decimals": 1
+        },
+        {
+          "id": "bmi",
+          "type": "calculator",
+          "label": "BMI",
+          "calculator": "bmi@1",
+          "inputs": {
+            "height_cm": { "live": "pituus" },
+            "weight_kg": { "live": "paino" }
+          }
+        },
+        {
+          "id": "vyotaro",
+          "type": "number",
+          "label": "Vyötärönympärys",
+          "unit": "cm",
+          "range": [
+            30,
+            250
+          ]
+        },
+        {
+          "id": "lampo",
+          "type": "number",
+          "label": "Lämpö",
+          "unit": "°C",
+          "range": [
+            30,
+            43
+          ],
+          "decimals": 1
+        }
+      ],
+      "template": "[Pituus {pituus|yksikkö}][, paino {paino|yksikkö}][, BMI {bmi|yksikkö}][, vyötärönympärys {vyotaro|yksikkö}]. [Lämpö {lampo|yksikkö}.]"
+    },
+    {
+      "id": "iho",
+      "label": "Iho",
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Lämpö, kosteus, kimmoisuus, väri (kalpeus, keltaisuus, syanoosi), pigmentaatio, ihottumat, arvet ja striat, verenpurkaumat. Ihottumasta sijainti, ryhmitys ja ihomuutosten laatu.",
+      "finding": {
+        "normalText": "Iho lämmin, kostea ja kimmoisa, väri normaali. Ei ihottumia, pigmenttimuutoksia, arpia eikä verenpurkaumia.",
+        "subfindings": [
+          {
+            "id": "vari",
+            "label": "Väri",
+            "normalText": "Ihon väri normaali, ei kalpeutta eikä keltaisuutta.",
+            "snippets": [
+              "Iho kalpea.",
+              "Iho ikterinen.",
+              "Perifeeristä syanoosia."
+            ]
+          },
+          {
+            "id": "kosteus",
+            "label": "Lämpö, kosteus ja kimmoisuus",
+            "normalText": "Iho lämmin, kostea ja kimmoisa.",
+            "snippets": [
+              "Iho viileä ja kuiva.",
+              "Iho kuuma ja kostea.",
+              "Ihon kimmoisuus heikentynyt."
+            ]
+          },
+          {
+            "id": "ihottumat",
+            "label": "Ihottumat ja pigmentaatiot",
+            "normalText": "Ei ihottumia eikä pigmenttimuutoksia."
+          },
+          {
+            "id": "arvet",
+            "label": "Arvet ja striat",
+            "normalText": "Ei arpia eikä strioja.",
+            "snippets": [
+              "Vanha leikkausarpi oikeassa alavatsassa."
+            ]
+          },
+          {
+            "id": "verenpurkaumat",
+            "label": "Verenpurkaumat",
+            "normalText": "Ei verenpurkaumia.",
+            "snippets": [
+              "Kyynärvarsissa mustelmia."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "karvoitus",
+      "label": "Karvoitus",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Jakautuminen ja määrä: miehillä parran-, kainalo- ja häpykarvoituksen niukkuus, naisilla liikakarvoitus.",
+      "finding": {
+        "normalText": "Karvoitus normaali ja normaalisti jakautunut."
+      }
+    },
+    {
+      "id": "kynnet",
+      "label": "Kynnet",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "left"
+      },
+      "hint": "Paksuuntuminen, hauraus, värimuutokset, uurteet, kynsivallit, kellonlasikynnet.",
+      "snippets": [
+        "Kellonlasikynnet.",
+        "Kynnet tupakan värjäämät."
+      ],
+      "finding": {
+        "normalText": "Kynnet ja kynsivallit siistit, ei kellonlasikynsiä."
+      }
+    },
+    {
+      "id": "limakalvot",
+      "label": "Limakalvot",
+      "pdf": {
+        "column": "left"
+      },
+      "snippets": [
+        "Limakalvot kuivat.",
+        "Limakalvot kalpeat.",
+        "Sentraalista syanoosia."
+      ],
+      "finding": {
+        "normalText": "Limakalvot kosteat ja normaalin väriset."
+      }
+    },
+    {
+      "id": "silmat",
+      "label": "Silmät",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Eksoftalmus tai enoftalmus, luomiraot ja luomien asento (ptoosi), luomispasmi ja luomiviive, luomiturvotus, verestys, skleerojen keltaisuus. Pupillat ja silmien liikkeet kirjataan aivohermoihin.",
+      "finding": {
+        "normalText": "Silmät symmetrisesti silmäkuopissa, luomiraot symmetriset, ei luomispasmia eikä luomiturvotusta. Sidekalvot ja skleerat siistit."
+      }
+    },
+    {
+      "id": "kilpirauhanen",
+      "label": "Kilpirauhanen",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Koko, kiinteys (pehmeä, kiinteä, kova), pinta ja kyhmyt, aristus, liikkuvuus nieltäessä, suhinat.",
+      "finding": {
+        "normalText": "Kilpirauhanen ei ole suurentunut, pehmeä ja sileä, ei kyhmyjä eikä aristusta. Liikkuu nieltäessä."
+      }
+    },
+    {
+      "id": "imusolmukkeet",
+      "label": "Imusolmukkeet",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Alueet: kaula, niska, soliskuopat, kainalot, kyynärtaipeet, nivuset. Suurentuneesta: sijainti, lukumäärä, suurin halkaisija, kiinteys (pehmeä, kumimainen, kova), liikkuvuus, aristus, yhteensulautuminen. Alle 1 cm:n pehmeät solmut kaulalla ja nivusissa ovat tavallisia.",
+      "finding": {
+        "normalText": "Ei suurentuneita imusolmukkeita kaulalla, niskassa, soliskuopissa, kainaloissa eikä nivusissa."
+      }
+    },
+    {
+      "id": "rintarauhaset",
+      "label": "Rintarauhaset",
+      "variants": [
+        "laaja"
+      ],
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Tarkastelu: kokoero, epäsymmetria, nännien vetäytyminen, ihomuutokset, appelsiini-iho. Tunnustelu istuen ja makuulla sekä kainalon ja soliskuopan imusolmukkeet. Löydöksestä neljännes, koko ja etäisyys nännistä senttimetreinä.",
+      "skipText": "Rintarauhasia ei tutkittu.",
+      "snippets": [
+        "Oikean rinnan ylälateraalisessa neljänneksessä 2 cm:n kova, aristamaton kyhmy 4 cm nännistä."
+      ],
+      "finding": {
+        "normalText": "Rinnat symmetriset, ei ihon tai nännien vetäytymistä eikä ihomuutoksia. Ei tunnusteltavia kyhmyjä."
+      }
+    },
+    {
+      "id": "turvotukset",
+      "label": "Turvotukset",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Yläraajat, alaraajat, kuoppautuva vai kuoppautumaton.",
+      "snippets": [
+        "Nilkoissa kuoppautuvaa turvotusta molemmin puolin.",
+        "Säärissä kuoppautumatonta turvotusta."
+      ],
+      "finding": {
+        "normalText": "Ei turvotuksia ylä- eikä alaraajoissa."
+      }
+    },
+    {
+      "id": "jalat",
+      "label": "Jalat",
+      "pdf": {
+        "column": "right"
+      },
+      "hint": "Asentomuutokset, kovettumat, haavaumat, varpaanvälit. Värinätunto kirjataan App. nervosumin tuntoaistiin.",
+      "finding": {
+        "normalText": "Jalkaterissä ei asentovirheitä, kovettumia eikä haavaumia, varpaanvälit siistit."
+      }
+    }
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "anamneesi.nykysairaus",
+  "version": "1.0.0",
+  "title": "Nykysairaus",
+  "skipLabel": "Ei kysytty",
+  "requires": [
+    "potilas.sukupuoli"
+  ],
+  "pdf": {
+    "style": "prose"
+  },
+  "blocks": [
+    {
+      "id": "oireet",
+      "label": "Oireet",
+      "pdfLabel": "",
+      "hint": "Kuvaa jokaisesta oireesta sijainti, laatu, voimakkuus, ajallinen kehitys, yhteydet muihin seikkoihin, pahentavat ja lievittävät tekijät sekä liitännäisoireet.",
+      "query": [
+        {
+          "id": "oire",
+          "type": "group",
+          "label": "Oire",
+          "fields": [
+            {
+              "id": "nimi",
+              "type": "text",
+              "label": "Oire"
+            },
+            {
+              "id": "alku",
+              "type": "text",
+              "label": "Alkanut",
+              "snippets": [
+                "äkillisesti",
+                "vähitellen",
+                "eilen",
+                "viikko sitten"
+              ]
+            },
+            {
+              "id": "sijainti",
+              "type": "text",
+              "label": "Sijainti ja säteily"
+            },
+            {
+              "id": "laatu",
+              "type": "text",
+              "label": "Laatu",
+              "snippets": [
+                "puristava",
+                "pistävä",
+                "polttava",
+                "jomottava",
+                "aaltoileva"
+              ]
+            },
+            {
+              "id": "voimakkuus",
+              "type": "number",
+              "label": "Voimakkuus (0–10)",
+              "range": [
+                0,
+                10
+              ],
+              "hint": "Numeerinen kipuasteikko 0–10"
+            },
+            {
+              "id": "kulku",
+              "type": "text",
+              "label": "Ajallinen kehitys",
+              "snippets": [
+                "jatkuva",
+                "ajoittainen",
+                "pahenemassa",
+                "helpottanut"
+              ]
+            },
+            {
+              "id": "tekijat",
+              "type": "text",
+              "label": "Pahentavat ja lievittävät tekijät",
+              "snippets": [
+                "Pahenee rasituksessa",
+                "Helpottaa levossa"
+              ]
+            },
+            {
+              "id": "liitannaiset",
+              "type": "text",
+              "label": "Liitännäisoireet"
+            }
+          ],
+          "repeat": true,
+          "addLabel": "Lisää oire",
+          "itemTemplate": "{nimi}[, alkanut {alku}][, sijainti {sijainti}][, laadultaan {laatu}][, voimakkuus {voimakkuus}/10][, {kulku}]. [{tekijat}.] [{liitannaiset}.]"
+        }
+      ]
+    },
+    {
+      "id": "kulku",
+      "label": "Taudinkulku",
+      "hint": "Kertomus nykysairauden kehittymisestä aikajärjestyksessä: aiemmat käynnit, tutkimukset ja hoidot ennen tuloa sekä niiden vaste."
+    },
+    {
+      "id": "yleisoireet",
+      "label": "Yleisoireet",
+      "query": [
+        {
+          "id": "kuume",
+          "type": "yes_no",
+          "label": "Kuume",
+          "forms": {
+            "part": "kuumetta"
+          }
+        },
+        {
+          "id": "vilunvaristykset",
+          "type": "yes_no",
+          "label": "Vilunväristykset",
+          "forms": {
+            "part": "vilunväristyksiä"
+          }
+        },
+        {
+          "id": "yohikoilu",
+          "type": "yes_no",
+          "label": "Yöhikoilu",
+          "forms": {
+            "part": "yöhikoilua"
+          }
+        },
+        {
+          "id": "vasymys",
+          "type": "yes_no",
+          "label": "Väsymys",
+          "forms": {
+            "part": "väsymystä"
+          }
+        },
+        {
+          "id": "laihtuminen",
+          "type": "yes_no",
+          "label": "Tahaton laihtuminen",
+          "forms": {
+            "part": "tahatonta laihtumista"
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "oirekysely",
+      "label": "Muut oireet",
+      "hint": "Elinjärjestelmittäin kysytyt oireet, joita ei ole kuvattu edellä.",
+      "query": [
+        {
+          "id": "rintakipu",
+          "type": "yes_no",
+          "label": "Rintakipu",
+          "forms": {
+            "part": "rintakipua"
+          }
+        },
+        {
+          "id": "hengenahdistus",
+          "type": "yes_no",
+          "label": "Hengenahdistus",
+          "forms": {
+            "part": "hengenahdistusta"
+          }
+        },
+        {
+          "id": "sydamentykytys",
+          "type": "yes_no",
+          "label": "Sydämentykytys",
+          "forms": {
+            "part": "sydämentykytystä"
+          }
+        },
+        {
+          "id": "turvotukset",
+          "type": "yes_no",
+          "label": "Turvotukset",
+          "forms": {
+            "part": "turvotuksia"
+          }
+        },
+        {
+          "id": "yska",
+          "type": "yes_no",
+          "label": "Yskä",
+          "forms": {
+            "part": "yskää"
+          }
+        },
+        {
+          "id": "vatsakipu",
+          "type": "yes_no",
+          "label": "Vatsakipu",
+          "forms": {
+            "part": "vatsakipua"
+          }
+        },
+        {
+          "id": "pahoinvointi",
+          "type": "yes_no",
+          "label": "Pahoinvointi",
+          "forms": {
+            "part": "pahoinvointia"
+          }
+        },
+        {
+          "id": "narastys",
+          "type": "yes_no",
+          "label": "Närästys",
+          "forms": {
+            "part": "närästystä"
+          }
+        },
+        {
+          "id": "virtsaamisvaivat",
+          "type": "yes_no",
+          "label": "Virtsaamisvaivat",
+          "forms": {
+            "part": "virtsaamisvaivoja"
+          }
+        },
+        {
+          "id": "nivelkivut",
+          "type": "yes_no",
+          "label": "Nivelkivut",
+          "forms": {
+            "part": "nivelkipuja"
+          }
+        },
+        {
+          "id": "paansarky",
+          "type": "yes_no",
+          "label": "Päänsärky",
+          "forms": {
+            "part": "päänsärkyä"
+          }
+        },
+        {
+          "id": "huimaus",
+          "type": "yes_no",
+          "label": "Huimaus",
+          "forms": {
+            "part": "huimausta"
+          }
+        },
+        {
+          "id": "puutumiset",
+          "type": "yes_no",
+          "label": "Puutumiset",
+          "forms": {
+            "part": "puutumisia"
+          }
+        },
+        {
+          "id": "mieliala",
+          "type": "yes_no",
+          "label": "Masentuneisuus",
+          "forms": {
+            "part": "masentuneisuutta"
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "toiminnot",
+      "label": "Vaikutus toimintoihin",
+      "hint": "Sairauden vaikutus ruokahaluun, painoon, suolen toimintaan, virtsaamiseen, uneen, seksuaalitoimintoihin ja toimintakykyyn.",
+      "query": [
+        {
+          "id": "ruokahalu",
+          "type": "text",
+          "label": "Ruokahalu",
+          "snippets": [
+            "hyvä",
+            "heikentynyt"
+          ]
+        },
+        {
+          "id": "paino",
+          "type": "text",
+          "label": "Paino",
+          "snippets": [
+            "ennallaan",
+            "laskenut 5 kg kolmessa kuukaudessa"
+          ]
+        },
+        {
+          "id": "suoli",
+          "type": "text",
+          "label": "Suolen toiminta",
+          "snippets": [
+            "normaali",
+            "ripulia",
+            "ummetusta",
+            "veriulosteita"
+          ]
+        },
+        {
+          "id": "virtsaaminen",
+          "type": "text",
+          "label": "Virtsaaminen",
+          "snippets": [
+            "normaali",
+            "tihentynyt",
+            "kirvelyä"
+          ]
+        },
+        {
+          "id": "uni",
+          "type": "text",
+          "label": "Uni",
+          "snippets": [
+            "hyvä",
+            "heikentynyt",
+            "herää hengenahdistukseen"
+          ]
+        },
+        {
+          "id": "potenssi",
+          "type": "text",
+          "label": "Potenssi",
+          "snippets": [
+            "ennallaan",
+            "heikentynyt"
+          ],
+          "showIf": {
+            "context": "potilas.sukupuoli",
+            "equals": "mies"
+          }
+        },
+        {
+          "id": "toimintakyky",
+          "type": "text",
+          "label": "Toiminta- ja työkyky",
+          "snippets": [
+            "ennallaan",
+            "heikentynyt"
+          ]
+        }
+      ],
+      "template": "[Ruokahalu: {ruokahalu}.] [Paino: {paino}.] [Suolen toiminta: {suoli}.] [Virtsaaminen: {virtsaaminen}.] [Uni: {uni}.] [Potenssi: {potenssi}.] [Toimintakyky: {toimintakyky}.]"
+    }
+  ]
+}

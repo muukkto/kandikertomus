@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "anamneesi.nykysairaus",
+  "version": "1.0.0",
+  "title": "Nykysairaus",
+  "skipLabel": "Ei kysytty",
+  "blocks": [
+    {
+      "id": "yleisoireet",
+      "label": "Yleisoireet",
+      "query": [
+        {
+          "id": "rintakipu",
+          "label": "Rintakipu",
+          "type": "yes_no",
+          "forms": {
+            "part": "rintakipua"
+          }
+        },
+        {
+          "id": "hengenahdistus",
+          "label": "Hengenahdistus",
+          "type": "yes_no",
+          "forms": {
+            "part": "hengenahdistusta"
+          }
+        },
+        {
+          "id": "turvotukset",
+          "label": "Turvotukset",
+          "type": "yes_no",
+          "forms": {
+            "part": "turvotuksia"
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]",
+      "snippets": [
+        "Oireet pahenevat rasituksessa."
+      ]
+    },
+    {
+      "id": "oireet",
+      "label": "Oireiden kuvaus",
+      "query": [
+        {
+          "id": "oire",
+          "type": "group",
+          "repeat": true,
+          "addLabel": "Lisää oire",
+          "fields": [
+            {
+              "id": "nimi",
+              "label": "Oire",
+              "type": "text",
+              "options": [
+                "a"
+              ]
+            },
+            {
+              "id": "alku",
+              "label": "Alkanut",
+              "type": "text",
+              "snippets": [
+                "äkillisesti",
+                "vähitellen"
+              ]
+            },
+            {
+              "id": "kesto",
+              "label": "Kesto",
+              "type": "text"
+            },
+            {
+              "id": "luonne",
+              "label": "Luonne",
+              "type": "choice",
+              "options": [
+                {
+                  "value": "puristava",
+                  "label": "Puristava",
+                  "text": "puristavaa"
+                },
+                {
+                  "value": "pistava",
+                  "label": "Pistävä",
+                  "text": "pistävää"
+                }
+              ]
+            }
+          ],
+          "itemTemplate": "{nimi} alkanut {alku}[, kestänyt {kesto}][, luonteeltaan {luonne}]."
+        }
+      ]
+    }
+  ]
+}

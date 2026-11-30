@@ -1,0 +1,31 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "anamneesi",
+  "version": "1.0.0",
+  "title": "Anamneesi",
+  "description": "Kokoaa anamneesin osiot kertomuksen esitysjärjestyksessä. Haastattelu aloitetaan nykysairaudesta (pohjan startSection).",
+  "skipLabel": "Ei kysytty",
+  "sections": [
+    {
+      "use": "anamneesi.tulosyy@1",
+      "as": "tulosyy"
+    },
+    {
+      "use": "anamneesi.esitiedot@1",
+      "as": "esitiedot"
+    },
+    {
+      "use": "anamneesi.nykysairaus@1",
+      "as": "nykysairaus"
+    },
+    {
+      "use": "anamneesi.tutkimustulokset@1",
+      "as": "tutkimustulokset"
+    },
+    {
+      "use": "anamneesi.sairaalassa@1",
+      "as": "sairaalassa"
+    }
+  ]
+}
