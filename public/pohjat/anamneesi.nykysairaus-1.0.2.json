@@ -1,0 +1,3229 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "anamneesi.nykysairaus",
+  "version": "1.0.2",
+  "title": "Nykysairaus",
+  "skipLabel": "Ei kysytty",
+  "requires": [
+    "potilas.tulosyyt"
+  ],
+  "pdf": {
+    "style": "prose"
+  },
+  "blocks": [
+    {
+      "id": "oireet",
+      "label": "Pääoireet",
+      "pdfLabel": "",
+      "hint": "Kuvaa jokaisesta pääoireesta alkamistapa, kesto ja kehitys, itsehoito ja vaste sekä aiempi vastaava. Muut kysymykset mukautuvat oireen tyyppiin (kipu, hengenahdistus, yskä, kuume, ruoansulatus, huimaus ja pyörtyminen). Alkamisajankohta tulee tulosyystä. Liitännäisoireet ja muut oireet kysytään oirekyselyssä elinjärjestelmittäin, eikä tulosyynä tai pääoireena kuvattu oire näy siellä.",
+      "query": [
+        {
+          "id": "oire",
+          "type": "group",
+          "label": "Pääoire",
+          "fields": [
+            {
+              "id": "nimi",
+              "type": "choice",
+              "label": "Oire",
+              "allowOther": true,
+              "options": [
+                {
+                  "value": "kuume",
+                  "label": "Kuume",
+                  "text": "Kuume",
+                  "tags": [
+                    "kuume"
+                  ]
+                },
+                {
+                  "value": "vilunvaristykset",
+                  "label": "Vilunväristykset",
+                  "text": "Vilunväristykset"
+                },
+                {
+                  "value": "yohikoilu",
+                  "label": "Yöhikoilu",
+                  "text": "Yöhikoilu"
+                },
+                {
+                  "value": "vasymys",
+                  "label": "Väsymys",
+                  "text": "Väsymys"
+                },
+                {
+                  "value": "ruokahalu",
+                  "label": "Ruokahalun heikkeneminen",
+                  "text": "Ruokahalun heikkeneminen"
+                },
+                {
+                  "value": "laihtuminen",
+                  "label": "Tahaton laihtuminen",
+                  "text": "Tahaton laihtuminen"
+                },
+                {
+                  "value": "lihominen",
+                  "label": "Painon nousu",
+                  "text": "Painon nousu"
+                },
+                {
+                  "value": "rintakipu",
+                  "label": "Rintakipu",
+                  "text": "Rintakipu",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "sydamentykytys",
+                  "label": "Sydämentykytys",
+                  "text": "Sydämentykytys"
+                },
+                {
+                  "value": "turvotukset",
+                  "label": "Turvotukset",
+                  "text": "Turvotukset"
+                },
+                {
+                  "value": "yollinen_hengenahdistus",
+                  "label": "Yöllinen hengenahdistus",
+                  "text": "Yöllinen hengenahdistus",
+                  "tags": [
+                    "hengenahdistus"
+                  ]
+                },
+                {
+                  "value": "pyortyminen",
+                  "label": "Pyörtyminen",
+                  "text": "Pyörtyminen",
+                  "tags": [
+                    "pyortyminen"
+                  ]
+                },
+                {
+                  "value": "katkokavely",
+                  "label": "Raajakipu kävellessä",
+                  "text": "Raajakipu kävellessä",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "hengenahdistus",
+                  "label": "Hengenahdistus",
+                  "text": "Hengenahdistus",
+                  "tags": [
+                    "hengenahdistus"
+                  ]
+                },
+                {
+                  "value": "yska",
+                  "label": "Yskä",
+                  "text": "Yskä",
+                  "tags": [
+                    "yska"
+                  ]
+                },
+                {
+                  "value": "veriyska",
+                  "label": "Veriyskä",
+                  "text": "Veriyskä"
+                },
+                {
+                  "value": "vatsakipu",
+                  "label": "Vatsakipu",
+                  "text": "Vatsakipu",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "pahoinvointi",
+                  "label": "Pahoinvointi",
+                  "text": "Pahoinvointi",
+                  "tags": [
+                    "ruoansulatus"
+                  ]
+                },
+                {
+                  "value": "oksentelu",
+                  "label": "Oksentelu",
+                  "text": "Oksentelu",
+                  "tags": [
+                    "ruoansulatus"
+                  ]
+                },
+                {
+                  "value": "narastys",
+                  "label": "Närästys",
+                  "text": "Närästys"
+                },
+                {
+                  "value": "nielemisvaikeus",
+                  "label": "Nielemisvaikeus",
+                  "text": "Nielemisvaikeus"
+                },
+                {
+                  "value": "ripuli",
+                  "label": "Ripuli",
+                  "text": "Ripuli",
+                  "tags": [
+                    "ruoansulatus"
+                  ]
+                },
+                {
+                  "value": "ummetus",
+                  "label": "Ummetus",
+                  "text": "Ummetus"
+                },
+                {
+                  "value": "veriuloste",
+                  "label": "Verinen tai musta uloste",
+                  "text": "Verinen tai musta uloste"
+                },
+                {
+                  "value": "virtsaamisvaivat",
+                  "label": "Virtsaamisvaivat",
+                  "text": "Virtsaamisvaivat"
+                },
+                {
+                  "value": "verivirtsaisuus",
+                  "label": "Verivirtsaisuus",
+                  "text": "Verivirtsaisuus"
+                },
+                {
+                  "value": "seksuaalitoiminnot",
+                  "label": "Seksuaalitoimintojen häiriöt",
+                  "text": "Seksuaalitoimintojen häiriöt"
+                },
+                {
+                  "value": "nivelkivut",
+                  "label": "Nivelkivut",
+                  "text": "Nivelkivut",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "lihaskivut",
+                  "label": "Lihaskivut",
+                  "text": "Lihaskivut",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "selkakipu",
+                  "label": "Selkäkipu",
+                  "text": "Selkäkipu",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "paansarky",
+                  "label": "Päänsärky",
+                  "text": "Päänsärky",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "huimaus",
+                  "label": "Huimaus",
+                  "text": "Huimaus",
+                  "tags": [
+                    "huimaus"
+                  ]
+                },
+                {
+                  "value": "puutumiset",
+                  "label": "Puutumiset",
+                  "text": "Puutumiset"
+                },
+                {
+                  "value": "raajojen_heikkous",
+                  "label": "Raajojen heikkous",
+                  "text": "Raajojen heikkous"
+                },
+                {
+                  "value": "ihottuma",
+                  "label": "Ihottuma tai kutina",
+                  "text": "Ihottuma tai kutina"
+                },
+                {
+                  "value": "nakohairiot",
+                  "label": "Näköhäiriöt",
+                  "text": "Näköhäiriöt"
+                },
+                {
+                  "value": "kuulo",
+                  "label": "Kuulon heikkeneminen",
+                  "text": "Kuulon heikkeneminen"
+                },
+                {
+                  "value": "mieliala",
+                  "label": "Masentuneisuus",
+                  "text": "Masentuneisuus"
+                },
+                {
+                  "value": "ahdistuneisuus",
+                  "label": "Ahdistuneisuus",
+                  "text": "Ahdistuneisuus"
+                },
+                {
+                  "value": "unihairiot",
+                  "label": "Unihäiriöt",
+                  "text": "Unihäiriöt"
+                },
+                {
+                  "value": "korkea_verenpaine",
+                  "label": "Kohonnut verenpaine",
+                  "text": "Kohonnut verenpaine"
+                },
+                {
+                  "value": "gi_verenvuoto",
+                  "label": "Ruoansulatuskanavan verenvuoto",
+                  "text": "Ruoansulatuskanavan verenvuoto"
+                },
+                {
+                  "value": "keltaisuus",
+                  "label": "Ihon tai silmien keltaisuus",
+                  "text": "Ihon tai silmien keltaisuus"
+                },
+                {
+                  "value": "kuukautis_raskaus",
+                  "label": "Kuukautis- tai raskausoire",
+                  "text": "Kuukautis- tai raskausoire"
+                },
+                {
+                  "value": "neurologinen",
+                  "label": "Neurologinen oire",
+                  "text": "Neurologinen oire"
+                },
+                {
+                  "value": "halvaus",
+                  "label": "Halvausoireet",
+                  "text": "Halvausoireet"
+                },
+                {
+                  "value": "kouristus",
+                  "label": "Kouristuskohtaus",
+                  "text": "Kouristuskohtaus"
+                },
+                {
+                  "value": "sekavuus",
+                  "label": "Sekavuus",
+                  "text": "Sekavuus"
+                },
+                {
+                  "value": "tajunta",
+                  "label": "Tajunnan tason lasku",
+                  "text": "Tajunnan tason lasku"
+                },
+                {
+                  "value": "vamma",
+                  "label": "Vamma tai tapaturma",
+                  "text": "Vamma tai tapaturma"
+                },
+                {
+                  "value": "kaatuilu",
+                  "label": "Kaatuilu",
+                  "text": "Kaatuilu"
+                },
+                {
+                  "value": "kipu_muu",
+                  "label": "Muu kipu",
+                  "text": "Muu kipu",
+                  "tags": [
+                    "kipu"
+                  ]
+                },
+                {
+                  "value": "allergia",
+                  "label": "Allerginen reaktio",
+                  "text": "Allerginen reaktio"
+                },
+                {
+                  "value": "verenvuoto",
+                  "label": "Verenvuoto",
+                  "text": "Verenvuoto"
+                },
+                {
+                  "value": "yleistila",
+                  "label": "Yleistilan lasku",
+                  "text": "Yleistilan lasku"
+                },
+                {
+                  "value": "sokeri",
+                  "label": "Verensokerin vaihtelu",
+                  "text": "Verensokerin vaihtelu"
+                },
+                {
+                  "value": "itsetuhoisuus",
+                  "label": "Itsetuhoisuus",
+                  "text": "Itsetuhoisuus"
+                },
+                {
+                  "value": "paihde",
+                  "label": "Päihtymys tai myrkytys",
+                  "text": "Päihtymys tai myrkytys"
+                },
+                {
+                  "value": "poikkeava_loydos",
+                  "label": "Poikkeava tutkimuslöydös",
+                  "text": "Poikkeava tutkimuslöydös"
+                },
+                {
+                  "value": "verioksennus",
+                  "label": "Verioksennus",
+                  "text": "Verioksennus"
+                }
+              ],
+              "hint": "Valitse luettelosta tai kirjoita oma. Valittu oire ei enää näy oirekyselyssä."
+            },
+            {
+              "id": "alku",
+              "type": "text",
+              "label": "Alkamistapa ja tilanne",
+              "snippets": [
+                "äkillisesti",
+                "vähitellen",
+                "levossa",
+                "rasituksessa",
+                "yöllä",
+                "ruokailun jälkeen"
+              ],
+              "hint": "Miten ja missä tilanteessa oire alkoi. Ajankohta tulee tulosyystä; jos tämän oireen alku poikkeaa siitä, kirjaa se tähän."
+            },
+            {
+              "id": "sijainti",
+              "type": "text",
+              "label": "Sijainti ja säteily",
+              "hint": "Pyydä potilasta näyttämään kohta (yhdellä sormella vai koko kädellä). Säteileekö kipu muualle?",
+              "showIf": {
+                "field": "nimi",
+                "tag": "kipu"
+              }
+            },
+            {
+              "id": "laatu",
+              "type": "choice",
+              "label": "Laatu",
+              "multiple": true,
+              "allowOther": true,
+              "options": [
+                {
+                  "value": "puristava",
+                  "label": "Puristava",
+                  "text": "puristava"
+                },
+                {
+                  "value": "painava",
+                  "label": "Painava",
+                  "text": "painava"
+                },
+                {
+                  "value": "pistävä",
+                  "label": "Pistävä",
+                  "text": "pistävä"
+                },
+                {
+                  "value": "terävä",
+                  "label": "Terävä",
+                  "text": "terävä"
+                },
+                {
+                  "value": "polttava",
+                  "label": "Polttava",
+                  "text": "polttava"
+                },
+                {
+                  "value": "repivä",
+                  "label": "Repivä",
+                  "text": "repivä"
+                },
+                {
+                  "value": "jomottava",
+                  "label": "Jomottava",
+                  "text": "jomottava"
+                },
+                {
+                  "value": "sykkivä",
+                  "label": "Sykkivä",
+                  "text": "sykkivä"
+                },
+                {
+                  "value": "vihlova",
+                  "label": "Vihlova",
+                  "text": "vihlova"
+                },
+                {
+                  "value": "kouristava",
+                  "label": "Kouristava",
+                  "text": "kouristava"
+                },
+                {
+                  "value": "aaltoileva",
+                  "label": "Aaltoileva",
+                  "text": "aaltoileva"
+                },
+                {
+                  "value": "tylppä",
+                  "label": "Tylppä",
+                  "text": "tylppä"
+                }
+              ],
+              "hint": "Potilaan omin sanoin, älä tarjoa vaihtoehtoja ensin.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "kipu"
+              }
+            },
+            {
+              "id": "voimakkuus",
+              "type": "number",
+              "label": "Voimakkuus (1–10)",
+              "range": [
+                1,
+                10
+              ],
+              "hint": "Numeerinen kipuasteikko 1–10; jätä tyhjäksi, jos kipua ei ole.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "kipu"
+              }
+            },
+            {
+              "id": "tekijat",
+              "type": "text",
+              "label": "Pahentavat ja lievittävät tekijät",
+              "snippets": [
+                "Pahenee rasituksessa, helpottaa levossa",
+                "Pahenee syvään hengittäessä tai liikkuessa",
+                "Helpottaa istuma-asennossa tai eteen taivuttaessa",
+                "Pahenee ruokailun jälkeen",
+                "Helpottaa ruokailun jälkeen",
+                "Herättää yöllä"
+              ],
+              "hint": "Rasitus, ruokailu, asento, hengitys, liike. Lääkkeet ja vaste kirjataan kohtaan Itsehoito ja vaste.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "kipu"
+              }
+            },
+            {
+              "id": "rasitus",
+              "type": "choice",
+              "label": "Rasituksen määrä",
+              "options": [
+                {
+                  "value": "levossa",
+                  "label": "Jo levossa",
+                  "text": "jo levossa"
+                },
+                {
+                  "value": "tasamaalla",
+                  "label": "Kävellessä tasamaalla",
+                  "text": "kävellessä tasamaalla"
+                },
+                {
+                  "value": "portaissa",
+                  "label": "Portaissa tai ylämäessä",
+                  "text": "portaissa tai ylämäessä"
+                },
+                {
+                  "value": "kova",
+                  "label": "Vain kovassa rasituksessa",
+                  "text": "vain kovassa rasituksessa"
+                }
+              ],
+              "hint": "Kuinka suuri rasitus riittää: matka tasamaalla, portaat.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "hengenahdistus"
+              }
+            },
+            {
+              "id": "makuulla",
+              "type": "yes_no",
+              "label": "Pahenee makuulla",
+              "textYes": "Pahenee makuulla",
+              "textNo": "Ei pahene makuulla",
+              "showIf": {
+                "field": "nimi",
+                "tag": "hengenahdistus"
+              }
+            },
+            {
+              "id": "vinkuna",
+              "type": "yes_no",
+              "label": "Vinkuva hengitys",
+              "textYes": "Hengitys vinkuu",
+              "textNo": "Ei vinkuvaa hengitystä",
+              "showIf": {
+                "field": "nimi",
+                "tag": "hengenahdistus"
+              }
+            },
+            {
+              "id": "yskan_laatu",
+              "type": "choice",
+              "label": "Yskän laatu",
+              "options": [
+                {
+                  "value": "kuiva",
+                  "label": "Kuiva",
+                  "text": "Yskä on kuivaa"
+                },
+                {
+                  "value": "limainen",
+                  "label": "Limainen",
+                  "text": "Yskä on limaista"
+                }
+              ],
+              "showIf": {
+                "field": "nimi",
+                "tag": "yska"
+              }
+            },
+            {
+              "id": "ysko_vari",
+              "type": "choice",
+              "label": "Ysköksen väri",
+              "options": [
+                {
+                  "value": "kirkas",
+                  "label": "Kirkas tai valkoinen",
+                  "text": "kirkas tai valkoinen"
+                },
+                {
+                  "value": "keltainen",
+                  "label": "Keltainen",
+                  "text": "keltainen"
+                },
+                {
+                  "value": "vihrea",
+                  "label": "Vihreä",
+                  "text": "vihreä"
+                },
+                {
+                  "value": "ruoste",
+                  "label": "Ruosteenvärinen",
+                  "text": "ruosteenvärinen"
+                }
+              ],
+              "hint": "Verta ei kirjata tähän: veriyskä kysytään oirekyselyssä.",
+              "showIf": {
+                "all": [
+                  {
+                    "field": "nimi",
+                    "tag": "yska"
+                  },
+                  {
+                    "field": "yskan_laatu",
+                    "equals": "limainen"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "yolla",
+              "type": "yes_no",
+              "label": "Pahenee yöllä",
+              "textYes": "Pahenee yöllä",
+              "textNo": "Ei pahene yöllä",
+              "showIf": {
+                "field": "nimi",
+                "tag": "yska"
+              }
+            },
+            {
+              "id": "lampo",
+              "type": "number",
+              "label": "Mitattu lämpö",
+              "unit": "°C",
+              "decimals": 1,
+              "range": [
+                35,
+                42
+              ],
+              "showIf": {
+                "field": "nimi",
+                "tag": "kuume"
+              }
+            },
+            {
+              "id": "kayra",
+              "type": "choice",
+              "label": "Kuumeen kulku",
+              "options": [
+                {
+                  "value": "jatkuva",
+                  "label": "Jatkuva",
+                  "text": "jatkuva"
+                },
+                {
+                  "value": "iltaisin",
+                  "label": "Ajoittainen, nousee iltaisin",
+                  "text": "ajoittainen, nousee iltaisin"
+                },
+                {
+                  "value": "piikit",
+                  "label": "Kohtauksittain korkeita piikkejä",
+                  "text": "kohtauksittain korkeita piikkejä"
+                }
+              ],
+              "hint": "Vilunväristykset kysytään yleisoireissa.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "kuume"
+              }
+            },
+            {
+              "id": "kertoja",
+              "type": "number",
+              "label": "Kertoja vuorokaudessa",
+              "range": [
+                0,
+                50
+              ],
+              "hint": "Oksentelu- tai ulostuskertoja.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "ruoansulatus"
+              }
+            },
+            {
+              "id": "sisalto",
+              "type": "choice",
+              "label": "Oksennuksen tai ulosteen laatu",
+              "multiple": true,
+              "allowOther": true,
+              "options": [
+                {
+                  "value": "vetista",
+                  "label": "Vetistä",
+                  "text": "vetistä"
+                },
+                {
+                  "value": "limaista",
+                  "label": "Limaista",
+                  "text": "limaista"
+                },
+                {
+                  "value": "rasvaista",
+                  "label": "Rasvaista, kelluvaa",
+                  "text": "rasvaista"
+                },
+                {
+                  "value": "ruokaa",
+                  "label": "Ruokaa",
+                  "text": "ruokaa"
+                },
+                {
+                  "value": "sappea",
+                  "label": "Sappea",
+                  "text": "sappea"
+                }
+              ],
+              "hint": "Verta ei kirjata tähän: verinen uloste ja verioksennus kysytään oirekyselyssä.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "ruoansulatus"
+              }
+            },
+            {
+              "id": "ruoka",
+              "type": "choice",
+              "label": "Yhteys ruokaan",
+              "options": [
+                {
+                  "value": "jalkeen",
+                  "label": "Ruokailun jälkeen",
+                  "text": "ruokailun jälkeen"
+                },
+                {
+                  "value": "paasto",
+                  "label": "Paastotessa",
+                  "text": "paastotessa"
+                },
+                {
+                  "value": "ei",
+                  "label": "Ei yhteyttä",
+                  "text": "ei yhteyttä"
+                }
+              ],
+              "showIf": {
+                "field": "nimi",
+                "tag": "ruoansulatus"
+              }
+            },
+            {
+              "id": "luonne",
+              "type": "choice",
+              "label": "Huimauksen luonne",
+              "options": [
+                {
+                  "value": "kierto",
+                  "label": "Kiertohuimaus",
+                  "text": "kiertohuimausta"
+                },
+                {
+                  "value": "pyorrytys",
+                  "label": "Pyörrytys",
+                  "text": "pyörrytystä"
+                },
+                {
+                  "value": "tasapaino",
+                  "label": "Tasapainon horjuminen",
+                  "text": "tasapainon horjumista"
+                }
+              ],
+              "showIf": {
+                "field": "nimi",
+                "tag": "huimaus"
+              }
+            },
+            {
+              "id": "asento",
+              "type": "yes_no",
+              "label": "Asentoriippuvuus",
+              "textYes": "Pahenee asentoa vaihtaessa tai seisomaan noustessa",
+              "textNo": "Ei asentoriippuvuutta",
+              "showIf": {
+                "any": [
+                  {
+                    "field": "nimi",
+                    "tag": "huimaus"
+                  },
+                  {
+                    "field": "nimi",
+                    "tag": "pyortyminen"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "ennakko",
+              "type": "text",
+              "label": "Ennakko-oireet",
+              "snippets": [
+                "ei ennakko-oireita",
+                "näkö tummuu",
+                "hikoilua ja kalpeutta",
+                "heikotusta"
+              ],
+              "hint": "Mitä potilas tunsi ennen pyörtymistä. Silminnäkijän kuvaus kirjataan taudinkulkuun.",
+              "showIf": {
+                "field": "nimi",
+                "tag": "pyortyminen"
+              }
+            },
+            {
+              "id": "kuvaus",
+              "type": "text",
+              "label": "Kuvaus",
+              "hint": "Oireen kuvaus: missä ja miten se ilmenee.",
+              "showIf": {
+                "not": {
+                  "any": [
+                    {
+                      "field": "nimi",
+                      "tag": "kipu"
+                    },
+                    {
+                      "field": "nimi",
+                      "tag": "hengenahdistus"
+                    },
+                    {
+                      "field": "nimi",
+                      "tag": "yska"
+                    },
+                    {
+                      "field": "nimi",
+                      "tag": "kuume"
+                    },
+                    {
+                      "field": "nimi",
+                      "tag": "ruoansulatus"
+                    },
+                    {
+                      "field": "nimi",
+                      "tag": "huimaus"
+                    },
+                    {
+                      "field": "nimi",
+                      "tag": "pyortyminen"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "id": "kulku",
+              "type": "text",
+              "label": "Kesto ja kehitys",
+              "snippets": [
+                "jatkuva",
+                "kohtauksittainen, kestää minuutteja",
+                "kohtauksittainen, 2–3 kertaa viikossa",
+                "pahenemassa",
+                "helpottanut",
+                "aaltoileva"
+              ],
+              "hint": "Jatkuva vai kohtauksittainen? Kuinka kauan kohtaus kestää ja kuinka usein se tulee? Pahenemassa vai helpottamassa?",
+              "showIf": {
+                "not": {
+                  "field": "nimi",
+                  "tag": "kuume"
+                }
+              }
+            },
+            {
+              "id": "hoito",
+              "type": "text",
+              "label": "Itsehoito ja vaste",
+              "snippets": [
+                "ei ole kokeillut lääkettä",
+                "tulehduskipulääke ei auttanut",
+                "helpottui levossa",
+                "helpottui nitroglyseriinistä",
+                "vaste hoitoon puutteellinen"
+              ],
+              "hint": "Mitä potilas on kokeillut ja kuinka se on auttanut."
+            },
+            {
+              "id": "aiempi",
+              "type": "text",
+              "label": "Aiempi vastaava",
+              "snippets": [
+                "ei aiempaa vastaavaa",
+                "vastaavaa on ollut aiemmin, viimeksi"
+              ],
+              "hint": "Onko ollut samanlaista aiemmin ja milloin potilas on viimeksi voinut täysin hyvin."
+            }
+          ],
+          "repeat": true,
+          "addLabel": "Lisää pääoire",
+          "itemTemplate": "{nimi}[ alkoi {alku}]. [Sijainti: {sijainti}.] [Laatu: {laatu|ja}.] [Voimakkuus {voimakkuus}/10.] [{tekijat}.] [Ilmaantuu {rasitus}.] [{makuulla}.] [{vinkuna}.] [{yskan_laatu}.] [Ysköksen väri: {ysko_vari}.] [{yolla}.] [Mitattu lämpö {lampo|yksikkö}.] [Kuumeen kulku: {kayra}.] [Kertoja vuorokaudessa: {kertoja}.] [Oksennuksen tai ulosteen laatu: {sisalto|ja}.] [Yhteys ruokaan: {ruoka}.] [Huimauksen luonne: {luonne}.] [{asento}.] [Ennakko-oireet: {ennakko}.] [{kuvaus}.] [Kesto ja kehitys: {kulku}.] [Itsehoito ja vaste: {hoito}.] [Aiempi vastaava: {aiempi}.]"
+        }
+      ]
+    },
+    {
+      "id": "kulku",
+      "label": "Taudinkulku",
+      "hint": "Kertomus nykysairauden kehittymisestä aikajärjestyksessä: aiemmat käynnit, tutkimukset ja hoidot ennen tuloa sekä niiden vaste, ja se, miksi potilas hakeutui hoitoon juuri nyt. Oirekohtainen itsehoito kirjataan pääoireeseen.",
+      "snippets": [
+        "Ei aiempia käyntejä tämän vaivan vuoksi.",
+        "Hakeutui hoitoon, koska oire ei helpottanut itsehoidolla.",
+        "Hakeutui hoitoon, koska oire pahentui.",
+        "Hakeutui hoitoon läheisen kehotuksesta."
+      ]
+    },
+    {
+      "id": "yleisoireet",
+      "label": "Yleisoireet",
+      "query": [
+        {
+          "id": "kuume",
+          "type": "yes_no",
+          "label": "Kuume",
+          "forms": {
+            "part": "kuumetta"
+          },
+          "detail": "kuume_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "kuume"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "kuume"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "kuume_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "38–39 astetta",
+            "mitattu yli 39 astetta",
+            "nousee iltaisin"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "kuume",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "kuume"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "kuume"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "vilunvaristykset",
+          "type": "yes_no",
+          "label": "Vilunväristykset",
+          "forms": {
+            "part": "vilunväristyksiä"
+          },
+          "detail": "vilunvaristykset_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "vilunvaristykset"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "vilunvaristykset"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vilunvaristykset_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kuumeen yhteydessä",
+            "ravistelevia"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "vilunvaristykset",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "vilunvaristykset"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "vilunvaristykset"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "yohikoilu",
+          "type": "yes_no",
+          "label": "Yöhikoilu",
+          "forms": {
+            "part": "yöhikoilua"
+          },
+          "detail": "yohikoilu_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "yohikoilu"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "yohikoilu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "yohikoilu_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "vaatteet läpimärät",
+            "viikoittain"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "yohikoilu",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "yohikoilu"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "yohikoilu"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "vasymys",
+          "type": "yes_no",
+          "label": "Väsymys",
+          "forms": {
+            "part": "väsymystä"
+          },
+          "detail": "vasymys_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "vasymys"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "vasymys"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vasymys_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "jatkuvaa",
+            "pahenee iltaa kohti",
+            "vaikuttaa työkykyyn"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "vasymys",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "vasymys"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "vasymys"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ruokahalu",
+          "type": "yes_no",
+          "label": "Ruokahalun heikkeneminen",
+          "forms": {
+            "part": "ruokahalun heikkenemistä"
+          },
+          "detail": "ruokahalu_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "ruokahalu"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "ruokahalu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ruokahalu_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "syö vain vähän",
+            "ei ole ruokahalua"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "ruokahalu",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "ruokahalu"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "ruokahalu"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "laihtuminen",
+          "type": "yes_no",
+          "label": "Tahaton laihtuminen",
+          "forms": {
+            "part": "tahatonta laihtumista"
+          },
+          "detail": "laihtuminen_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "laihtuminen"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "laihtuminen"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "laihtuminen_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "laskenut 5 kg kolmessa kuukaudessa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "laihtuminen",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "laihtuminen"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "laihtuminen"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "lihominen",
+          "type": "yes_no",
+          "label": "Painon nousu",
+          "forms": {
+            "part": "painon nousua"
+          },
+          "detail": "lihominen_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "lihominen"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "lihominen"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lihominen_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "noussut 3 kg kuukaudessa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "lihominen",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "lihominen"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "lihominen"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]",
+      "hint": "Kuume, yöhikoilu ja tahaton laihtuminen (ns. B-oireet), väsymys, ruokahalu ja painon muutos. Painon muutoksen suuruus ja aika kirjataan tarkenteeseen. Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen."
+    },
+    {
+      "id": "sydan",
+      "label": "Sydän ja verisuonet",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "rintakipu",
+          "type": "yes_no",
+          "label": "Rintakipu",
+          "forms": {
+            "part": "rintakipua"
+          },
+          "detail": "rintakipu_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "rintakipu"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "rintakipu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "rintakipu_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "rasituksessa",
+            "levossa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "rintakipu",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "rintakipu"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "rintakipu"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "sydamentykytys",
+          "type": "yes_no",
+          "label": "Sydämentykytys",
+          "forms": {
+            "part": "sydämentykytystä"
+          },
+          "detail": "sydamentykytys_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "sydamentykytys"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "sydamentykytys"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "sydamentykytys_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kohtauksittain",
+            "epäsäännöllistä"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "sydamentykytys",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "sydamentykytys"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "sydamentykytys"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "turvotukset",
+          "type": "yes_no",
+          "label": "Turvotukset",
+          "forms": {
+            "part": "turvotuksia"
+          },
+          "detail": "turvotukset_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "turvotukset"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "turvotukset"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "turvotukset_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "nilkoissa",
+            "pahenee illalla"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "turvotukset",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "turvotukset"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "turvotukset"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "yollinen_hengenahdistus",
+          "type": "yes_no",
+          "label": "Yöllinen hengenahdistus",
+          "forms": {
+            "part": "yöllistä hengenahdistusta"
+          },
+          "detail": "yollinen_hengenahdistus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "yollinen_hengenahdistus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "yollinen_hengenahdistus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "yollinen_hengenahdistus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "herää hengenahdistukseen",
+            "nukkuu useammalla tyynyllä"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "yollinen_hengenahdistus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "yollinen_hengenahdistus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "yollinen_hengenahdistus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "pyortyminen",
+          "type": "yes_no",
+          "label": "Pyörtyminen",
+          "forms": {
+            "part": "pyörtymisiä"
+          },
+          "detail": "pyortyminen_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "pyortyminen"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "pyortyminen"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pyortyminen_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kerran",
+            "ilman ennakko-oireita",
+            "seisomaan noustessa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "pyortyminen",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "pyortyminen"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "pyortyminen"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "katkokavely",
+          "type": "yes_no",
+          "label": "Raajakipu kävellessä",
+          "forms": {
+            "part": "raajakipua kävellessä"
+          },
+          "detail": "katkokavely_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "katkokavely"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "katkokavely"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "katkokavely_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "pakottaa pysähtymään 200 metrin jälkeen"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "katkokavely",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "katkokavely"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "katkokavely"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "keuhkot",
+      "label": "Keuhkot ja hengitys",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "hengenahdistus",
+          "type": "yes_no",
+          "label": "Hengenahdistus",
+          "forms": {
+            "part": "hengenahdistusta"
+          },
+          "detail": "hengenahdistus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "hengenahdistus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "hengenahdistus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "hengenahdistus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "rasituksessa",
+            "levossa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "hengenahdistus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "hengenahdistus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "hengenahdistus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "yska",
+          "type": "yes_no",
+          "label": "Yskä",
+          "forms": {
+            "part": "yskää"
+          },
+          "detail": "yska_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "yska"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "yska"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "yska_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kuivaa",
+            "limaista",
+            "yöllä"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "yska",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "yska"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "yska"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "veriyska",
+          "type": "yes_no",
+          "label": "Veriyskä",
+          "forms": {
+            "part": "veriyskää"
+          },
+          "detail": "veriyska_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "veriyska"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "veriyska"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "veriyska_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "viiruja",
+            "runsaasti"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "veriyska",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "veriyska"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "veriyska"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "vatsa",
+      "label": "Maha ja suolisto",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "vatsakipu",
+          "type": "yes_no",
+          "label": "Vatsakipu",
+          "forms": {
+            "part": "vatsakipua"
+          },
+          "detail": "vatsakipu_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "vatsakipu"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "vatsakipu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "vatsakipu_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "showIf": {
+            "all": [
+              {
+                "field": "vatsakipu",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "vatsakipu"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "vatsakipu"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "pahoinvointi",
+          "type": "yes_no",
+          "label": "Pahoinvointi",
+          "forms": {
+            "part": "pahoinvointia"
+          },
+          "detail": "pahoinvointi_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "pahoinvointi"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "pahoinvointi"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "pahoinvointi_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "showIf": {
+            "all": [
+              {
+                "field": "pahoinvointi",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "pahoinvointi"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "pahoinvointi"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "oksentelu",
+          "type": "yes_no",
+          "label": "Oksentelu",
+          "forms": {
+            "part": "oksentelua"
+          },
+          "detail": "oksentelu_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "oksentelu"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "oksentelu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "oksentelu_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kerran päivässä"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "oksentelu",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "oksentelu"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "oksentelu"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "verioksennus",
+          "type": "yes_no",
+          "label": "Verioksennus",
+          "forms": {
+            "part": "verioksennusta"
+          },
+          "detail": "verioksennus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "verioksennus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "verioksennus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "verioksennus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kirkasta verta",
+            "kahvinporon näköistä"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "verioksennus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "verioksennus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "verioksennus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "narastys",
+          "type": "yes_no",
+          "label": "Närästys",
+          "forms": {
+            "part": "närästystä"
+          },
+          "detail": "narastys_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "narastys"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "narastys"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "narastys_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "ruokailun jälkeen"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "narastys",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "narastys"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "narastys"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "nielemisvaikeus",
+          "type": "yes_no",
+          "label": "Nielemisvaikeus",
+          "forms": {
+            "part": "nielemisvaikeutta"
+          },
+          "detail": "nielemisvaikeus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "nielemisvaikeus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "nielemisvaikeus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "nielemisvaikeus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kiinteä ruoka",
+            "myös nesteet"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "nielemisvaikeus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "nielemisvaikeus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "nielemisvaikeus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ripuli",
+          "type": "yes_no",
+          "label": "Ripuli",
+          "forms": {
+            "part": "ripulia"
+          },
+          "detail": "ripuli_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "ripuli"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "ripuli"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ripuli_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "5 kertaa päivässä",
+            "vetistä",
+            "viikon ajan"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "ripuli",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "ripuli"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "ripuli"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ummetus",
+          "type": "yes_no",
+          "label": "Ummetus",
+          "forms": {
+            "part": "ummetusta"
+          },
+          "detail": "ummetus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "ummetus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "ummetus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ummetus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "ulostaa kerran viikossa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "ummetus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "ummetus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "ummetus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "veriuloste",
+          "type": "yes_no",
+          "label": "Verinen tai musta uloste",
+          "forms": {
+            "part": "veristä tai mustaa ulostetta"
+          },
+          "detail": "veriuloste_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "veriuloste"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "veriuloste"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "veriuloste_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kirkasta verta",
+            "tervamaista"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "veriuloste",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "veriuloste"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "veriuloste"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "virtsa",
+      "label": "Virtsa- ja sukuelimet",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "virtsaamisvaivat",
+          "type": "yes_no",
+          "label": "Virtsaamisvaivat",
+          "forms": {
+            "part": "virtsaamisvaivoja"
+          },
+          "detail": "virtsaamisvaivat_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "virtsaamisvaivat"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "virtsaamisvaivat"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "virtsaamisvaivat_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "tihentynyt virtsaamistarve",
+            "kirvelyä virtsatessa",
+            "yöllä 2 kertaa",
+            "heikko suihku"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "virtsaamisvaivat",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "virtsaamisvaivat"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "virtsaamisvaivat"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "verivirtsaisuus",
+          "type": "yes_no",
+          "label": "Verivirtsaisuus",
+          "forms": {
+            "part": "verivirtsaisuutta"
+          },
+          "detail": "verivirtsaisuus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "verivirtsaisuus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "verivirtsaisuus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "verivirtsaisuus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "showIf": {
+            "all": [
+              {
+                "field": "verivirtsaisuus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "verivirtsaisuus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "verivirtsaisuus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "seksuaalitoiminnot",
+          "type": "yes_no",
+          "label": "Seksuaalitoimintojen häiriöt",
+          "forms": {
+            "part": "seksuaalitoimintojen häiriöitä"
+          },
+          "detail": "seksuaalitoiminnot_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "seksuaalitoiminnot"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "seksuaalitoiminnot"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "seksuaalitoiminnot_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "erektiohäiriö",
+            "yhdyntäkipua",
+            "seksuaalinen halu heikentynyt"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "seksuaalitoiminnot",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "seksuaalitoiminnot"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "seksuaalitoiminnot"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "tuki",
+      "label": "Tuki- ja liikuntaelimet",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "nivelkivut",
+          "type": "yes_no",
+          "label": "Nivelkivut",
+          "forms": {
+            "part": "nivelkipuja"
+          },
+          "detail": "nivelkivut_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "nivelkivut"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "nivelkivut"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "nivelkivut_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "polvissa",
+            "aamujäykkyyttä"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "nivelkivut",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "nivelkivut"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "nivelkivut"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "lihaskivut",
+          "type": "yes_no",
+          "label": "Lihaskivut",
+          "forms": {
+            "part": "lihaskipuja"
+          },
+          "detail": "lihaskivut_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "lihaskivut"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "lihaskivut"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "lihaskivut_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "showIf": {
+            "all": [
+              {
+                "field": "lihaskivut",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "lihaskivut"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "lihaskivut"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "selkakipu",
+          "type": "yes_no",
+          "label": "Selkäkipu",
+          "forms": {
+            "part": "selkäkipua"
+          },
+          "detail": "selkakipu_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "selkakipu"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "selkakipu"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "selkakipu_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "alaselässä",
+            "säteilee jalkaan"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "selkakipu",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "selkakipu"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "selkakipu"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "hermosto",
+      "label": "Hermosto",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "paansarky",
+          "type": "yes_no",
+          "label": "Päänsärky",
+          "forms": {
+            "part": "päänsärkyä"
+          },
+          "detail": "paansarky_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "paansarky"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "paansarky"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "paansarky_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "toispuoleista",
+            "sykkivää",
+            "kahdesti viikossa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "paansarky",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "paansarky"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "paansarky"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "huimaus",
+          "type": "yes_no",
+          "label": "Huimaus",
+          "forms": {
+            "part": "huimausta"
+          },
+          "detail": "huimaus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "huimaus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "huimaus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "huimaus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "pyörrytystä",
+            "kiertohuimausta",
+            "seisomaan noustessa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "huimaus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "huimaus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "huimaus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "puutumiset",
+          "type": "yes_no",
+          "label": "Puutumiset",
+          "forms": {
+            "part": "puutumisia"
+          },
+          "detail": "puutumiset_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "puutumiset"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "puutumiset"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "puutumiset_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "käsissä",
+            "toisella puolella kehoa"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "puutumiset",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "puutumiset"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "puutumiset"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "raajojen_heikkous",
+          "type": "yes_no",
+          "label": "Raajojen heikkous",
+          "forms": {
+            "part": "raajojen heikkoutta"
+          },
+          "detail": "raajojen_heikkous_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "raajojen_heikkous"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "raajojen_heikkous"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "raajojen_heikkous_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "toinen käsi",
+            "jalat pettävät"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "raajojen_heikkous",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "raajojen_heikkous"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "raajojen_heikkous"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "iho_aistit",
+      "label": "Iho, silmät ja korvat",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "ihottuma",
+          "type": "yes_no",
+          "label": "Ihottuma tai kutina",
+          "forms": {
+            "part": "ihottumaa tai kutinaa"
+          },
+          "detail": "ihottuma_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "ihottuma"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "ihottuma"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ihottuma_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "kutisevaa",
+            "ylävartalolla"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "ihottuma",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "ihottuma"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "ihottuma"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "nakohairiot",
+          "type": "yes_no",
+          "label": "Näköhäiriöt",
+          "forms": {
+            "part": "näköhäiriöitä"
+          },
+          "detail": "nakohairiot_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "nakohairiot"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "nakohairiot"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "nakohairiot_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "näkökentän puutos",
+            "kaksoiskuvia",
+            "näön sumentumista"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "nakohairiot",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "nakohairiot"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "nakohairiot"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "kuulo",
+          "type": "yes_no",
+          "label": "Kuulon heikkeneminen",
+          "forms": {
+            "part": "kuulon heikkenemistä"
+          },
+          "detail": "kuulo_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "kuulo"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "kuulo"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "kuulo_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "toisessa korvassa",
+            "korvien soimista"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "kuulo",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "kuulo"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "kuulo"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "psyyke",
+      "label": "Psyyke",
+      "hint": "Oireet, jotka on valittu tulosyyksi tai kuvattu pääoireina, eivät näy tässä. Pääoireen liitännäisoireet kysytään tässä, kerran. Kyllä-vastaukseen voi lisätä tarkenteen.",
+      "query": [
+        {
+          "id": "mieliala",
+          "type": "yes_no",
+          "label": "Masentuneisuus",
+          "forms": {
+            "part": "masentuneisuutta"
+          },
+          "detail": "mieliala_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "mieliala"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "mieliala"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "mieliala_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "viikkoja kestänyt"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "mieliala",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "mieliala"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "mieliala"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "ahdistuneisuus",
+          "type": "yes_no",
+          "label": "Ahdistuneisuus",
+          "forms": {
+            "part": "ahdistuneisuutta"
+          },
+          "detail": "ahdistuneisuus_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "ahdistuneisuus"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "ahdistuneisuus"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "ahdistuneisuus_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "showIf": {
+            "all": [
+              {
+                "field": "ahdistuneisuus",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "ahdistuneisuus"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "ahdistuneisuus"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": "unihairiot",
+          "type": "yes_no",
+          "label": "Unihäiriöt",
+          "forms": {
+            "part": "unihäiriöitä"
+          },
+          "detail": "unihairiot_tarkenne",
+          "showIf": {
+            "not": {
+              "any": [
+                {
+                  "field": "oireet.oire[].nimi",
+                  "includes": "unihairiot"
+                },
+                {
+                  "context": "potilas.tulosyyt",
+                  "includes": "unihairiot"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "unihairiot_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "nukahtamisvaikeus",
+            "heräilee yöllä",
+            "herää aikaisin"
+          ],
+          "showIf": {
+            "all": [
+              {
+                "field": "unihairiot",
+                "equals": "yes"
+              },
+              {
+                "not": {
+                  "any": [
+                    {
+                      "field": "oireet.oire[].nimi",
+                      "includes": "unihairiot"
+                    },
+                    {
+                      "context": "potilas.tulosyyt",
+                      "includes": "unihairiot"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+    },
+    {
+      "id": "toiminnot",
+      "label": "Vaikutus toimintoihin",
+      "hint": "Sairauden vaikutus arkeen sekä potilaan huolet ja odotukset. Ruokahalu, paino, suolen toiminta, virtsaaminen, uni ja seksuaalitoiminnot kysytään yleisoireissa ja oirekyselyssä.",
+      "query": [
+        {
+          "id": "vaikutus",
+          "type": "text",
+          "label": "Vaikutus arkeen",
+          "snippets": [
+            "ennallaan, selviytyy arjesta ja työstä itsenäisesti",
+            "toimintakyky heikentynyt, ei jaksa työskennellä",
+            "tarvitsee apua arjessa",
+            "sairauslomalla"
+          ],
+          "hint": "Miten vaiva on vaikuttanut työhön, perhe-elämään, harrastuksiin ja päivittäisiin toimiin. Kysy avoimesti: \"Miten vaiva on vaikuttanut arkeenne?\""
+        },
+        {
+          "id": "huolet",
+          "type": "text",
+          "label": "Huolet ja odotukset",
+          "snippets": [
+            "Ei erityisiä huolenaiheita",
+            "Pelkää vakavaa sairautta",
+            "Toivoo selvitystä oireiden syystä",
+            "Toivoo oireiden lievitystä"
+          ],
+          "hint": "Mitä potilas pelkää ja mitä hän odottaa hoidolta. Kysy: \"Mikä teitä huolestuttaa?\" ja \"Mitä toivoisitte, että tehtäisiin?\""
+        }
+      ],
+      "template": "[Vaikutus arkeen: {vaikutus}.] [Huolet ja odotukset: {huolet}.]"
+    }
+  ]
+}

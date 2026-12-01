@@ -1,5 +1,6 @@
 // Lausepohjat (luku 7, GEN-01–05): paikkamerkit, suodattimet, valinnaiset osat ja siivous.
 
+import { evalCondition, tagsOfValue, type CondEnv } from "./conditions";
 import type { Column, Field, Option, OptionObject, Row, Scalar } from "./types";
 import { formatNumber, has, toNumber } from "./util";
 
@@ -37,6 +38,8 @@ export interface TextEnv {
   vars?: Record<string, string>;
   /** Kentän näkyvyys (`showIf`). Piilotettu kenttä on tyhjä. */
   isVisible?: (f: Field) => boolean;
+  /** Lohkon ehtoympäristö: ryhmän kohteen kenttien ehdot arvioidaan sen päällä kohteen omilla vastauksilla. */
+  condEnv?: CondEnv;
   /** Konteksti ja muualla pohjassa oleva kenttä. */
   external?: (name: string) => { field: Field | undefined; value: unknown } | undefined;
   /** Laskurikentän tulosteksti. */
@@ -103,10 +106,26 @@ export function fieldText(f: Field, v: unknown, mods: string[], env: TextEnv): s
   }
 }
 
+/** Ehtoympäristö ryhmän kohteelle: kohteen omat kentät luetaan kohteen vastauksista, muu lohkon ympäristöstä. */
+export function itemCondEnv(base: CondEnv | undefined, fields: Field[], item: Record<string, unknown>): CondEnv {
+  const own = (p: string) => fields.some((x) => x.id === p);
+  return {
+    field: (p) => (own(p) ? item[p] : base?.field(p)),
+    tagsOf: (p) => (own(p) ? tagsOfValue(fields.find((x) => x.id === p)?.options, item[p]) : (base?.tagsOf?.(p) ?? [])),
+    context: (n) => base?.context(n),
+    blockState: (p) => base?.blockState(p),
+    columnsEqual: (a, b) => base?.columnsEqual(a, b) ?? false,
+    ...(base?.variant ? { variant: base.variant } : {}),
+  };
+}
+
 export function groupText(f: Field, v: unknown, env: TextEnv): string {
   const fields = f.fields ?? [];
   const render = (item: Record<string, unknown>, tpl: string | undefined): string => {
-    const sub: TextEnv = { ...env, fields, answers: item };
+    // kentän ehto (showIf) arvioidaan kohteen omilla vastauksilla (esim. oireen tyypin mukaan näkyvät lisäkysymykset)
+    const cond = itemCondEnv(env.condEnv, fields, item);
+    const isVisible = (x: Field) => (env.isVisible ? env.isVisible({ ...x, showIf: undefined }) : true) && evalCondition(x.showIf, cond);
+    const sub: TextEnv = { ...env, fields, answers: item, isVisible };
     if (tpl) return renderTemplate(tpl, sub);
     return fields.map((sf) => fieldText(sf, item[sf.id], [], sub)).filter(Boolean).join(", ");
   };

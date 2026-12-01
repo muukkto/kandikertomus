@@ -39,7 +39,7 @@ describe("esikatselu paikallisesta tiedostosta (POH-17)", () => {
 
   it("paikallinen pohja luo esikatselukertomuksen ja avaa sen lomakkeena", async () => {
     const { user, input } = await openDialog();
-    await user.upload(input(), json({ ...read("yleiskertomus-1.0.2.json"), title: "Oma pohja" }, "oma-pohja.json"));
+    await user.upload(input(), json({ ...read("yleiskertomus-1.0.3.json"), title: "Oma pohja" }, "oma-pohja.json"));
     await waitFor(() => expect(location.hash).toMatch(/^#\/kertomus\//));
     const list = await h.repo.list();
     expect(list).toHaveLength(1);
@@ -58,7 +58,7 @@ describe("esikatselu paikallisesta tiedostosta (POH-17)", () => {
 
   it("virheet näytetään tiedostoineen ja polkuineen, eikä mitään luoda", async () => {
     const { user, dlg, input } = await openDialog();
-    const t = read("yleiskertomus-1.0.2.json") as { sections: { as: string; omit?: string[] }[] };
+    const t = read("yleiskertomus-1.0.3.json") as { sections: { as: string; omit?: string[] }[] };
     t.sections.find((s) => s.as === "nykytila")!.omit = ["nervosum.olematon"];
     await user.upload(input(), json(t, "pohja.json"));
     const alert = await within(dlg).findByRole("alert");

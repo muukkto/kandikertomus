@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/index.schema.json",
   "schemaVersion": 1,
-  "generated": "2026-12-01T11:28:07Z",
+  "generated": "2026-12-01T21:44:29Z",
   "files": [
     {
       "kind": "component",
@@ -225,6 +225,22 @@
       "title": "Yleiskertomus",
       "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja lisätiedot.",
       "sha256": "19fed213bfa29fddbe639305dcce54be33b5e5c511b55555ce9c579ad3eb66ff"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.nykysairaus",
+      "version": "1.0.2",
+      "path": "anamneesi.nykysairaus-1.0.2.json",
+      "sha256": "32c36565772132adf33c28a0bc3c471ae8d3b266ccb0ec26881c53f4a8270223"
+    },
+    {
+      "kind": "template",
+      "id": "yleiskertomus",
+      "version": "1.0.3",
+      "path": "yleiskertomus-1.0.3.json",
+      "title": "Yleiskertomus",
+      "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja lisätiedot.",
+      "sha256": "80ca8d51d133adce9827add965de84d64f22c6821664100f9d2d90a5aecd9e39"
     }
   ]
 }

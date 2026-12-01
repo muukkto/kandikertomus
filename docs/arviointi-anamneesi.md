@@ -444,6 +444,47 @@ Nykyinen askel "Anamneesi" sisältää 21 lohkoa: tulosyy, nykysairaus (5), esit
 
 ---
 
+## Pääoireen mukautuvat lisäkysymykset (komponentti 1.0.2)
+
+Pääoireen kentät (sijainti, laatu, voimakkuus 1–10, tekijät) sopivat vain kivulle. Kentät näkyvät nyt oireen tyypin mukaan.
+
+**Toteutus (vaihtoehto A + tags):** oiretyyppi määritellään kerran pääoirelistan vaihtoehdon `tags`-ominaisuudessa, ja kentät käyttävät ehtoa `{ "field": "nimi", "tag": "kipu" }`. Uuden oireen tyypitys on yksi rivi. Ryhmän kentän `showIf` arvioidaan nyt kohteen omilla vastauksilla myös tekstissä (aiemmin vain lomakkeella), joten tyypin vaihtaminen ei tuo vanhoja vastauksia tekstiin.
+
+| Tyyppi (`tags`) | Oireet | Lisäkysymykset |
+| --- | --- | --- |
+| `kipu` | rintakipu, vatsakipu, päänsärky, selkäkipu, nivelkivut, lihaskivut, raajakipu kävellessä, muu kipu | sijainti ja säteily, laatu (monivalinta), voimakkuus 1–10, tekijät |
+| `hengenahdistus` | hengenahdistus, yöllinen hengenahdistus | rasituksen määrä (valinta), pahenee makuulla, vinkuva hengitys |
+| `yska` | yskä | yskän laatu, ysköksen väri (limaiselle yskälle), pahenee yöllä |
+| `kuume` | kuume | mitattu lämpö (°C), kuumeen kulku |
+| `ruoansulatus` | pahoinvointi, oksentelu, ripuli | kertoja vuorokaudessa, oksennuksen tai ulosteen laatu, yhteys ruokaan |
+| `huimaus` | huimaus | huimauksen luonne, asentoriippuvuus |
+| `pyortyminen` | pyörtyminen | asentoriippuvuus, ennakko-oireet |
+| (ei tyyppiä) | väsymys, muut oireet ja oma teksti | kuvaus |
+
+Perusosa kuuluu kaikille: alkamistapa ja tilanne, kesto ja kehitys, itsehoito ja vaste, aiempi vastaava. Kuumeella "kuumeen kulku" korvaa "kesto ja kehityksen", jotta kulkua ei kysytä kahdesti.
+
+### Päällekkäisyys oirekyselyn kanssa ja kyselyn kulku
+
+Periaate: **pääoireen lisäkysymykset kuvaavat vain sitä oiretta. Muiden oireiden esiintyminen, myös liitännäisoireet, kysytään oirekyselyssä kerran.** Tarkistuksen löydökset ja korjaukset:
+
+| Löydös | Korjaus |
+| --- | --- |
+| "Liitännäisoireet" -tekstikenttä toisti oirekyselyn kyllä-vastaukset | Kenttä poistettiin. Oirekyselyn ohje: "Pääoireen liitännäisoireet kysytään tässä, kerran." |
+| Kuumeen lisäkysymys vilunväristyksistä oli myös yleisoireissa | Poistettu, ohje viittaa yleisoireisiin |
+| Ysköksen väri ja ruoansulatuksen laatu sisälsivät vaihtoehdon "verta", mutta veriyskä ja verinen uloste ovat kyselyn omia kohtia | Veri poistettu vaihtoehdoista. Uusi kyselyn kohta **Verioksennus** (aiemmin oksentelun tarkenteen pikalause), ja oksentelun tarkenteesta poistettiin "oksennuksessa verta" |
+| Huimauksen luonteessa oli tajunnan menetys ja pyörtyminen, mikä on kyselyn oma kohta | Poistettu. Pyörtyminen on oma oiretyyppinsä (ennakko-oireet). Kuulo-oireet poistettu (kyselyn "Kuulon heikkeneminen") |
+| Kuumeen kuumekäyrä ja yleinen "kesto ja kehitys" olivat päällekkäisiä | Kuumeella vain kuumeen kulku |
+| Yskän "kesto (akuutti/krooninen)" olisi toistanut tulosyyn alkamisajan | Ei lisätty |
+
+Kyselyn kulku (haastattelussa vaiheet 1 ja 2):
+
+1. **Tulosyy:** syy, alkamisaika ja lähettäjä.
+2. **Pääoireet:** oire valitaan, ja lisäkysymykset mukautuvat tyyppiin. Valittu oire piiloutuu kyselystä.
+3. **Taudinkulku:** kertomus (aiemmat käynnit, miksi hoitoon nyt).
+4. **Oirekysely:** yleisoireet ja elinjärjestelmät. Tulosyynä tai pääoireena kuvattu oire ei näy, ja kaikki muut oireet kysytään tässä kerran (myös pääoireen liitännäisoireet), tarvittaessa tarkenteella.
+
+Testit tarkistavat, ettei lisäkysymys ole nimeltään kuin kyselyn oire, ettei lisäkysymysten vaihtoehdoissa kysytä verta, pyörtymistä, vilunväristyksiä tai kuuloa, ja että kyselyn oire ja sen kanssa liitännäisenä kysyttävä oire ovat edelleen näkyvissä.
+
 ## Haastattelun rakenne (H1–H5)
 
 Haastattelun anamneesi-vaihe oli yksi 29 lohkon lista, jonka järjestys oli vanhentunut nykysairauden uudistuksen jälkeen. Uusi rakenne:

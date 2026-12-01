@@ -7,7 +7,7 @@
 // Moduuli on puhdas: ei DOM-, React- eikä IndexedDB-riippuvuuksia.
 
 import { calculate, resultText, type CalcResult } from "./calculator";
-import { evalCondition, type CondEnv } from "./conditions";
+import { evalCondition, tagsOfValue, type CondEnv } from "./conditions";
 import { allFields, locate, walkSections } from "./paths";
 import { cleanText, renderTemplate, tableData, tableSummary, fieldText, type TableData, type TextEnv } from "./text";
 import { strokesOf } from "../figures/figures";
@@ -305,6 +305,11 @@ class Evaluator {
     return {
       variant: () => (sectionPath ? this.variantOf(sectionPath, withRules) : undefined),
       field: (p) => this.value(this.resolveLocal(p, blockPath ?? "", block)),
+      tagsOf: (p) => {
+        const full = this.resolveLocal(p, blockPath ?? "", block);
+        const info = this.fieldMap.get(stripIndex(full));
+        return info ? tagsOfValue(info.field.options, this.value(full)) : [];
+      },
       context: (n) => this.contextValue(n),
       blockState: (p) => this.condBlockState(p, withRules),
       columnsEqual: (a, b) => {
@@ -480,6 +485,7 @@ class Evaluator {
       params: b.section.params as Record<string, Scalar> | undefined,
       vars: { label: b.block.label, skipLabel: this.skipLabelOf(b), ...vars },
       isVisible: (f) => variantAllows(f.variants, this.variantOf(b.sectionPath, true)) && evalCondition(f.showIf, condEnv),
+      condEnv,
       external: (name) => {
         const ctxPath = this.tpl.context?.[name];
         const p = ctxPath ?? name;

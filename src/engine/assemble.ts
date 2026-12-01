@@ -930,7 +930,14 @@ class Assembler {
   private checkCondition(cond: Condition, block: Block | undefined, sectionPath: string, file: string, at: string) {
     const bp = block ? `${sectionPath}.${block.id}` : sectionPath;
     const refs = conditionRefs(cond);
-    for (const f of refs.fields) this.resolveRef(f, block, bp, file, at);
+    const resolved = new Map<string, ReturnType<Assembler["resolveRef"]>>();
+    for (const f of refs.fields) resolved.set(f, this.resolveRef(f, block, bp, file, at));
+    for (const { field, tag } of refs.tags) {
+      const l = resolved.get(field);
+      if (l?.kind === "field" && !(l.field.type === "choice" && (l.field.options ?? []).some((o) => typeof o !== "string" && o.tags?.includes(tag)))) {
+        this.issue(4, file, at, `ehdon tag "${tag}": kentän "${field}" vaihtoehdoilla ei ole tätä tunnistetta (tags)`);
+      }
+    }
     for (const c of refs.contexts) if (!this.contextNames.has(c)) this.issue(6, file, at, `konteksti "${c}" ei ole määritelty pohjan context-kentässä`);
     for (const p of refs.blocks) {
       const l = locate(this.sections, p);
