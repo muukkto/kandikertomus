@@ -1,0 +1,183 @@
+{
+  "$schema": "../schema/interview.schema.json",
+  "schemaVersion": 1,
+  "id": "haastattelu.yleiskertomus",
+  "version": "1.0.1",
+  "title": "Haastattelu vuoteen vierellä",
+  "description": "Testijärjestys: anamneesi neljässä vaiheessa (perustiedot ja pääoire, oirekysely, esitiedot, asiakirjat), sitten tutkimus niin, ettei potilasta tarvitse nostaa tai riisua turhaan ja hän voi maata mahdollisimman pitkään. Suunnitelma, lääkelista ja opettajan palaute jäävät täytettäväksi tekstinäkymässä. PDF:n järjestys ei muutu haastattelun mukana.",
+  "steps": [
+    {
+      "id": "paaoire",
+      "title": "Perustiedot ja pääoire",
+      "hint": "Kirjaa ensin ikä, sukupuoli ja tietolähde. Anna potilaan kertoa ensin omin sanoin ja kysy sitten täsmentäen. Pääoireet kuvataan tässä. Muut oireet kysytään seuraavassa vaiheessa, eikä tulosyyksi tai pääoireeksi valittu oire näy siellä.",
+      "blocks": [
+        "anamneesi.esitiedot.perustiedot",
+        "anamneesi.esitiedot.tietolahde",
+        "anamneesi.tulosyy.syy",
+        "anamneesi.nykysairaus.oireet",
+        "anamneesi.nykysairaus.kulku"
+      ]
+    },
+    {
+      "id": "oirekysely",
+      "title": "Oirekysely",
+      "hint": "Kysy oireet elinjärjestelmittäin: Kyllä, Ei tai Ei kysytty. Merkitse vastaamattomat: Ei nopeuttaa. Kyllä-vastaukseen voi lisätä tarkenteen. Lopuksi lähtötason toimintakyky ja sairauden vaikutus arkeen sekä potilaan huolet.",
+      "blocks": [
+        "anamneesi.nykysairaus.yleisoireet",
+        "anamneesi.nykysairaus.sydan",
+        "anamneesi.nykysairaus.keuhkot",
+        "anamneesi.nykysairaus.vatsa",
+        "anamneesi.nykysairaus.virtsa",
+        "anamneesi.nykysairaus.tuki",
+        "anamneesi.nykysairaus.hermosto",
+        "anamneesi.nykysairaus.iho_aistit",
+        "anamneesi.nykysairaus.psyyke",
+        "anamneesi.esitiedot.toimintakyky",
+        "anamneesi.nykysairaus.toiminnot"
+      ]
+    },
+    {
+      "id": "esitiedot",
+      "title": "Esitiedot",
+      "hint": "Aiemmat sairaudet, lääkitys ja allergiat ensin, sitten suku ja elämäntavat. Arkaluonteiset kysymykset (alkoholi, sukupuolielämä) vasta, kun luottamus on syntynyt.",
+      "blocks": [
+        "anamneesi.esitiedot.sairaudet",
+        "anamneesi.esitiedot.leikkaukset",
+        "anamneesi.esitiedot.laakitys",
+        "anamneesi.esitiedot.yliherkkyydet",
+        "anamneesi.esitiedot.herediteetti",
+        "anamneesi.esitiedot.sosiaalinen",
+        "anamneesi.esitiedot.elintavat",
+        "anamneesi.esitiedot.sukupuolielama",
+        "anamneesi.esitiedot.gynekologiset",
+        "anamneesi.esitiedot.matkat"
+      ]
+    },
+    {
+      "id": "asiakirjat",
+      "title": "Tutkimustulokset ja hoito",
+      "hint": "Nämä tiedot luetaan potilasasiakirjoista, ei potilaalta: EKG, laboratoriotulokset ja kuvantaminen sekä osastolla aloitetut hoidot ja hoitovaste. Vaiheen voi täyttää myös ennen potilaan tapaamista.",
+      "blocks": [
+        "anamneesi.tutkimustulokset.ekg",
+        "anamneesi.tutkimustulokset.laboratorio",
+        "anamneesi.tutkimustulokset.kuvantaminen",
+        "anamneesi.sairaalassa.hoidot",
+        "anamneesi.sairaalassa.hoitovaste"
+      ]
+    },
+    {
+      "id": "alkutarkastelu",
+      "title": "Alkutarkastelu ja mittaukset",
+      "hint": "Havainnot ja mittaukset ilman riisumista; potilas pysyy asennossa, jossa hän on.",
+      "blocks": [
+        "nykytila.ajankohta",
+        "nykytila.universalis.yleistila",
+        "nykytila.universalis.mielentila",
+        "nykytila.universalis.rakenne",
+        "nykytila.universalis.mittaukset",
+        "nykytila.circulatorius.pulssi",
+        "nykytila.circulatorius.verenpaine",
+        "nykytila.respiratorius.hengitys",
+        "nykytila.respiratorius.hengenahdistus",
+        "nykytila.respiratorius.aani",
+        "nykytila.respiratorius.yska",
+        "nykytila.respiratorius.haju",
+        "nykytila.universalis.iho",
+        "nykytila.universalis.karvoitus",
+        "nykytila.universalis.kynnet",
+        "nykytila.universalis.silmat",
+        "nykytila.universalis.limakalvot",
+        "nykytila.digestorius.suu"
+      ]
+    },
+    {
+      "id": "paan_hermosto",
+      "title": "Tajunta ja aivohermot",
+      "hint": "Keskustelun ja pään tutkimuksen yhteydessä; potilas pysyy asennossa, jossa hän on.",
+      "blocks": [
+        "nykytila.nervosum.tajunta",
+        "nykytila.nervosum.puhe",
+        "nykytila.nervosum.muisti",
+        "nykytila.nervosum.aivohermot",
+        "nykytila.nervosum.silmanpohjat"
+      ]
+    },
+    {
+      "id": "kaula",
+      "title": "Kaula ja yläraajat",
+      "hint": "Potilas makaa selällään, pää hieman koholla.",
+      "blocks": [
+        "nykytila.circulatorius.kaulavaltimopulssi",
+        "nykytila.circulatorius.kaulalaskimot",
+        "nykytila.universalis.kilpirauhanen",
+        "nykytila.universalis.imusolmukkeet",
+        "nykytila.nervosum.meningeaaliset"
+      ]
+    },
+    {
+      "id": "rintakeha_ja_sydan",
+      "title": "Rintakehä ja sydän",
+      "hint": "Potilas makaa selällään; paita auki.",
+      "blocks": [
+        "nykytila.respiratorius.rintakeha",
+        "nykytila.universalis.rintarauhaset",
+        "nykytila.circulatorius.sydan_palpaatio",
+        "nykytila.circulatorius.sydan_auskultaatio",
+        "nykytila.respiratorius.perkussio",
+        "nykytila.respiratorius.auskultaatio"
+      ]
+    },
+    {
+      "id": "vatsa",
+      "title": "Vatsa",
+      "hint": "Potilas makaa selällään, polvet koukussa.",
+      "blocks": [
+        "nykytila.digestorius.inspektio",
+        "nykytila.digestorius.suoliaanet",
+        "nykytila.digestorius.perkussio",
+        "nykytila.digestorius.palpaatio",
+        "nykytila.digestorius.maksa",
+        "nykytila.digestorius.perna",
+        "nykytila.urogenitalis.munuaiset",
+        "nykytila.urogenitalis.virtsarakko",
+        "nykytila.urogenitalis.tyraportit"
+      ]
+    },
+    {
+      "id": "raajat",
+      "title": "Raajat: verenkierto, hermosto ja tuki",
+      "hint": "Potilas makaa edelleen selällään.",
+      "blocks": [
+        "nykytila.circulatorius.valtimot",
+        "nykytila.circulatorius.laskimot",
+        "nykytila.circulatorius.perifeerinen_kierto",
+        "nykytila.circulatorius.ereisturvotus",
+        "nykytila.universalis.turvotukset",
+        "nykytila.universalis.jalat",
+        "nykytila.nervosum.motoriikka",
+        "nykytila.nervosum.vapina",
+        "nykytila.nervosum.koordinaatio",
+        "nykytila.nervosum.refleksit",
+        "nykytila.nervosum.tunto",
+        "nykytila.locomotorius.luusto",
+        "nykytila.locomotorius.lihakset",
+        "nykytila.locomotorius.janteet",
+        "nykytila.locomotorius.nivelet"
+      ]
+    },
+    {
+      "id": "lopuksi",
+      "title": "Lopuksi: ylös nousten tai käännettynä",
+      "hint": "Tutkimukset, joissa potilas nousee, kääntyy tai riisutaan.",
+      "blocks": [
+        "nykytila.nervosum.kavely",
+        "nykytila.locomotorius.toiminnallinen",
+        "nykytila.locomotorius.selkaranka",
+        "nykytila.urogenitalis.prostata",
+        "nykytila.urogenitalis.kivekset",
+        "nykytila.urogenitalis.penis",
+        "nykytila.digestorius.per_rectum"
+      ]
+    }
+  ]
+}

@@ -75,6 +75,21 @@ describe("lausepohjat: määrittelyn luvun 7 taulukko (hyväksymiskriteeri 11)",
     expect(render("[Ei {ei|part}.] [Ei kysytty: {ohitetut|part}.]", fields, { a: "no", b: "skipped" })).toBe("Ei kuumetta. Ei kysytty: yskää.");
   });
 
+  it("{kyllä}: tarkenne (detail) tulee sulkuihin kyllä-vastauksen perään, vain näkyvänä ja täytettynä", () => {
+    const fields: Field[] = [
+      { id: "ripuli", type: "yes_no", label: "Ripuli", forms: { part: "ripulia" }, detail: "ripuli_t" },
+      { id: "ripuli_t", type: "text", label: "Tarkenne" },
+      { id: "yska", type: "yes_no", label: "Yskä", forms: { part: "yskää" }, detail: "yska_t" },
+      { id: "yska_t", type: "text", label: "Tarkenne" },
+      { id: "kuume", type: "yes_no", label: "Kuume", forms: { part: "kuumetta" } },
+    ];
+    const t = "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.]";
+    expect(render(t, fields, { ripuli: "yes", ripuli_t: "5 kertaa päivässä", yska: "yes", yska_t: " kuivaa ", kuume: "yes" })).toBe("Ripulia (5 kertaa päivässä), yskää (kuivaa) ja kuumetta.");
+    expect(render(t, fields, { ripuli: "yes", ripuli_t: "", kuume: "no" })).toBe("Ripulia. Ei kuumetta.");
+    expect(render(t, fields, { ripuli: "no", ripuli_t: "vanha tarkenne", kuume: "no" })).toBe("Ei ripulia eikä kuumetta."); // kielteinen vastaus ei käytä tarkennetta
+    expect(render(t, fields, { ripuli: "yes", ripuli_t: "piilotettu" }, { isVisible: (f) => f.id !== "ripuli_t" })).toBe("Ripulia.");
+  });
+
   it("{konteksti.arvo} ja muualta pohjasta haettu arvo", () => {
     const ika: Field = { id: "ika", type: "number" };
     const external = (name: string) => (name === "potilas.ika" ? { field: ika, value: 64 } : undefined);

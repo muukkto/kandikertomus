@@ -457,6 +457,16 @@ describe("kokoajan tarkistukset (tietomalli, luku Kokoajan tarkistukset)", () =>
     expect(checksOf(() => assemble(tpl({ sections: [{ use: "c@1", as: "x", omit: ["a.w"] }] }), lib4))).toEqual([5]);
   });
 
+  it("4. kyllä/ei-kentän tarkenne (detail) on saman lohkon tekstikenttä", () => {
+    const yn = (extra: object) => ({ id: "y", type: "yes_no", label: "Y", ...extra }) as Field;
+    const t = { id: "t", type: "text", label: "T" } as Field;
+    expect(() => assemble(tpl({ sections: [{ use: "c@1", as: "x" }] }), memLibrary({ components: [comp("c", { blocks: [{ id: "b", label: "B", query: [yn({ detail: "t" }), t] }] })] }))).not.toThrow();
+    const wrong: Field[][] = [[yn({ detail: "puuttuu" }), t], [yn({ detail: "n" }), { id: "n", type: "number", label: "N" } as Field], [{ id: "k", type: "number", label: "K", detail: "t" } as Field, t]];
+    for (const query of wrong) {
+      expect(checksOf(() => assemble(tpl({ sections: [{ use: "c@1", as: "x" }] }), memLibrary({ components: [comp("c", { blocks: [{ id: "b", label: "B", query }] })] })))).toEqual([4]);
+    }
+  });
+
   it("6. komponentin requires-arvot löytyvät pohjan contextista", () => {
     const c = comp("c", { requires: ["potilas.sukupuoli"], blocks: [text("a")] });
     expect(issuesOf(one(c))[0]).toMatchObject({ check: 6, file: "c-1.0.0.json", path: "x" });

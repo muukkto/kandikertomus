@@ -365,7 +365,7 @@ describe("kertomuksen tiedot (KOT-04, KOT-10)", () => {
   });
 });
 
-const rec_title = () => /Yleiskertomus \(yleiskertomus 1\.0\.0\)/;
+const rec_title = () => /Yleiskertomus \(yleiskertomus 1\.0\.1\)/;
 
 describe("mobiili (<760 px)", () => {
   beforeEach(() => setWidth(400));
@@ -693,7 +693,7 @@ describe("pitkä ohje (lisätiedot)", () => {
     await user.click(more);
     const dlg = screen.getByRole("dialog", { name: "Tulosyy" });
     expect(within(dlg).getByText(/ei päivämääriä/)).toBeTruthy();
-    expect(screen.getByText(/Miksi potilas tulee/, { selector: ".hint-full" })).toBeTruthy();
+    expect(screen.getByText(/Miksi ja mistä potilas tulee/, { selector: ".hint-full" })).toBeTruthy();
     await user.click(within(dlg).getByRole("button", { name: "Sulje" }));
     expect(screen.queryByRole("dialog")).toBeNull();
   });

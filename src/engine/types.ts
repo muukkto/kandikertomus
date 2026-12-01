@@ -128,6 +128,8 @@ export interface Field {
   forms?: Record<string, string>;
   textYes?: string;
   textNo?: string;
+  /** Saman kyselyn tekstikentän tunniste: tarkenne kyllä-vastauksen perään sulkuihin. */
+  detail?: string;
   // datetime
   precision?: "date" | "minute";
   defaultNow?: boolean;

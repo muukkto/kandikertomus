@@ -95,7 +95,7 @@ describe("pohjien versiotarkistus: komentorivi oikealla git-repositoriolla", () 
     const good = check();
     expect(good.status, good.stderr).toBe(0);
     expect(good.stdout).toContain("kunnossa");
-  });
+  }, 30_000); // käynnistää useita git- ja node-prosesseja, joten rinnakkaisessa ajossa 5 sekuntia ei aina riitä
 
   it("perushaaraa ei löydy: tarkistus ohitetaan (ensimmäinen julkaisu)", () => {
     const r = spawnSync(process.execPath, [script, "puuttuva-haara"], { cwd: root, encoding: "utf8" });

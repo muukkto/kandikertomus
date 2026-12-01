@@ -39,6 +39,34 @@ describe("toistuvan ryhmän kohteen osoite (MAL-03)", () => {
     expect(ev([{ k: "eka" }, { k: "toka" }, { k: "kolmas" }]).block("s.kolmas")!.hidden).toBeUndefined();
   });
 
+  it("tyhjä hakasulkupari antaa kaikkien kohteiden arvot taulukkona, tyhjät pois", () => {
+    const e2 = ev([{ k: "eka", p: "a" }, { p: "ilman k:ta" }, { k: "kolmas" }]);
+    expect(e2.value("s.b.g[].k")).toEqual(["eka", "kolmas"]);
+    expect(e2.value("s.b.g[].puuttuu")).toEqual([]);
+    expect(ev([]).value("s.b.g[].k")).toEqual([]);
+    expect(evaluate(t, { answers: {}, blocks: {} }).value("s.b.g[].k")).toEqual([]);
+  });
+
+  it("ehto includes kysyy, onko arvo jollakin kohteella (oire on jo kuvattu pääoireena)", () => {
+    const hide = comp("h", {
+      blocks: [
+        { id: "b", label: "B", query: [{ ...group, label: "G" }, { id: "y", type: "yes_no", label: "Y", showIf: { not: { field: "g[].k", includes: "x" } } }] },
+        { id: "c", label: "C", showIf: { field: "b.g[].k", includes: "x" }, query: [{ id: "z", type: "text", label: "Z" }] },
+      ] as Block[],
+    });
+    const h = assemble(tpl({ sections: [{ use: "h@1", as: "s" }] }), memLibrary({ components: [hide] }));
+    const run = (g: unknown[]) => evaluate(h, { answers: { "s.b.g": g }, blocks: {} });
+    expect(run([{ k: "a" }, { k: "x" }]).block("s.b")!.hiddenFields).toContain("y");
+    expect(run([{ k: "a" }]).block("s.b")!.hiddenFields).not.toContain("y");
+    expect(run([{ k: "a" }, { k: "x" }]).block("s.c")!.hidden).toBeUndefined();
+    expect(run([{ k: "a" }]).block("s.c")!.hidden).toBe("condition");
+  });
+
+  it("viittaus olemattomaan kenttään hakasulkuparilla havaitaan kokoamisessa", () => {
+    const bad = comp("bad", { blocks: [{ id: "b", label: "B", query: [group] }, { id: "c", label: "C", showIf: { field: "b.g[].olematon", includes: "x" } }] as Block[] });
+    expect(() => assemble(tpl({ sections: [{ use: "bad@1", as: "s" }] }), memLibrary({ components: [bad] }))).toThrow();
+  });
+
   it("indeksitön viittaus toimii kuten ennen: taulukon rivi ja sarake", () => {
     const table = comp("t", { blocks: [{ id: "b", label: "B", query: [{ id: "tbl", type: "table", rows: [{ id: "r", label: "R" }], columns: [{ id: "c", label: "C", answer: "text" }] }] }] as Block[] });
     const tt = assemble(tpl({ sections: [{ use: "t@1", as: "s" }] }), memLibrary({ components: [table] }));

@@ -9,7 +9,7 @@ import { readJson, realLibrary } from "./engine/helpers";
 const base = realLibrary();
 const v = validators as unknown as Parameters<typeof buildLocalPreview>[2];
 const file = (name: string, data: unknown): LocalFile => ({ name, text: typeof data === "string" ? data : JSON.stringify(data) });
-const template = () => readJson<Record<string, unknown> & { title: string }>("public", "pohjat", "yleiskertomus-1.0.0.json");
+const template = () => readJson<Record<string, unknown> & { title: string }>("public", "pohjat", "yleiskertomus-1.0.1.json");
 const nervosum = () => readJson<{ blocks: Record<string, unknown>[] }>("public", "pohjat", "status.app-nervosum-1.0.0.json");
 const preview = (files: LocalFile[]) => buildLocalPreview(files, base, v);
 const errorsOf = (files: LocalFile[]) => {

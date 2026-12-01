@@ -14,13 +14,16 @@ describe("esimerkkipotilas: tuotetut tekstit", () => {
   const text = (p: string) => ev.block(p)!.text;
 
   it("tulosyy, esitiedot ja nykysairaus muodostuvat vastauksista", () => {
-    expect(text("anamneesi.tulosyy.syy")).toBe("Tulee eilen illalla alkaneen rintakivun vuoksi. Kipu on puristavaa. Tullut päivystyksen kautta.");
+    expect(text("anamneesi.tulosyy.syy")).toBe("Tulee 14 tuntia sitten alkaneen rintakivun vuoksi. Tullut päivystyksen kautta.");
     expect(text("anamneesi.esitiedot.perustiedot")).toBe("64-vuotias mies.");
     expect(text("anamneesi.esitiedot.sosiaalinen")).toBe("Asuu puolison kanssa kerrostalossa ilman hissiä. Eläkkeellä, aiemmin sähköasentaja.");
     expect(text("anamneesi.esitiedot.sairaudet")).toBe("Verenpainetauti, todettu 10 vuotta sitten, lääkehoidossa. Tyypin 2 diabetes, todettu 5 vuotta sitten.");
     expect(text("anamneesi.esitiedot.yliherkkyydet")).toBe("Penisilliini: nokkosihottuma.");
-    expect(text("anamneesi.nykysairaus.yleisoireet")).toBe("Väsymystä. Ei kuumetta eikä vilunväristyksiä.");
-    expect(text("anamneesi.nykysairaus.oirekysely")).toBe("Rintakipua ja hengenahdistusta. Ei turvotuksia, yskää eikä vatsakipua.");
+    expect(text("anamneesi.nykysairaus.yleisoireet")).toBe("Väsymystä ja ruokahalun heikkenemistä. Ei kuumetta eikä vilunväristyksiä.");
+    expect(text("anamneesi.nykysairaus.sydan")).toBe("Ei turvotuksia."); // rintakipu on pääoire eikä näy kyselyssä
+    expect(text("anamneesi.nykysairaus.keuhkot")).toBe("Hengenahdistusta. Ei yskää.");
+    expect(text("anamneesi.nykysairaus.vatsa")).toBe("Ei vatsakipua.");
+    expect(text("anamneesi.nykysairaus.virtsa")).toBe("Ei seksuaalitoimintojen häiriöitä.");
   });
 
   it("mittaukset ja laskennalliset tekstit", () => {
@@ -54,10 +57,10 @@ describe("esimerkkipotilas: tuotetut tekstit", () => {
   });
 
   it("konteksti, näkyvyys ja korostus", () => {
-    expect(ev.context).toEqual({ "potilas.sukupuoli": "mies", "potilas.ika": 64 });
+    expect(ev.context).toEqual({ "potilas.sukupuoli": "mies", "potilas.ika": 64, "potilas.tulosyyt": ["rintakipu"] });
     expect(ev.block("anamneesi.esitiedot.gynekologiset")!.hidden).toBe("condition"); // vain naisille
     expect(ev.block("nykytila.urogenitalis.prostata")!.hidden).toBeUndefined();
-    expect(ev.activeRules).toEqual(["rintakipu"]);
+    expect(ev.activeRules).toEqual(["rintakipu", "kysely_sydan", "kysely_keuhkot"]); // pääoire rintakipu ja kyllä-vastaus hengenahdistukseen korostavat
     expect(ev.highlights.sort()).toEqual(["nykytila.circulatorius", "nykytila.respiratorius"]);
   });
 

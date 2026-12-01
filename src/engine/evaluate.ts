@@ -237,6 +237,14 @@ class Evaluator {
    * kohteeseen viitataan järjestysnumerolla (`oire[2].kesto`, alkaen nollasta: [0] on ensimmäinen kohde, MAL-03).
    */
   value(path: string): unknown {
+    // `ryhmä[].kenttä`: kaikkien kohteiden arvot taulukkona (tyhjät pois), esim. ehtoon `includes`.
+    const all = path.indexOf("[]");
+    if (all >= 0) {
+      const items = this.value(path.slice(0, all));
+      const rest = path.slice(all + 2).split(".").filter(Boolean);
+      if (!Array.isArray(items)) return [];
+      return items.map((it) => rest.reduce<unknown>((acc, p) => (acc && typeof acc === "object" && !Array.isArray(acc) ? (acc as Record<string, unknown>)[p] : undefined), it)).filter(has);
+    }
     const parts = path.split(".").map((seg) => {
       const m = /^([^[]*)((?:\[\d+\])*)$/.exec(seg);
       return { name: m ? m[1]! : seg, idx: m ? [...m[2]!.matchAll(/\[(\d+)\]/g)].map((x) => Number(x[1])) : [] };

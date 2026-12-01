@@ -25,9 +25,9 @@
       "pattern": "^[a-z0-9]+([.-][a-z0-9]+)*@(0|[1-9][0-9]*)$"
     },
     "Path": {
-      "description": "Polku osioon, lohkoon tai kenttään, esim. nykytila.nervosum.refleksit tai oire[2].kesto.",
+      "description": "Polku osioon, lohkoon tai kenttään, esim. nykytila.nervosum.refleksit tai oire[2].kesto. Tyhjä hakasulkupari (oire[].nimi) tarkoittaa toistuvan ryhmän kaikkia kohteita.",
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_]*(\\[[0-9]+\\])?(\\.[a-z][a-z0-9_]*(\\[[0-9]+\\])?)*$"
+      "pattern": "^[a-z][a-z0-9_]*(\\[[0-9]*\\])?(\\.[a-z][a-z0-9_]*(\\[[0-9]*\\])?)*$"
     },
     "ContextName": {
       "description": "Kontekstiarvon nimi, esim. potilas.sukupuoli.",
@@ -1271,6 +1271,10 @@
         },
         "textNo": {
           "type": "string"
+        },
+        "detail": {
+          "description": "Saman kyselyn tekstikentän tunniste: tarkenne, joka tulee kyllä-vastauksen perään sulkuihin (esim. Ripulia (5 kertaa päivässä)).",
+          "$ref": "#/$defs/LocalId"
         }
       }
     },

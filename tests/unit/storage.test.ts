@@ -52,7 +52,7 @@ describe("kertomusten tallennus", () => {
 
   it("uusi kertomus tallentaa kopion kootusta pohjasta ja kelpaa skeemalle (MAL-01, MAL-02, MAL-04)", async () => {
     const rec = await repo.create(lib, "yleiskertomus", { tag: " osasto 4, potilas B " });
-    expect(rec).toMatchObject({ recordFormatVersion: 1, name: "2026-11-05_1230_Yleiskertomus", tag: "osasto 4, potilas B", status: "draft", template: { id: "yleiskertomus", version: "1.0.0" } });
+    expect(rec).toMatchObject({ recordFormatVersion: 1, name: "2026-11-05_1230_Yleiskertomus", tag: "osasto 4, potilas B", status: "draft", template: { id: "yleiskertomus", version: "1.0.1" } });
     expect(rec.createdAt).toBe(rec.updatedAt);
     expect(rec.resolvedTemplate.sections.length).toBeGreaterThanOrEqual(5);
     expect(rec.answers["nykytila.ajankohta.aika"]).toBe("2026-11-05T12:30"); // defaultNow

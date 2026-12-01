@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/index.schema.json",
   "schemaVersion": 1,
-  "generated": "2026-11-30T23:15:28Z",
+  "generated": "2026-12-01T10:39:35Z",
   "files": [
     {
       "kind": "component",
@@ -165,6 +165,43 @@
       "version": "1.0.0",
       "path": "bmi-1.0.0.json",
       "sha256": "dd2db6a1c5c88dd684c8e672bda819ebac9e98ade126f3576202f2c88eba3be2"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.esitiedot",
+      "version": "1.0.1",
+      "path": "anamneesi.esitiedot-1.0.1.json",
+      "sha256": "1f6f91db5663956147a8b65b6c4787ce04dfcee5a46974b31855b60cc193e840"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.nykysairaus",
+      "version": "1.0.1",
+      "path": "anamneesi.nykysairaus-1.0.1.json",
+      "sha256": "637b986312014116f44d33107053c9139532a43c1452766e738f295b1ce7047b"
+    },
+    {
+      "kind": "component",
+      "id": "anamneesi.tulosyy",
+      "version": "1.0.1",
+      "path": "anamneesi.tulosyy-1.0.1.json",
+      "sha256": "440b5c12d4099eefac6f70cd38d2e0416d7fd7a6ea566b5539c6098270721600"
+    },
+    {
+      "kind": "interview",
+      "id": "haastattelu.yleiskertomus",
+      "version": "1.0.1",
+      "path": "haastattelu.yleiskertomus-1.0.1.json",
+      "sha256": "566ce9ef4a76234b68c7ff475af1a3f1cbc16eb003702afc27044626e80f9822"
+    },
+    {
+      "kind": "template",
+      "id": "yleiskertomus",
+      "version": "1.0.1",
+      "path": "yleiskertomus-1.0.1.json",
+      "title": "Yleiskertomus",
+      "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja lisätiedot.",
+      "sha256": "3056647ff023ab5be29ad803fea1e76ad0e332ced0fdbc9b10b41b435492a960"
     }
   ]
 }
