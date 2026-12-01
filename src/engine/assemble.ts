@@ -744,6 +744,12 @@ class Assembler {
     };
     uniq(f.options, `${fp}.options`);
 
+    if (f.detail !== undefined) {
+      const d = allFields(b.query ?? []).find((x) => x.id === f.detail);
+      if (f.type !== "yes_no") this.issue(4, file, `${fp}.detail`, `tarkenne (detail) kuuluu vain kyllä/ei-kentälle`);
+      else if (!d || d.type !== "text") this.issue(4, file, `${fp}.detail`, `tarkennekenttää "${f.detail}" ei ole lohkon kyselyssä, tai se ei ole tekstikenttä`);
+    }
+
     if (f.type === "group") {
       for (const sf of f.fields ?? []) {
         if ((f.fields?.length ?? 0) > 1 && !sf.label && sf.type !== "static" && sf.type !== "calculator") this.issue(12, file, `${fp}.${sf.id}`, `ryhmän kentältä puuttuu label`);

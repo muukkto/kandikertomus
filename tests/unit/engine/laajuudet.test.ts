@@ -81,7 +81,7 @@ describe("tulosyy vaihtaa osion laajaksi (KEN-17)", () => {
     ["neurologinen", "nervosum"],
     ["halvaus", "nervosum"],
     ["sekavuus", "nervosum"],
-    ["vatsaoire", "digestorius"],
+    ["vatsakipu", "digestorius"],
     ["ripuli", "digestorius"],
     ["hengenahdistus", "respiratorius"],
     ["yska", "respiratorius"],
@@ -99,6 +99,6 @@ describe("tulosyy vaihtaa osion laajaksi (KEN-17)", () => {
   });
 
   it("universalis ei vaihdu säännöllä", () => {
-    expect(variantOf(syy("neurologinen", "vatsaoire", "rintakipu", "yska"), "universalis").variant).toBe("suppea");
+    expect(variantOf(syy("neurologinen", "vatsakipu", "rintakipu", "yska"), "universalis").variant).toBe("suppea");
   });
 });

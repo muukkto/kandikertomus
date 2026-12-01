@@ -214,7 +214,13 @@ function resolveName(name: string, mods: string[], env: TextEnv): string {
     const form = mods.find((m) => !LIST_WORDS.includes(m));
     const parts = env.fields
       .filter((f) => f.type === "yes_no" && env.answers[f.id] === want && (!env.isVisible || env.isVisible(f)))
-      .map((f) => (form && f.forms?.[form]) || (f.forms?.part && mods.includes("part") ? f.forms.part : (f.label ?? "").toLowerCase()));
+      .map((f) => {
+        const base = (form && f.forms?.[form]) || (f.forms?.part && mods.includes("part") ? f.forms.part : (f.label ?? "").toLowerCase());
+        // kyllä-vastauksen tarkenne sulkuihin: "ripulia (5 kertaa päivässä)"
+        const d = want === "yes" && f.detail ? env.fields.find((x) => x.id === f.detail) : undefined;
+        const note = d && (!env.isVisible || env.isVisible(d)) ? String(env.answers[d.id] ?? "").trim() : "";
+        return note ? `${base} (${note})` : base;
+      });
     return joinList(parts, mods.find((m) => LIST_WORDS.includes(m)) ?? "ja");
   }
   if (name.startsWith("params.")) return String(env.params?.[name.slice(7)] ?? "");

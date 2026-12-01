@@ -50,7 +50,10 @@ describe("haastattelunäkymä (NOP-16)", () => {
     await toInterview(user);
     const nav = screen.getByRole("navigation", { name: "Haastattelun vaiheet" });
     expect(within(nav).getAllByRole("button").map((b) => b.textContent?.replace(/\d+$/, ""))).toEqual([
-      "Anamneesi",
+      "Perustiedot ja pääoire",
+      "Oirekysely",
+      "Esitiedot",
+      "Tutkimustulokset ja hoito",
       "Alkutarkastelu ja mittaukset",
       "Tajunta ja aivohermot",
       "Kaula ja yläraajat",
@@ -64,7 +67,7 @@ describe("haastattelunäkymä (NOP-16)", () => {
     expect(screen.queryByRole("group", { name: "Per os -lääkkeet" })).toBeNull();
     // lohko näkyy vaiheessaan, ei osionsa mukaan: sydämen auskultaatio on "Rintakehä ja sydän" -vaiheessa
     expect(within(screen.getByRole("region", { name: "Rintakehä ja sydän" })).getByRole("group", { name: "Sydämen auskultaatio" })).toBeTruthy();
-    expect(within(screen.getByRole("region", { name: "Anamneesi" })).queryByRole("group", { name: "Sydämen auskultaatio" })).toBeNull();
+    expect(within(screen.getByRole("region", { name: "Perustiedot ja pääoire" })).queryByRole("group", { name: "Sydämen auskultaatio" })).toBeNull();
   });
 
   it("kysely on kortissa auki ja vastaus tallentuu samaan paikkaan kuin paneelissa; Normaali toimii kortista", async () => {

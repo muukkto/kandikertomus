@@ -22,8 +22,8 @@ export function deepEqual(a: unknown, b: unknown): boolean {
 
 export const joinPath = (...parts: (string | undefined)[]): string => parts.filter((p) => p).join(".");
 
-/** Poistaa toistuvan ryhmän järjestysnumerot: `oire[2].kesto` → `oire.kesto`. */
-export const stripIndex = (p: string): string => p.replace(/\[\d+\]/g, "");
+/** Poistaa toistuvan ryhmän järjestysnumerot ja kaikkien kohteiden merkinnän: `oire[2].kesto` ja `oire[].kesto` → `oire.kesto`. */
+export const stripIndex = (p: string): string => p.replace(/\[\d*\]/g, "");
 
 export const splitPath = (p: string): string[] => stripIndex(p).split(".").filter(Boolean);
 
