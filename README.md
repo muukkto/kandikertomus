@@ -1,74 +1,76 @@
 # Kandikertomus
 
-Offline-toimiva PWA kandikertomusten kirjoittamiseen ja PDF-vientiin. Lomakkeet kootaan JSON-komponenteista, ja kertomukset pysyvät laitteella.
+Offline-toimiva sovellus lääketieteen kandidaatin kandikertomuksen kirjoittamiseen ja viemiseen A4-PDF:ksi. Lomake kootaan JSON-pohjista, ja kertomukset pysyvät käyttäjän omalla laitteella.
 
-## Aloitus
+Julkaistu sovellus: <https://muukkto.github.io/kandikertomus/>
 
-Tarvitset Node.js:n version 22.12 tai uudemman (suositus 24 LTS) ja Gitin.
+## Mitä sovellus tekee
 
-```sh
-npm ci
-npm run dev        # http://localhost:5173
-npm run check      # validoinnit ja testit
-```
+- **Rakenteinen lomake:** kertomus koostuu osioista (anamneesi, nykytila statusosioineen, suunnitelma, lääkelista, lisätiedot). Kyselyt, painikkeet ja lausepohjat tuottavat tekstin vastauksista, ja tekstiä voi aina muokata vapaasti. Normaali-painike täyttää löydöksen, ja puuttuvat lohkot näkyvät merkittyinä.
+- **Laajuudet:** statusosioille voi valita suppean tai laajan laajuuden. Tulosyy korostaa siihen liittyvät statusosiot ja voi vaihtaa laajuuden.
+- **Kaksi näkymää:** tekstinäkymä kertomuksen muokkaukseen ja viimeistelyyn sekä haastattelunäkymä potilaan vierelle, jossa kyselyt ovat vaiheittain yhtenä listana. Pikahaku (Ctrl+K), kumoa ja tee uudelleen sekä pikanäppäimet nopeuttavat työtä.
+- **Apuvälineet:** BMI-laskuri, ICD-10-haku työdiagnooseille, lääkehaku lääkelistaan sekä piirrettävät rintakehän ja vatsan kuvat.
+- **PDF:** esikatselu ja A4-PDF luodaan laitteella ilman verkkoa. Anamneesi tulostuu yhtenäisenä tekstinä ja statusosiot palstoina.
+- **Offline ja yksityisyys:** sovellus toimii ilman verkkoa ja asentuu kotinäytölle. Kertomukset tallentuvat laitteen IndexedDB-tietokantaan, eikä niitä lähetetä minnekään. Käännöksessä ei ole ulkoisia yhteyksiä, analytiikkaa eikä ulkoisia fontteja. Kertomukset voi viedä ja tuoda JSON-tiedostona, ja asetuksista voi poistaa kaikki sovelluksen tiedot.
 
-Kehitys jatkuu Claude Codella: avaa kansio ja pyydä "Lue CLAUDE.md ja docs/vaatimusseuranta.md." Työjärjestyksen vaiheet 1–6 on tehty.
+Pohjissa ei ole nimen, henkilötunnuksen, syntymäajan, osoitteen eikä potilasnumeron kenttiä. Älä kirjoita sovellukseen tunnistetietoja; sovellus varoittaa henkilötunnuksen kaltaisesta tekstistä.
 
-## Julkaisu GitHub Pagesiin
+## Kehitys
 
-1. Luo GitHubiin uusi **julkinen** repositorio, esimerkiksi `kandikertomus`.
-2. Vie tämä kansio sinne:
-   ```sh
-   git init -b main
-   git add .
-   git commit -m "Aloitusrunko"
-   git remote add origin https://github.com/<käyttäjä>/kandikertomus.git
-   git push -u origin main
-   ```
-3. Valitse repositorion asetuksista **Settings → Pages → Source: GitHub Actions**.
-4. Työnkulku `.github/workflows/pages.yml` validoi pohjat, ajaa testit ja julkaisee sovelluksen osoitteeseen `https://<käyttäjä>.github.io/kandikertomus/`. Jokainen push `main`-haaraan julkaisee uuden version, ja sovellus tarjoaa päivitystä käyttäjälle.
+Tarvitset Node.js:n version 22.12 tai uudemman (`.nvmrc`: 24).
 
-Puhelimessa avaa osoite ja lisää sovellus Koti-valikkoon. iPhonessa tämä myös estää Safaria poistamasta tallennettuja kertomuksia.
+| Komento | Tehtävä |
+| --- | --- |
+| `npm ci` | Asentaa riippuvuudet lukitustiedoston mukaan |
+| `npm run dev` | Kehityspalvelin (<http://localhost:5173>) |
+| `npm run check` | Skeemavalidoinnit, virhetestit ja yksikkötestit |
+| `npm run build` | Tuotantokäännös (`dist/`) |
+| `npm run check:build` | Tarkistaa käännöksen: CSP, ei ulkoisia osoitteita, polut ja manifesti |
+| `npm run index` | Päivittää `public/pohjat/index.json`:n pohjien muutoksen jälkeen |
+| `npm run check:versions` | Tarkistaa, ettei julkaistuja pohjan versioita ole muutettu |
 
-## Repositorion suojaus
+Aja `npm run check` ennen jokaista committia. Käyttöliittymä on Vite + React + TypeScript, tallennus `idb`, PDF `pdfmake` ja offline-tuki `vite-plugin-pwa`. JSON-tiedostot validoidaan valmiiksi käännetyillä Ajv-validaattoreilla, joten sovellus ei tarvitse `eval`-kutsua.
 
-Kun ensimmäinen push on tehty ja Pages toimii, ota käyttöön alla olevat suojaukset. Ne ovat repositorion asetuksia, joten ne eivät aktivoidu pelkällä tiedostojen pushaamisella; tiedostot `.github/rulesets/main.json` ja `.github/security-settings.json` sisältävät asetukset valmiina.
+### Rakenne
 
-**Secret scanning ja push protection.** GitHub etsii repositoriosta avaimia ja salasanoja ja estää pushin, jos commit sisältää sellaisen. Ne ovat ilmaisia julkiselle repositoriolle. Avaa **Settings → Advanced Security** ja ota käyttöön *Secret scanning* ja *Push protection*, tai aja komento `gh api repos/<käyttäjä>/kandikertomus --method PATCH --input .github/security-settings.json`.
+| Kansio | Sisältö |
+| --- | --- |
+| `src/engine/` | Pohjamoottori: kokoaminen, lausepohjat, ehdot ja säännöt, tilat, laskurit, haastattelu |
+| `src/storage/` | IndexedDB, kertomukset, asetukset, vienti ja tuonti |
+| `src/ui/` | Näkymät: koti, editori, haastattelu, esikatselu, dialogit |
+| `src/pdf/`, `src/figures/` | Tulostusmalli ja pdfmake-dokumentti sekä piirrettävät kuvat |
+| `src/i18n/` | Käyttöliittymän tekstit (suomi) |
+| `public/pohjat/` | Pohjat, komponentit, laskurit, koodistolähteet, haastattelumääritys ja teema |
+| `public/schema/` | JSON-skeemat |
+| `tests/`, `tools/` | Testit ja työkalut (validointi, luettelo, tarkistukset) |
+| `docs/` | Dokumentaatio |
 
-**Main-haaran suojaus**, jotta siihen ei pääse ilman läpimenevää tarkistusta:
+## Pohjat
 
-1. Avaa repositoriossa **Settings → Rules → Rulesets → New ruleset → Import a ruleset** ja valitse tiedosto `.github/rulesets/main.json`. Komentoriviltä sama onnistuu komennolla `gh api repos/<käyttäjä>/kandikertomus/rulesets --method POST --input .github/rulesets/main.json`.
-2. Sääntö estää suoran pushin ja haaran poiston sekä pakottaa muutokset pull requestin kautta. Pull requestin yhdistäminen vaatii, että työnkulun `build`-tehtävä menee läpi (validoinnit, versiotarkistus, testit ja käännös) ja haara on ajan tasalla. Hyväksyntöjä ei vaadita, joten yksin työskentelevä voi yhdistää oman pull requestinsa.
-3. Ensimmäinen push tehdään ennen sääntöä. Sääntö ei ohita ketään (`bypass_actors` on tyhjä), joten myös omistaja tekee muutokset pull requestilla.
+Lomakkeet määritellään tiedostoissa `public/pohjat/`: pohja (esim. `yleiskertomus`) kokoaa komponentteja, ja komponentit sisältävät lohkot, kyselyt ja lausepohjat. Tiedostot viittaavat skeemaan (`$schema`), joten VS Code tarkistaa ja täydentää kentät. Asetuksista voi esikatsella paikallisen pohjatiedoston ennen sen lisäämistä.
 
-Tarkistus (`build`) ajaa validoinnit, pohjien versiotarkistuksen, testit, käännöksen ja käännöksen tarkistuksen (`tools/check-build.mjs`: CSP ilman eval-kutsua ja inline-skriptejä, ei ulkoisia osoitteita eikä palveluita, polut ja manifesti julkaisun alipolun alla). Paikallisesti käännöksen tarkistuksen voi ajaa komennolla `npm run build && npm run check:build`.
+Muutoksen jälkeen aja `npm run index` ja `npm run check`. Julkaistu versiotiedosto (`<tunnus>-<versio>.json`) on muuttumaton, koska laitteet tallentavat tiedostot versioittain ja kertomus säilyttää kootun pohjan kopion. Sisällön muutos tehdään uutena versiona, esimerkiksi `nykytila-1.0.1.json`, ja `index.json` päivitetään. Pull requestin tarkistus hylkää muutetun versiotiedoston, liian pienen version sekä tiedoston, jonka `id` tai `version` ei vastaa nimeä.
 
-Päivittäinen työ: `git switch -c muutos`, commit, `git push -u origin muutos`, pull request GitHubissa ja yhdistäminen, kun tarkistus on vihreä. Yhdistäminen `main`-haaraan julkaisee uuden version.
+## Muutokset ja julkaisu
 
-## Pohjien versiot
+`main`-haara on suojattu: muutokset tehdään pull requestilla, ja sen yhdistäminen vaatii, että työnkulun tarkistus (`build`) menee läpi. Tarkistus ajaa validoinnit, pohjien versiotarkistuksen, testit, käännöksen ja käännöksen tarkistuksen. Yhdistäminen `main`-haaraan julkaisee sovelluksen automaattisesti GitHub Pagesiin, ja sovellus tarjoaa käyttäjälle päivitystä.
 
-Julkaistu pohjan tai komponentin versiotiedosto (`public/pohjat/<tunnus>-<versio>.json`) on muuttumaton, koska laitteet tallentavat tiedostot versioittain ja kertomus säilyttää kootun pohjan kopion. Sisällön muutos tehdään uutena versiona: kopioi tiedosto nimelle `<tunnus>-1.0.1.json`, muuta sitä, korjaa tiedoston `version`-kenttä ja aja `npm run index`. Pull requestin tarkistus (`tools/check-versions.mjs`) hylkää muutetun versiotiedoston, liian pienen version sekä tiedoston, jonka `id` tai `version` ei vastaa nimeä. Vanhan version voi poistaa, kun uudempi on jäljellä. Paikallisesti saman voi ajaa komennolla `npm run check:versions`. Tarkistus ohitetaan, kun perushaaraa ei vielä ole (ensimmäinen julkaisu).
-
-## Pohjien muokkaus
-
-Pohjat, komponentit ja teema ovat kansiossa `public/pohjat/`. Muutoksen jälkeen:
-
-```sh
-npm run index      # päivittää index.json:n tiivisteet ja uudet tiedostot
-npm run check
-```
-
-VS Code tarkistaa ja täydentää kentät tiedostojen `$schema`-viittauksen avulla.
+Julkaisun toimintaperiaate ja repositorion asetukset on kuvattu tiedostossa [docs/julkaisu.md](docs/julkaisu.md).
 
 ## Dokumentaatio
 
 | Tiedosto | Sisältö |
 | --- | --- |
-| `docs/vaatimusmaarittely.md` | Vaatimukset ja priorisointi |
-| `docs/tietomalli.md` | JSON-tietomalli kenttä kentältä |
-| `docs/HANDOFF.md` | Käyttöliittymä, design tokenit ja toteutusratkaisut |
-| `docs/skeemat.md` | Skeemat ja validointi |
-| `CLAUDE.md` | Työjärjestys ja rajoitteet kehitykselle |
+| [docs/vaatimusmaarittely.md](docs/vaatimusmaarittely.md) | Vaatimukset ja priorisointi |
+| [docs/vaatimusseuranta.md](docs/vaatimusseuranta.md) | Vaatimusten toteutuminen ja todisteet |
+| [docs/tietomalli.md](docs/tietomalli.md) | JSON-tietomalli kenttä kentältä |
+| [docs/skeemat.md](docs/skeemat.md) | Skeemat ja validointi |
+| [docs/HANDOFF.md](docs/HANDOFF.md) | Käyttöliittymä, design tokenit ja toteutusratkaisut |
+| [docs/julkaisu.md](docs/julkaisu.md) | Julkaisu ja repositorion asetukset |
+| [CLAUDE.md](CLAUDE.md) | Kehitysohjeet ja pysyvät rajoitteet |
 
-Fontti: Archivo, SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+## Lähteet ja lisenssit
+
+- Fontti: Archivo, SIL Open Font License 1.1 (`public/fonts/OFL.txt`).
+- Koodistot: ICD-10 (THL, Kanta-koodistopalvelu) ja lääkevalmisteet (Kanta, Lääketietokanta). Ne on muunnettu julkisista XML-julkaisuista komennoilla `node tools/convert-icd10.mjs` ja `node tools/convert-laaketietokanta.mjs`, ja lähteen alkuperä on tiedostojen `origin`-kentässä. Lähde-XML:iä ei ole repositoriossa. Koodistojen käyttöehdot ovat niiden julkaisijoiden.
+- Sovellukselle ei ole määritelty lisenssiä.
