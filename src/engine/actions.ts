@@ -90,8 +90,10 @@ export function setAnswer(tpl: ResolvedTemplate, rec: RecordState, fieldPath: st
     const finding = info.block.finding;
     const br = next.blocks[info.blockPath];
     const filled = !isEmptyAnswer(v) && !(Array.isArray(v) && v.length === 0);
-    // Normaaliksi merkityn lohkon normaalivastauksen muutos tekee löydöksestä poikkeavan (KEN-13).
-    if (br?.finding === "normal" && finding.normalAnswers && info.field.id in normalFieldValues(finding.normalAnswers)) {
+    // Normaaliksi merkityn lohkon normaalivastauksen muutos tekee löydöksestä poikkeavan (KEN-13). Samoin piirros:
+    // normaaliksi merkittyyn lohkoon piirretty viiva (esim. arpi) on poikkeava löydös, eikä normaaliteksti saa jäädä voimaan.
+    const drewFigure = info.field.type === "figure" && filled;
+    if (br?.finding === "normal" && ((finding.normalAnswers && info.field.id in normalFieldValues(finding.normalAnswers)) || drewFigure)) {
       next.blocks[info.blockPath] = { ...br, finding: "abnormal" };
     } else if (!br?.finding && filled && !finding.subfindings) {
       // Kyselyn täyttäminen käsittelemättömässä löydöslohkossa on poikkeava löydös.

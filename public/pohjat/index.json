@@ -1,7 +1,7 @@
 {
   "$schema": "../schema/index.schema.json",
   "schemaVersion": 1,
-  "generated": "2026-12-01T10:39:35Z",
+  "generated": "2026-12-01T11:28:07Z",
   "files": [
     {
       "kind": "component",
@@ -202,6 +202,29 @@
       "title": "Yleiskertomus",
       "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja lisätiedot.",
       "sha256": "3056647ff023ab5be29ad803fea1e76ad0e332ced0fdbc9b10b41b435492a960"
+    },
+    {
+      "kind": "interview",
+      "id": "haastattelu.yleiskertomus",
+      "version": "1.0.2",
+      "path": "haastattelu.yleiskertomus-1.0.2.json",
+      "sha256": "976c987ec982f81540efaeba5eb6df150f512d829cead828643f443c6cc64c3a"
+    },
+    {
+      "kind": "component",
+      "id": "status.app-digestorius",
+      "version": "1.0.1",
+      "path": "status.app-digestorius-1.0.1.json",
+      "sha256": "1c2470dd259e5d781d6b8db561828731c3ee24e16a91e78db44604b6d04cebbd"
+    },
+    {
+      "kind": "template",
+      "id": "yleiskertomus",
+      "version": "1.0.2",
+      "path": "yleiskertomus-1.0.2.json",
+      "title": "Yleiskertomus",
+      "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja lisätiedot.",
+      "sha256": "19fed213bfa29fddbe639305dcce54be33b5e5c511b55555ce9c579ad3eb66ff"
     }
   ]
 }

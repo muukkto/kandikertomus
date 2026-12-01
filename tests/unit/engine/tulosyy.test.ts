@@ -175,15 +175,15 @@ describe("tulosyy: säännöt", () => {
 
   it("kyselyn kyllä-vastaus korostaa elinjärjestelmän statusosion, mutta ei laajenna sitä", () => {
     const yes = (path: string) => evaluate(T, setAnswer(T, empty(), "anamneesi.nykysairaus." + path, "yes"));
-    expect(yes("vatsa.oksentelu").highlights).toEqual(["nykytila.digestorius"]);
-    expect(yes("vatsa.oksentelu").section("nykytila.digestorius")!.variant).toBe("suppea");
+    expect(yes("vatsa.narastys").highlights).toEqual(["nykytila.digestorius"]);
+    expect(yes("vatsa.narastys").section("nykytila.digestorius")!.variant).toBe("suppea"); // närästys vain korostaa, muut vatsaoireet laajentavat (digestorius.test.ts)
     expect(yes("sydan.yollinen_hengenahdistus").highlights).toEqual(["nykytila.circulatorius"]);
     expect(yes("hermosto.raajojen_heikkous").highlights).toEqual(["nykytila.nervosum"]);
     expect(yes("tuki.lihaskivut").highlights).toEqual(["nykytila.locomotorius"]);
     expect(yes("virtsa.seksuaalitoiminnot").highlights).toEqual(["nykytila.urogenitalis"]);
     expect(yes("psyyke.ahdistuneisuus").highlights).toEqual(["nykytila.universalis"]);
     // kielteinen vastaus ei korosta
-    expect(evaluate(T, setAnswer(T, empty(), "anamneesi.nykysairaus.vatsa.oksentelu", "no")).highlights).toEqual([]);
+    expect(evaluate(T, setAnswer(T, empty(), "anamneesi.nykysairaus.vatsa.narastys", "no")).highlights).toEqual([]);
   });
 
   it("tulosyyt korostavat niihin liittyvät statusosiot", () => {

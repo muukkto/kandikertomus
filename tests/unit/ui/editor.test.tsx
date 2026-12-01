@@ -365,7 +365,7 @@ describe("kertomuksen tiedot (KOT-04, KOT-10)", () => {
   });
 });
 
-const rec_title = () => /Yleiskertomus \(yleiskertomus 1\.0\.1\)/;
+const rec_title = () => /Yleiskertomus \(yleiskertomus 1\.0\.2\)/;
 
 describe("mobiili (<760 px)", () => {
   beforeEach(() => setWidth(400));
