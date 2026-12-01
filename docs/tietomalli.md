@@ -234,7 +234,7 @@ Kaikilla kentillä on samat yhteiset ominaisuudet, ja `type` määrää, mitkä 
 
 **Apurakenteet**
 
-- **`Option`**: `value` (string, yksikäsitteinen kentässä), `label`, `text` (lauseessa käytettävä teksti, oletus `label`) ja `forms` (muodon nimi → teksti). Lyhyt muoto on pelkkä merkkijono, jolloin arvo, nimi ja teksti ovat samat, esim. `"++"`.
+- **`Option`**: `value` (string, yksikäsitteinen kentässä), `label`, `text` (lauseessa käytettävä teksti, oletus `label`), `forms` (muodon nimi → teksti) ja `tags` (tunnisteet, joihin ehto `tag` viittaa, esim. oiretyyppi `kipu`). Lyhyt muoto on pelkkä merkkijono, jolloin arvo, nimi ja teksti ovat samat, esim. `"++"`.
 
 - **`Column`**: `id`, `label`, `answer` (`text`, `choice`, `number` tai `yes_no`) ja vastaustyypin ominaisuudet, esim. `options`, `unit` ja `range`.
 
@@ -261,6 +261,7 @@ Kaikilla kentillä on samat yhteiset ominaisuudet, ja `type` määrää, mitkä 
 | `block`        | kohde      | Path                                                       | Lohkon tila; käytetään `state`-vertailun kanssa               |
 | `equals`       | vertailu   | arvo                                                       | Yhtä suuri                                                    |
 | `includes`     | vertailu   | arvo                                                       | Monivalinta sisältää arvon                                    |
+| `tag`          | vertailu   | tunniste                                                   | Kentän (`field`) valitulla vaihtoehdolla on tunniste (`tags`) |
 | `gt`, `lt`     | vertailu   | number                                                     | Suurempi tai pienempi kuin                                    |
 | `empty`        | vertailu   | boolean                                                    | `true`: vastaus puuttuu, `false`: vastaus on annettu          |
 | `state`        | vertailu   | enum: `missing`, `filled`, `normal`, `abnormal`, `skipped` | Lohkon tila                                                   |

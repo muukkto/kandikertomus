@@ -124,6 +124,16 @@
             },
             "forms": {
               "$ref": "#/$defs/Forms"
+            },
+            "tags": {
+              "description": "Vaihtoehdon tunnisteet, joihin ehto tag viittaa (esim. oiretyyppi kipu).",
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
             }
           },
           "required": [
@@ -247,6 +257,11 @@
         "includes": {
           "$ref": "#/$defs/Scalar"
         },
+        "tag": {
+          "description": "Kentän (field) valitulla vaihtoehdolla on tämä tunniste (tags).",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
         "gt": {
           "type": "number"
         },
@@ -301,6 +316,11 @@
             },
             {
               "required": [
+                "tag"
+              ]
+            },
+            {
+              "required": [
                 "gt"
               ]
             },
@@ -328,6 +348,9 @@
         ],
         "state": [
           "block"
+        ],
+        "tag": [
+          "field"
         ]
       }
     },

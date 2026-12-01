@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { assembleById } from "../../../src/engine/assemble";
 import { setAnswer } from "../../../src/engine/actions";
+import { evalCondition } from "../../../src/engine/conditions";
 import { evaluate } from "../../../src/engine/evaluate";
+import { itemCondEnv } from "../../../src/engine/text";
 import type { Field, RecordState, ResolvedTemplate } from "../../../src/engine/types";
 import { realLibrary } from "./helpers";
 
@@ -29,7 +31,7 @@ describe("pääoireet (N1–N8)", () => {
     expect(view({}).block(P)!.block.label).toBe("Pääoireet");
   });
 
-  it("kuvaus muodostuu virkkeinä, joissa jokaisella attribuutilla on oma kohtansa (N7)", () => {
+  it("kipu: kuvaus muodostuu virkkeinä, joissa jokaisella attribuutilla on oma kohtansa (N7)", () => {
     expect(
       text(
         P,
@@ -37,48 +39,197 @@ describe("pääoireet (N1–N8)", () => {
           nimi: "rintakipu",
           alku: "äkillisesti levossa",
           sijainti: "rintalastan takana, säteilee vasempaan käsivarteen",
-          laatu: "puristava",
+          laatu: ["puristava", "painava"],
           voimakkuus: 7,
           kulku: "jatkuva",
           tekijat: "Pahenee rasituksessa",
           hoito: "helpottui nitroglyseriinistä",
-          liitannaiset: "hikoilua ja pahoinvointia",
           aiempi: "ei aiempaa vastaavaa",
         }),
       ),
     ).toBe(
-      "Rintakipu alkoi äkillisesti levossa. Sijainti: rintalastan takana, säteilee vasempaan käsivarteen. Laatu: puristava. Voimakkuus 7/10. Kesto ja kehitys: jatkuva. Pahenee rasituksessa. Itsehoito ja vaste: helpottui nitroglyseriinistä. Liitännäisoireina hikoilua ja pahoinvointia. Aiempi vastaava: ei aiempaa vastaavaa.",
+      "Rintakipu alkoi äkillisesti levossa. Sijainti: rintalastan takana, säteilee vasempaan käsivarteen. Laatu: puristava ja painava. Voimakkuus 7/10. Pahenee rasituksessa. Kesto ja kehitys: jatkuva. Itsehoito ja vaste: helpottui nitroglyseriinistä. Aiempi vastaava: ei aiempaa vastaavaa.",
     );
   });
 
   it("puuttuva kenttä ei jätä irrallisia välimerkkejä, ja oma oire kirjoitetaan sellaisenaan", () => {
     expect(text(P, oire({ nimi: "rintakipu" }))).toBe("Rintakipu.");
     expect(text(P, oire({ nimi: "rintakipu", voimakkuus: 5, kulku: "pahenemassa" }))).toBe("Rintakipu. Voimakkuus 5/10. Kesto ja kehitys: pahenemassa.");
-    expect(text(P, oire({ nimi: "Silmän punoitus", laatu: "kirvelevä" }))).toBe("Silmän punoitus. Laatu: kirvelevä.");
+    expect(text(P, oire({ nimi: "Silmän punoitus", kuvaus: "oikea silmä, kirvelevä" }))).toBe("Silmän punoitus. Oikea silmä, kirvelevä.");
     expect(text(P, oire({ nimi: "yska", alku: "vähitellen" }, { nimi: "hengenahdistus" }))).toBe("Yskä alkoi vähitellen. Hengenahdistus.");
   });
 
   const sub = (id: string) => (fld(P, "oire").fields ?? []).find((f) => f.id === id)!;
 
-  it("roolit: alkamisajankohta tulee tulosyystä, itsehoito ja vaste on oma kenttänsä, kentillä on ohjeet (N2–N6, paketti 1)", () => {
-    expect((fld(P, "oire").fields ?? []).map((f) => f.id)).toEqual(["nimi", "alku", "sijainti", "laatu", "voimakkuus", "kulku", "tekijat", "hoito", "liitannaiset", "aiempi"]);
+  it("perusosa kuuluu kaikille, ja roolit ovat selvät: alku ei sisällä ajankohtaa, itsehoito ja vaste on oma kenttänsä", () => {
     expect(sub("alku").label).toBe("Alkamistapa ja tilanne");
     expect(sub("alku").hint).toMatch(/Ajankohta tulee tulosyystä/);
     expect(sub("kulku").label).toBe("Kesto ja kehitys");
     expect(sub("hoito").label).toBe("Itsehoito ja vaste");
-    expect(sub("tekijat").snippets!.join(" ")).not.toMatch(/nitroglyseriini/); // hoito on omassa kentässään
+    for (const id of ["alku", "sijainti", "laatu", "voimakkuus", "kulku", "tekijat", "hoito", "aiempi", "rasitus", "lampo", "kertoja", "luonne", "ennakko", "kuvaus"]) expect(sub(id).hint ?? "x", id).toBeTruthy();
+    for (const id of ["alku", "kulku", "hoito", "aiempi"]) expect(sub(id).snippets, id).toBeTruthy();
     expect(sub("voimakkuus").range).toEqual([1, 10]);
-    expect(sub("voimakkuus").hint).toMatch(/jätä tyhjäksi/);
-    for (const id of ["alku", "sijainti", "laatu", "voimakkuus", "kulku", "tekijat", "hoito", "liitannaiset", "aiempi"]) expect(sub(id).hint, id).toBeTruthy();
-    expect(sub("laatu").snippets).toEqual(expect.arrayContaining(["puristava", "painava", "terävä", "repivä", "kouristava"]));
-    expect(sub("kulku").snippets).toEqual(expect.arrayContaining(["jatkuva", "kohtauksittainen, kestää minuutteja", "kohtauksittainen, 2–3 kertaa viikossa"]));
+    expect(sub("tekijat").snippets!.join(" ")).not.toMatch(/nitroglyseriini|100 metrin/); // hoito ja rasitus ovat omissa kentissään
     expect(sub("hoito").snippets).toContain("helpottui nitroglyseriinistä");
+    expect(sub("laatu").multiple).toBe(true);
+    expect((sub("laatu").options as { value: string }[]).map((o) => o.value)).toEqual(expect.arrayContaining(["puristava", "painava", "terävä", "repivä", "kouristava"]));
+  });
+
+  it("liitännäisoireet kysytään oirekyselyssä, eikä pääoireella ole niille omaa kenttää", () => {
+    expect((fld(P, "oire").fields ?? []).map((f) => f.id)).not.toContain("liitannaiset");
+    expect(hint(P)).toMatch(/Liitännäisoireet ja muut oireet kysytään oirekyselyssä/);
   });
 
   it("taudinkulku on kertomus: miksi hakeutui hoitoon nyt ja aiemmat käynnit (T3)", () => {
     expect(hint(N + "kulku")).toMatch(/juuri nyt/);
     expect(hint(N + "kulku")).toMatch(/pääoireeseen/);
     expect(view({}).block(N + "kulku")!.block.snippets).toContain("Hakeutui hoitoon, koska oire ei helpottanut itsehoidolla.");
+  });
+});
+
+describe("pääoireen lisäkysymykset mukautuvat oireen tyyppiin (tags)", () => {
+  const P = N + "oireet";
+  const oire = (item: Record<string, unknown>) => ({ [P + ".oire"]: [item] });
+  const fields = () => (fld(P, "oire").fields ?? []) as Field[];
+  const nimi = () => fields().find((f) => f.id === "nimi")!;
+  const tagOf = (value: string) => ((nimi().options ?? []) as { value: string; tags?: string[] }[]).find((o) => o.value === value)?.tags ?? [];
+  const TYPE_FIELDS: Record<string, string[]> = {
+    kipu: ["sijainti", "laatu", "voimakkuus", "tekijat"],
+    hengenahdistus: ["rasitus", "makuulla", "vinkuna"],
+    yska: ["yskan_laatu", "ysko_vari", "yolla"],
+    kuume: ["lampo", "kayra"],
+    ruoansulatus: ["kertoja", "sisalto", "ruoka"],
+    huimaus: ["luonne", "asento"],
+    pyortyminen: ["asento", "ennakko"],
+  };
+  const COMMON = ["nimi", "alku", "hoito", "aiempi"];
+
+  /** Kentät, jotka lomake näyttää kohteelle (sama ehtoympäristö kuin lomakkeella ja tekstissä). */
+  const shown = (item: Record<string, unknown>) => {
+    const env = itemCondEnv(undefined, fields(), item);
+    return fields().filter((f) => evalCondition(f.showIf, env)).map((f) => f.id);
+  };
+
+  it("oiretyyppi määritellään kerran, vaihtoehdon tags-ominaisuudessa", () => {
+    expect(tagOf("rintakipu")).toEqual(["kipu"]);
+    expect(tagOf("vatsakipu")).toEqual(["kipu"]);
+    expect(tagOf("paansarky")).toEqual(["kipu"]);
+    expect(tagOf("kipu_muu")).toEqual(["kipu"]);
+    expect(tagOf("hengenahdistus")).toEqual(["hengenahdistus"]);
+    expect(tagOf("yollinen_hengenahdistus")).toEqual(["hengenahdistus"]);
+    expect(tagOf("yska")).toEqual(["yska"]);
+    expect(tagOf("kuume")).toEqual(["kuume"]);
+    for (const v of ["pahoinvointi", "oksentelu", "ripuli"]) expect(tagOf(v)).toEqual(["ruoansulatus"]);
+    expect(tagOf("huimaus")).toEqual(["huimaus"]);
+    expect(tagOf("pyortyminen")).toEqual(["pyortyminen"]);
+    expect(tagOf("vasymys")).toEqual([]); // muut oireet: vain perusosa ja kuvaus
+  });
+
+  it.each(Object.entries(TYPE_FIELDS))("%s: näytetään perusosa ja oman tyypin kysymykset, ei muiden tyyppien kysymyksiä", (type, own) => {
+    const value = Object.entries({ kipu: "rintakipu", hengenahdistus: "hengenahdistus", yska: "yska", kuume: "kuume", ruoansulatus: "ripuli", huimaus: "huimaus", pyortyminen: "pyortyminen" }).find(([t]) => t === type)![1];
+    const ids = shown({ nimi: value });
+    for (const id of [...COMMON, ...own.filter((x) => x !== "ysko_vari")]) expect(ids, `${value}: ${id}`).toContain(id);
+    const foreign = Object.entries(TYPE_FIELDS).filter(([t]) => t !== type).flatMap(([, f]) => f).filter((f) => !own.includes(f));
+    for (const id of foreign) expect(ids, `${value}: ${id}`).not.toContain(id);
+    expect(ids).not.toContain("kuvaus");
+  });
+
+  it("jokainen oiretyyppi vähentää kenttien määrää: kortissa on korkeintaan 9 kenttää eikä koskaan kaikkia", () => {
+    const all = fields().length;
+    for (const v of ["rintakipu", "hengenahdistus", "yska", "kuume", "ripuli", "huimaus", "pyortyminen", "vasymys"]) {
+      expect(shown({ nimi: v }).length, v).toBeLessThanOrEqual(9);
+      expect(shown({ nimi: v }).length, v).toBeLessThan(all);
+    }
+  });
+
+  it("muu tai oma oire saa perusosan ja kuvauksen, ei tyyppikysymyksiä", () => {
+    for (const v of ["vasymys", "Silmän punoitus", undefined]) {
+      const ids = shown(v ? { nimi: v } : {});
+      expect(ids, String(v)).toEqual(expect.arrayContaining(["kuvaus", "kulku", "hoito", "aiempi"]));
+      for (const id of Object.values(TYPE_FIELDS).flat()) expect(ids, `${v}: ${id}`).not.toContain(id);
+    }
+  });
+
+  it("kuumeella kuumeen kulku korvaa yleisen kesto ja kehitys -kentän, eikä kulkua kysytä kahdesti", () => {
+    expect(shown({ nimi: "kuume" })).toContain("kayra");
+    expect(shown({ nimi: "kuume" })).not.toContain("kulku");
+    expect(shown({ nimi: "yska" })).toContain("kulku");
+  });
+
+  it("ysköksen väri kysytään vain limaiselta yskältä", () => {
+    expect(shown({ nimi: "yska", yskan_laatu: "kuiva" })).not.toContain("ysko_vari");
+    expect(shown({ nimi: "yska" })).not.toContain("ysko_vari");
+    expect(shown({ nimi: "yska", yskan_laatu: "limainen" })).toContain("ysko_vari");
+  });
+
+  it("tekstiin tulevat vain näkyvät kentät: oireen vaihtaminen ei tuo vanhoja vastauksia tekstiin", () => {
+    const stale = { sijainti: "rinnassa", laatu: ["puristava"], voimakkuus: 6, rasitus: "tasamaalla", lampo: 38.5 };
+    expect(text(P, oire({ nimi: "rintakipu", ...stale }))).toBe("Rintakipu. Sijainti: rinnassa. Laatu: puristava. Voimakkuus 6/10.");
+    expect(text(P, oire({ nimi: "hengenahdistus", ...stale }))).toBe("Hengenahdistus. Ilmaantuu kävellessä tasamaalla.");
+    expect(text(P, oire({ nimi: "kuume", ...stale }))).toBe("Kuume. Mitattu lämpö 38,5 °C.");
+    expect(text(P, oire({ nimi: "vasymys", ...stale }))).toBe("Väsymys.");
+  });
+
+  it("jokaisen tyypin kuvaus muodostuu luontevaksi suomeksi", () => {
+    expect(text(P, oire({ nimi: "hengenahdistus", alku: "vähitellen", rasitus: "portaissa", makuulla: "yes", vinkuna: "no", kulku: "pahenemassa" }))).toBe(
+      "Hengenahdistus alkoi vähitellen. Ilmaantuu portaissa tai ylämäessä. Pahenee makuulla. Ei vinkuvaa hengitystä. Kesto ja kehitys: pahenemassa.",
+    );
+    expect(text(P, oire({ nimi: "yska", yskan_laatu: "limainen", ysko_vari: "keltainen", yolla: "yes", kulku: "jatkuva" }))).toBe("Yskä. Yskä on limaista. Ysköksen väri: keltainen. Pahenee yöllä. Kesto ja kehitys: jatkuva.");
+    expect(text(P, oire({ nimi: "kuume", lampo: 39, kayra: "iltaisin", hoito: "parasetamoli auttoi hetkeksi" }))).toBe("Kuume. Mitattu lämpö 39,0 °C. Kuumeen kulku: ajoittainen, nousee iltaisin. Itsehoito ja vaste: parasetamoli auttoi hetkeksi.");
+    expect(text(P, oire({ nimi: "ripuli", kertoja: 5, sisalto: ["vetista", "limaista"], ruoka: "jalkeen" }))).toBe("Ripuli. Kertoja vuorokaudessa: 5. Oksennuksen tai ulosteen laatu: vetistä ja limaista. Yhteys ruokaan: ruokailun jälkeen.");
+    expect(text(P, oire({ nimi: "huimaus", luonne: "kierto", asento: "yes" }))).toBe("Huimaus. Huimauksen luonne: kiertohuimausta. Pahenee asentoa vaihtaessa tai seisomaan noustessa.");
+    expect(text(P, oire({ nimi: "pyortyminen", ennakko: "näkö tummuu", asento: "no" }))).toBe("Pyörtyminen. Ei asentoriippuvuutta. Ennakko-oireet: näkö tummuu.");
+  });
+});
+
+describe("ei päällekkäisyyttä pääoireen lisäkysymysten ja oirekyselyn välillä", () => {
+  const P = N + "oireet";
+  const fields = () => (fld(P, "oire").fields ?? []) as Field[];
+  const rosFields = () => ROS.flatMap((p) => view({}).block(p)!.block.query!);
+  const norm = (s: string) => s.toLowerCase().replace(/[^a-zåäö0-9]+/g, " ").trim();
+
+  it("lisäkysymys ei kysy oireen esiintymistä: yksikään lisäkysymys ei ole nimeltään kuin oirekyselyn oire", () => {
+    const rosLabels = new Set(rosFields().filter((f) => f.type === "yes_no").map((f) => norm(f.label ?? "")));
+    const rosIds = new Set(rosFields().filter((f) => f.type === "yes_no").map((f) => f.id));
+    for (const f of fields().filter((x) => x.id !== "nimi")) {
+      expect(rosLabels.has(norm(f.label ?? "")), `${f.id}: ${f.label}`).toBe(false);
+      expect(rosIds.has(f.id), f.id).toBe(false);
+    }
+  });
+
+  it("lisäkysymysten vaihtoehdoissa ei kysytä verta, pyörtymistä, vilunväristyksiä eikä kuuloa, koska ne ovat oirekyselyn omia kohtia", () => {
+    const words = /veri|verta|veris|vilunvär|pyörty|tajunna|kuulo|korvien/i;
+    for (const f of fields()) {
+      if (f.id === "nimi") continue;
+      const opts = ((f.options ?? []) as { label: string; text?: string }[]).flatMap((o) => [o.label, o.text ?? ""]);
+      for (const s of [...opts, ...(f.snippets ?? []), f.label ?? "", f.textYes ?? "", f.textNo ?? ""]) expect(s, `${f.id}: ${s}`).not.toMatch(words);
+    }
+  });
+
+  it("verioksennus ja veriuloste ovat kyselyn omia kohtia, ja oksentelun tarkenne ei toista niitä", () => {
+    const ids = view({}).block(N + "vatsa")!.block.query!.map((q) => q.id);
+    expect(ids).toEqual(expect.arrayContaining(["verioksennus", "veriuloste"]));
+    const oks = view({}).block(N + "vatsa")!.block.query!.find((q) => q.id === "oksentelu_tarkenne")!;
+    expect((oks.snippets ?? []).join(" ")).not.toMatch(/verta/);
+    expect(fld(N + "vatsa", "verioksennus").forms).toEqual({ part: "verioksennusta" });
+  });
+
+  it("pääoireen liitännäisoire kysytään oirekyselyssä kerran: oirekyselyn kohdat ovat näkyvissä pääoireen rinnalla", () => {
+    const a = { [P + ".oire"]: [{ nimi: "hengenahdistus" }] };
+    const sydan = view(a).block(N + "sydan")!;
+    expect(sydan.hiddenFields).not.toContain("rintakipu"); // liitännäisoire rintakipu kysytään kyselyssä
+    expect(sydan.hiddenFields).not.toContain("yollinen_hengenahdistus");
+    expect(view(a).block(N + "keuhkot")!.hiddenFields).toEqual(expect.arrayContaining(["hengenahdistus", "hengenahdistus_tarkenne"])); // pääoire itse piiloutuu
+    expect(view(a).block(N + "keuhkot")!.hiddenFields).not.toContain("yska");
+  });
+
+  it("kyselyn kohdalla ja pääoireessa on yhteinen oiretyyppi: jokaisella tyypillä on vähintään yksi kyselyn kohta", () => {
+    const rosIds = new Set(rosFields().filter((f) => f.type === "yes_no").map((f) => f.id));
+    const options = (nimi: Field) => ((nimi.options ?? []) as { value: string; tags?: string[] }[]);
+    const nimiF = fields().find((f) => f.id === "nimi")!;
+    for (const o of options(nimiF).filter((x) => x.tags)) {
+      if (o.value !== "kipu_muu") expect(rosIds.has(o.value), o.value).toBe(true); // oiretyypillä varustettu oire on myös kyselyssä
+    }
   });
 });
 

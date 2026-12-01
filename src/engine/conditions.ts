@@ -1,6 +1,6 @@
 // Ehdot (KEN-15, KEN-16). Ehdot ovat dataa; niissä ei suoriteta koodia.
 
-import type { BlockStateName, Condition } from "./types";
+import type { BlockStateName, Condition, Option } from "./types";
 import { has, toNumber } from "./util";
 
 export interface CondEnv {
@@ -12,6 +12,8 @@ export interface CondEnv {
   blockState(path: string): BlockStateName | undefined;
   /** Taulukon kahden sarakkeen arvot ovat jokaisella täytetyllä rivillä samat. */
   columnsEqual(a: string, b: string): boolean;
+  /** Valitun vaihtoehdon (tai monivalinnassa valittujen) tunnisteet (`tags`); tyhjä, jos kenttä ei ole valinta. */
+  tagsOf?(path: string): string[];
   /** Lohkon osion aktiivinen variantti; undefined, jos osiolla ei ole variantteja tai ehto ei liity lohkoon. */
   variant?(): string | undefined;
 }
@@ -30,6 +32,17 @@ function equalsValue(v: unknown, expected: unknown): boolean {
   return false;
 }
 
+/** Valittujen vaihtoehtojen `tags`-tunnisteet. */
+export function tagsOfValue(options: Option[] | undefined, value: unknown): string[] {
+  const picked = Array.isArray(value) ? value : [value];
+  const out: string[] = [];
+  for (const o of options ?? []) {
+    if (typeof o === "string" || !o.tags) continue;
+    if (picked.some((v) => equalsValue(v, o.value))) out.push(...o.tags);
+  }
+  return out;
+}
+
 export function evalCondition(cond: Condition | undefined, env: CondEnv): boolean {
   if (!cond) return true;
   if (cond.all) return cond.all.every((c) => evalCondition(c, env));
@@ -42,6 +55,8 @@ export function evalCondition(cond: Condition | undefined, env: CondEnv): boolea
   }
 
   if (cond.block !== undefined) return cond.state !== undefined && stateMatches(env.blockState(cond.block), cond.state);
+
+  if (cond.tag !== undefined) return cond.field !== undefined && (env.tagsOf?.(cond.field) ?? []).includes(cond.tag);
 
   let v: unknown;
   if (cond.field !== undefined) v = env.field(cond.field);
@@ -63,9 +78,11 @@ export interface CondRefs {
   blocks: string[];
   columnPairs: [string, string][];
   variants: string[];
+  /** Ehdot `tag`: kenttä ja tunniste (kokoaja tarkistaa, että valinnalla on tunniste). */
+  tags: { field: string; tag: string }[];
 }
 
-export function conditionRefs(cond: Condition | undefined, into: CondRefs = { fields: [], contexts: [], blocks: [], columnPairs: [], variants: [] }): CondRefs {
+export function conditionRefs(cond: Condition | undefined, into: CondRefs = { fields: [], contexts: [], blocks: [], columnPairs: [], variants: [], tags: [] }): CondRefs {
   if (!cond) return into;
   cond.all?.forEach((c) => conditionRefs(c, into));
   cond.any?.forEach((c) => conditionRefs(c, into));
@@ -73,6 +90,7 @@ export function conditionRefs(cond: Condition | undefined, into: CondRefs = { fi
   if (cond.columnsEqual) into.columnPairs.push(cond.columnsEqual);
   if (cond.variant !== undefined) into.variants.push(...(Array.isArray(cond.variant) ? cond.variant : [cond.variant]));
   if (cond.field !== undefined) into.fields.push(cond.field);
+  if (cond.tag !== undefined && cond.field !== undefined) into.tags.push({ field: cond.field, tag: cond.tag });
   if (cond.context !== undefined) into.contexts.push(cond.context);
   if (cond.block !== undefined) into.blocks.push(cond.block);
   return into;

@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "rea
 import { localIso, rowFromSuggestion } from "../../engine/actions";
 import { calculate } from "../../engine/calculator";
 import { evalCondition } from "../../engine/conditions";
-import { optLabel, optValue } from "../../engine/text";
+import { itemCondEnv, optLabel, optValue } from "../../engine/text";
 import type { Calculator, Column, Field, Option, ResolvedTemplate, Row, Scalar } from "../../engine/types";
 import { has, toNumber } from "../../engine/util";
 import { HETU_WARNING, looksLikeHetu } from "../../lib/hetu";
@@ -556,7 +556,7 @@ function RepeatTable({ field, value, onChange, ctx }: Pick<Props, "field" | "val
 // ---- Ryhmä ----
 
 function GroupItem({ field, item, onChange, ctx }: { field: Field; item: Record<string, unknown>; onChange(v: Record<string, unknown>): void; ctx: FieldCtx }) {
-  const env = { field: (p: string) => item[p], context: () => undefined, blockState: () => undefined, columnsEqual: () => false };
+  const env = itemCondEnv(undefined, field.fields ?? [], item);
   return (
     <div className="group-fields">
       {(field.fields ?? []).filter((f) => f.type !== "static" && evalCondition(f.showIf, env)).map((f) => (

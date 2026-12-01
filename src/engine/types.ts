@@ -13,6 +13,8 @@ export interface Condition {
   block?: string;
   equals?: Scalar;
   includes?: Scalar;
+  /** Valitulla vaihtoehdolla (`field`) on tämä tunniste (`tags`). */
+  tag?: string;
   gt?: number;
   lt?: number;
   empty?: boolean;
@@ -46,6 +48,8 @@ export interface OptionObject {
   label: string;
   text?: string;
   forms?: Record<string, string>;
+  /** Vaihtoehdon tunnisteet, joihin ehto `tag` viittaa (esim. oiretyyppi). */
+  tags?: string[];
 }
 export type Option = string | OptionObject;
 
