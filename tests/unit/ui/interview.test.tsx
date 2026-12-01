@@ -144,8 +144,8 @@ describe("haastattelunäkymä (NOP-16)", () => {
     await user.type(search, "yhteenveto");
     expect(screen.getByText("Ei hakutuloksia")).toBeTruthy(); // suunnitelma ei ole haastattelussa
     await user.clear(search);
-    await user.type(search, "suolistoäänet");
-    await user.click(within(screen.getByRole("listbox", { name: "Hakutulokset" })).getByRole("option", { name: /Suolistoäänet/ }));
+    await user.type(search, "suoliäänet");
+    await user.click(within(screen.getByRole("listbox", { name: "Hakutulokset" })).getByRole("option", { name: /Suoliäänet/ }));
     expect((search as HTMLInputElement).value).toBe("");
     expect(screen.queryByRole("complementary")).toBeNull(); // paneeli ei avaudu
   });

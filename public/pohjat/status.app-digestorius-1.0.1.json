@@ -1,0 +1,1100 @@
+{
+  "$schema": "../schema/component.schema.json",
+  "schemaVersion": 1,
+  "id": "status.app-digestorius",
+  "version": "1.0.1",
+  "title": "App. digestorius",
+  "skipLabel": "Ei tutkittu",
+  "layout": "status",
+  "variants": [
+    {
+      "id": "suppea",
+      "label": "Suppea"
+    },
+    {
+      "id": "laaja",
+      "label": "Laaja"
+    }
+  ],
+  "defaultVariant": "suppea",
+  "pdf": {
+    "style": "labelColumn"
+  },
+  "blocks": [
+    {
+      "id": "suu",
+      "label": "Suu ja nielu",
+      "hint": "Huulet, suun limakalvot, kieli (kosteus, katteet; sivut ja alapinta, joissa suusyöpä yleisimmin alkaa), ikenet, hampaat ja proteesit, nielu ja nielurisat. Hengitysilman haju kirjataan App. respiratoriuksen kohtaan Hengitysilman haju, limakalvojen väri ja kosteus Universalikseen sekä kitapurjeen liike ja kielen poikkeama (X ja XII) App. nervosumin kohtaan Aivohermot. Proteesit otetaan pois ennen tarkastusta.",
+      "finding": {
+        "normalText": "{normaalit}",
+        "subfindings": [
+          {
+            "id": "huulet",
+            "label": "Huulet ja suun limakalvot",
+            "normalText": "Huulet ja suun limakalvot vaaleanpunaiset ja kosteat, ei haavaumia eikä valkoisia katteita.",
+            "snippets": [
+              "Suupielissä halkeamia.",
+              "Huuliherpes.",
+              "Poskien limakalvolla aftoja.",
+              "Limakalvolla irtoamattomia valkoisia laikkuja.",
+              "Limakalvolla pyyhkäisemällä irtoavia valkoisia katteita.",
+              "Limakalvolla yli 2 viikkoa kestänyt haavauma, halkaisija noin 1 cm."
+            ]
+          },
+          {
+            "id": "kieli",
+            "label": "Kieli",
+            "normalText": "Kieli kostea ja punertava, ei katteita eikä haavaumia, sivut ja alapinta siistit.",
+            "snippets": [
+              "Kieli kuiva.",
+              "Kielen pinnalla valkoinen kate.",
+              "Kieli sileä ja punoittava.",
+              "Kielen reunassa kiinteä haavauma."
+            ]
+          },
+          {
+            "id": "ikenet",
+            "label": "Ikenet",
+            "normalText": "Ikenet vaaleanpunaiset, eivät turvonneet eivätkä vuoda verta.",
+            "snippets": [
+              "Ikenet punoittavat ja turvonneet.",
+              "Ikenet vuotavat helposti verta."
+            ]
+          },
+          {
+            "id": "hampaat",
+            "label": "Hampaat ja proteesit",
+            "normalText": "Hampaat ehjät ja hoidetut.",
+            "snippets": [
+              "Hampaita puuttuu.",
+              "Useita karioituneita hampaita.",
+              "Yläleuan kokoproteesi.",
+              "Alaleuan kokoproteesi.",
+              "Hammaskiveä ja huono suuhygienia."
+            ]
+          },
+          {
+            "id": "nielu",
+            "label": "Nielu",
+            "normalText": "Nielun limakalvo vaaleanpunainen, ei punoitusta eikä katteita.",
+            "snippets": [
+              "Nielu punoittava.",
+              "Nielun takaseinällä limaista eritettä."
+            ]
+          },
+          {
+            "id": "nielurisat",
+            "label": "Nielurisat",
+            "normalText": "Nielurisat pienet ja symmetriset, ei punoitusta eikä katteita.",
+            "snippets": [
+              "Nielurisat suurentuneet ja punoittavat, märkäisiä katteita.",
+              "Nielurisat poistettu.",
+              "Nielurisat epäsymmetriset, toinen suurentunut."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "inspektio",
+      "label": "Vatsan inspektio",
+      "hint": "Vatsan muoto, arvet, striat, tyrät (pyydä nostamaan päätä tyynystä), laajentuneet laskimot, näkyvä peristaltiikka ja ihomuutokset. Nivustyrät kirjataan App. urogenitaliksen kohtaan Tyräportit.",
+      "query": [
+        {
+          "id": "muoto",
+          "type": "choice",
+          "label": "Vatsan muoto",
+          "options": [
+            {
+              "value": "tasainen",
+              "label": "Tasainen",
+              "text": "tasainen"
+            },
+            {
+              "value": "pullea",
+              "label": "Pullea",
+              "text": "pullea"
+            },
+            {
+              "value": "pullistunut",
+              "label": "Pullistunut",
+              "text": "pullistunut"
+            },
+            {
+              "value": "pullistunut_kyljet",
+              "label": "Pullistunut, kyljet pullistuneet",
+              "text": "pullistunut ja kyljet pullistuneet"
+            },
+            {
+              "value": "uponnut",
+              "label": "Uponnut",
+              "text": "uponnut"
+            },
+            {
+              "value": "epasymmetrinen",
+              "label": "Epäsymmetrinen",
+              "text": "epäsymmetrinen"
+            }
+          ]
+        },
+        {
+          "id": "arvet",
+          "type": "yes_no",
+          "label": "Arpia",
+          "forms": {
+            "part": "arpia"
+          },
+          "detail": "arvet_tarkenne"
+        },
+        {
+          "id": "arvet_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "laparoskopia-arvet",
+            "keskiviivassa laparotomiaarpi",
+            "oikealla alavatsalla umpilisäkeleikkauksen arpi",
+            "Pfannenstiel-arpi"
+          ],
+          "showIf": {
+            "field": "arvet",
+            "equals": "yes"
+          }
+        },
+        {
+          "id": "striat",
+          "type": "yes_no",
+          "label": "Strioja",
+          "forms": {
+            "part": "strioja"
+          },
+          "detail": "striat_tarkenne"
+        },
+        {
+          "id": "striat_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "vanhoja, hopeanvaaleita",
+            "punavioletteja"
+          ],
+          "showIf": {
+            "field": "striat",
+            "equals": "yes"
+          }
+        },
+        {
+          "id": "tyra",
+          "type": "yes_no",
+          "label": "Vatsanpeitteen tyrä",
+          "forms": {
+            "part": "tyriä"
+          },
+          "detail": "tyra_tarkenne"
+        },
+        {
+          "id": "tyra_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "napatyrä",
+            "arpityrä",
+            "keskiviivassa, kun potilas nostaa päätään"
+          ],
+          "showIf": {
+            "field": "tyra",
+            "equals": "yes"
+          }
+        },
+        {
+          "id": "laskimot",
+          "type": "yes_no",
+          "label": "Laajentuneet laskimot",
+          "forms": {
+            "part": "laajentuneita laskimoita"
+          },
+          "detail": "laskimot_tarkenne"
+        },
+        {
+          "id": "laskimot_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "navan ympärillä",
+            "virtaussuunta ylöspäin"
+          ],
+          "showIf": {
+            "field": "laskimot",
+            "equals": "yes"
+          }
+        },
+        {
+          "id": "peristaltiikka",
+          "type": "yes_no",
+          "label": "Näkyvä peristaltiikka",
+          "forms": {
+            "part": "näkyvää peristaltiikkaa"
+          }
+        },
+        {
+          "id": "ihomuutokset",
+          "type": "yes_no",
+          "label": "Ihomuutokset",
+          "forms": {
+            "part": "ihomuutoksia"
+          },
+          "detail": "ihomuutokset_tarkenne"
+        },
+        {
+          "id": "ihomuutokset_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "ihottumaa",
+            "mustelmia kyljissä tai navan ympärillä"
+          ],
+          "showIf": {
+            "field": "ihomuutokset",
+            "equals": "yes"
+          }
+        },
+        {
+          "id": "kuva",
+          "type": "figure",
+          "figure": "abdomen",
+          "label": "Piirros",
+          "hint": "Piirrä kuvaan arvet ja muut paikalliset löydökset ja kirjaa ne myös yllä oleviin kysymyksiin (esim. Arpia: Kyllä), koska kuva ei muuta tekstiä."
+        }
+      ],
+      "template": "[Vatsa {muoto}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.]",
+      "finding": {
+        "normalText": "Vatsa tasainen. Ei arpia, strioja, tyriä, laajentuneita laskimoita, näkyvää peristaltiikkaa eikä ihomuutoksia.",
+        "normalAnswers": {
+          "muoto": "tasainen",
+          "arvet": "no",
+          "striat": "no",
+          "tyra": "no",
+          "laskimot": "no",
+          "peristaltiikka": "no",
+          "ihomuutokset": "no"
+        }
+      }
+    },
+    {
+      "id": "suoliaanet",
+      "label": "Suoliäänet",
+      "hint": "Kuuntele kalvolla yhdestä kohdasta (esim. oikealta alavatsalta) ennen perkussiota ja palpaatiota. Vilkkaat äänet: esim. gastroenteriitti. Harvajaksoiset metallinsointiset äänet ja sivuäänet: mekaaninen suolitukos. Äänten puuttuminen: suolihalvaus. Aortan sivuäänet kirjataan App. circulatoriuksen kohtaan Valtimot.",
+      "query": [
+        {
+          "id": "aanet",
+          "type": "choice",
+          "label": "Suoliäänet",
+          "options": [
+            {
+              "value": "normaalit",
+              "label": "Normaalit",
+              "text": "normaalit"
+            },
+            {
+              "value": "vilkkaat",
+              "label": "Vilkkaat",
+              "text": "vilkkaat"
+            },
+            {
+              "value": "harvat",
+              "label": "Harvat",
+              "text": "harvat"
+            },
+            {
+              "value": "puuttuvat",
+              "label": "Puuttuvat",
+              "text": "puuttuvat"
+            }
+          ]
+        },
+        {
+          "id": "metalli",
+          "type": "yes_no",
+          "label": "Metallinsointisia ääniä",
+          "forms": {
+            "part": "metallinsointisia ääniä"
+          }
+        },
+        {
+          "id": "sivuaani",
+          "type": "yes_no",
+          "label": "Sivuääniä",
+          "forms": {
+            "part": "sivuääniä"
+          },
+          "detail": "sivuaani_tarkenne"
+        },
+        {
+          "id": "sivuaani_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "munuaisvaltimon alueella keskisolisviivassa",
+            "navan yläpuolella"
+          ],
+          "showIf": {
+            "field": "sivuaani",
+            "equals": "yes"
+          }
+        }
+      ],
+      "template": "[Suoliäänet {aanet}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.]",
+      "finding": {
+        "normalText": "Suoliäänet normaalit. Ei metallinsointisia ääniä eikä sivuääniä.",
+        "normalAnswers": {
+          "aanet": "normaalit",
+          "metalli": "no",
+          "sivuaani": "no"
+        }
+      }
+    },
+    {
+      "id": "perkussio",
+      "label": "Koputusääni ja askites",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Koputtele kaikilla neljänneksillä keskeltä kyljille. Jos kyljet ovat vaimeat, tutki siirtyvä vaimentuma: merkitse vaimennuksen raja, käännä potilas kyljelleen ja koputtele uudelleen noin 30 sekunnin kuluttua. Nesteaalto: potilas tai avustaja painaa vatsan keskiviivaan, ja koputus toiselle kyljelle tuntuu toisessa.",
+      "query": [
+        {
+          "id": "aani",
+          "type": "choice",
+          "label": "Koputusääni",
+          "options": [
+            {
+              "value": "tympaaninen",
+              "label": "Tympaaninen",
+              "text": "tympaaninen"
+            },
+            {
+              "value": "hypertympaaninen",
+              "label": "Runsaasti ilmaa",
+              "text": "hypertympaaninen ja vatsa pinkeä"
+            },
+            {
+              "value": "paikoin vaimentunut",
+              "label": "Paikoin vaimentunut",
+              "text": "paikoin vaimentunut"
+            }
+          ]
+        },
+        {
+          "id": "kyljet",
+          "type": "yes_no",
+          "label": "Vaimentuma kyljissä",
+          "forms": {
+            "part": "vaimentumaa kyljissä"
+          }
+        },
+        {
+          "id": "siirtyva",
+          "type": "yes_no",
+          "label": "Siirtyvä vaimentuma",
+          "forms": {
+            "part": "siirtyvää vaimentumaa"
+          }
+        },
+        {
+          "id": "aaltoilu",
+          "type": "yes_no",
+          "label": "Nesteaalto",
+          "forms": {
+            "part": "nesteaaltoa"
+          }
+        }
+      ],
+      "template": "[Koputusääni {aani}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.]",
+      "finding": {
+        "normalText": "Koputusääni tympaaninen. Ei vaimentumaa kyljissä, siirtyvää vaimentumaa eikä nesteaaltoa.",
+        "normalAnswers": {
+          "aani": "tympaaninen",
+          "kyljet": "no",
+          "siirtyva": "no",
+          "aaltoilu": "no"
+        }
+      }
+    },
+    {
+      "id": "palpaatio",
+      "label": "Palpaatio",
+      "hint": "Potilas rentona selällään, polvet koukussa; aloita kevyellä palpaatiolla kipualueesta kauimpaa. Vatsanpeitteet (pehmeä, jännittynyt, laudankova), painoarkuus ja sen sijainti, resistenssit. Peritoniitin merkit ja umpilisäkkeen kokeet kirjataan lohkoon Akuutin vatsan merkit.",
+      "query": [
+        {
+          "id": "peitteet",
+          "type": "choice",
+          "label": "Vatsanpeitteet",
+          "options": [
+            {
+              "value": "pehmea",
+              "label": "Pehmeät",
+              "text": "pehmeä"
+            },
+            {
+              "value": "jannittynyt",
+              "label": "Jännittyneet",
+              "text": "jännittynyt"
+            },
+            {
+              "value": "laudankova",
+              "label": "Laudankovat",
+              "text": "laudankova"
+            }
+          ]
+        },
+        {
+          "id": "arkuus",
+          "type": "choice",
+          "label": "Painoarkuus",
+          "options": [
+            {
+              "value": "ei",
+              "label": "Ei",
+              "text": "ei painoarkuutta"
+            },
+            {
+              "value": "lieva",
+              "label": "Lievä",
+              "text": "lievää painoarkuutta"
+            },
+            {
+              "value": "selva",
+              "label": "Selvä",
+              "text": "painoarkuutta"
+            },
+            {
+              "value": "voimakas",
+              "label": "Voimakas",
+              "text": "voimakasta painoarkuutta"
+            }
+          ]
+        },
+        {
+          "id": "sijainti",
+          "type": "choice",
+          "multiple": true,
+          "label": "Arkuuden sijainti",
+          "showIf": {
+            "not": {
+              "field": "arkuus",
+              "equals": "ei"
+            }
+          },
+          "options": [
+            {
+              "value": "epigastrium",
+              "label": "Epigastrium",
+              "text": "epigastriumissa"
+            },
+            {
+              "value": "oikea_ylavatsa",
+              "label": "Oikea ylävatsa",
+              "text": "oikealla ylävatsalla"
+            },
+            {
+              "value": "vasen_ylavatsa",
+              "label": "Vasen ylävatsa",
+              "text": "vasemmalla ylävatsalla"
+            },
+            {
+              "value": "napa",
+              "label": "Napa-alue",
+              "text": "napa-alueella"
+            },
+            {
+              "value": "oikea_alavatsa",
+              "label": "Oikea alavatsa",
+              "text": "oikealla alavatsalla"
+            },
+            {
+              "value": "vasen_alavatsa",
+              "label": "Vasen alavatsa",
+              "text": "vasemmalla alavatsalla"
+            },
+            {
+              "value": "hapy",
+              "label": "Häpyalue",
+              "text": "häpyalueella"
+            },
+            {
+              "value": "koko",
+              "label": "Koko vatsa",
+              "text": "koko vatsan alueella"
+            }
+          ]
+        },
+        {
+          "id": "resistenssi",
+          "type": "yes_no",
+          "label": "Resistenssi",
+          "forms": {
+            "part": "resistenssejä"
+          },
+          "detail": "resistenssi_tarkenne"
+        },
+        {
+          "id": "resistenssi_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "sijainti, koko senttimetreinä, kiinteys, liikkuvuus ja aristus",
+            "sigmasuoli tuntuu makkaramaisena vasemmalla alavatsalla"
+          ],
+          "showIf": {
+            "field": "resistenssi",
+            "equals": "yes"
+          }
+        }
+      ],
+      "template": "[Vatsa {peitteet}.] [{arkuus}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.]",
+      "output": {
+        "variants": [
+          {
+            "when": {
+              "field": "sijainti",
+              "empty": false
+            },
+            "template": "[Vatsa {peitteet}.] {arkuus} {sijainti|ja}. [{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+          }
+        ]
+      },
+      "finding": {
+        "normalText": "Vatsa pehmeä. Ei painoarkuutta. Ei resistenssejä.",
+        "normalAnswers": {
+          "peitteet": "pehmea",
+          "arkuus": "ei",
+          "resistenssi": "no"
+        }
+      }
+    },
+    {
+      "id": "akuutti_vatsa",
+      "label": "Akuutin vatsan merkit",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Vatsakalvon ärsytys: défence, takaisinponnahdusarkuus (paina hitaasti ja päästä äkkiä irti; tee vain, jos muut merkit eivät ole jo selvät) ja kipu yskiessä. Umpilisäkkeen kokeet: arkuus McBurneyn pisteessä, Rovsingin merkki (paine vasemmalle alavatsalle tuottaa kipua oikealle) ja psoas-merkki (lonkan koukistus vastusta vasten). Obturaattorimerkki (oikean lonkan koukistus ja sisärotaatio) kirjataan tarvittaessa muuhun tekstiin.",
+      "query": [
+        {
+          "id": "defence",
+          "type": "yes_no",
+          "label": "Défence",
+          "forms": {
+            "part": "défencea"
+          }
+        },
+        {
+          "id": "takaisinponnahdus",
+          "type": "yes_no",
+          "label": "Takaisinponnahdusarkuus",
+          "forms": {
+            "part": "takaisinponnahdusarkuutta"
+          }
+        },
+        {
+          "id": "yskakipu",
+          "type": "yes_no",
+          "label": "Kipu yskiessä",
+          "forms": {
+            "part": "kipua yskiessä"
+          }
+        },
+        {
+          "id": "mcburney",
+          "type": "yes_no",
+          "label": "Arkuus McBurneyn pisteessä",
+          "forms": {
+            "part": "arkuutta McBurneyn pisteessä"
+          }
+        },
+        {
+          "id": "rovsing",
+          "type": "choice",
+          "label": "Rovsingin merkki",
+          "options": [
+            {
+              "value": "negatiivinen",
+              "label": "Negatiivinen",
+              "text": "negatiivinen"
+            },
+            {
+              "value": "positiivinen",
+              "label": "Positiivinen",
+              "text": "positiivinen"
+            }
+          ]
+        },
+        {
+          "id": "psoas",
+          "type": "choice",
+          "label": "Psoas-merkki",
+          "options": [
+            {
+              "value": "negatiivinen",
+              "label": "Negatiivinen",
+              "text": "negatiivinen"
+            },
+            {
+              "value": "positiivinen",
+              "label": "Positiivinen",
+              "text": "positiivinen"
+            }
+          ]
+        }
+      ],
+      "template": "[{kyllä|part|ja}.] [Ei {ei|part|eikä}.] [Rovsingin merkki {rovsing}.] [Psoas-merkki {psoas}.]",
+      "finding": {
+        "normalText": "Ei défencea, takaisinponnahdusarkuutta, kipua yskiessä eikä arkuutta McBurneyn pisteessä. Rovsingin merkki negatiivinen. Psoas-merkki negatiivinen.",
+        "normalAnswers": {
+          "defence": "no",
+          "takaisinponnahdus": "no",
+          "yskakipu": "no",
+          "mcburney": "no",
+          "rovsing": "negatiivinen",
+          "psoas": "negatiivinen"
+        }
+      }
+    },
+    {
+      "id": "maksa",
+      "label": "Maksa",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Palpaatio oikealta puolelta alhaalta ylöspäin syvän sisäänhengityksen aikana; mittaa alareunan etäisyys kylkikaaresta keskisolisviivassa. Pehmeä, sileä ja terävä reuna voi olla normaali, kova ja epätasainen viittaa kirroosiin tai kasvaimeen. Perkussiolla maksan yläraja ja pystyhalkaisija (keskisolisviivassa noin 6–12 cm). Keltaisuus ja maksasairauden ihomerkit kirjataan Universalikseen.",
+      "query": [
+        {
+          "id": "palp",
+          "type": "choice",
+          "label": "Maksan reuna",
+          "options": [
+            {
+              "value": "ei_palpoidu",
+              "label": "Ei palpoidu",
+              "text": "ei palpoidu"
+            },
+            {
+              "value": "palpoituu",
+              "label": "Palpoituu",
+              "text": "palpoituu"
+            }
+          ]
+        },
+        {
+          "id": "cm",
+          "type": "number",
+          "label": "Reuna kylkikaaren alapuolella keskisolisviivassa",
+          "unit": "cm",
+          "decimals": 0,
+          "range": [
+            0,
+            25
+          ],
+          "showIf": {
+            "field": "palp",
+            "equals": "palpoituu"
+          }
+        },
+        {
+          "id": "reuna",
+          "type": "choice",
+          "label": "Reunan laatu",
+          "options": [
+            {
+              "value": "sileä ja terävä",
+              "label": "Sileä ja terävä",
+              "text": "sileä ja terävä"
+            },
+            {
+              "value": "pyöristynyt",
+              "label": "Pyöristynyt",
+              "text": "pyöristynyt"
+            },
+            {
+              "value": "epätasainen",
+              "label": "Epätasainen",
+              "text": "epätasainen"
+            }
+          ],
+          "showIf": {
+            "field": "palp",
+            "equals": "palpoituu"
+          }
+        },
+        {
+          "id": "kiinteys",
+          "type": "choice",
+          "label": "Kiinteys",
+          "options": [
+            {
+              "value": "pehmeä",
+              "label": "Pehmeä",
+              "text": "pehmeä"
+            },
+            {
+              "value": "kiinteä",
+              "label": "Kiinteä",
+              "text": "kiinteä"
+            },
+            {
+              "value": "kova",
+              "label": "Kova",
+              "text": "kova"
+            }
+          ],
+          "showIf": {
+            "field": "palp",
+            "equals": "palpoituu"
+          }
+        },
+        {
+          "id": "arkuus",
+          "type": "yes_no",
+          "label": "Aristus",
+          "forms": {
+            "part": "aristusta"
+          },
+          "showIf": {
+            "field": "palp",
+            "equals": "palpoituu"
+          }
+        },
+        {
+          "id": "pulsaatio",
+          "type": "yes_no",
+          "label": "Pulsaatio",
+          "forms": {
+            "part": "pulsaatiota"
+          },
+          "showIf": {
+            "field": "palp",
+            "equals": "palpoituu"
+          }
+        },
+        {
+          "id": "span",
+          "type": "number",
+          "label": "Pystyhalkaisija keskisolisviivassa (perkussio)",
+          "unit": "cm",
+          "decimals": 0,
+          "range": [
+            1,
+            25
+          ]
+        },
+        {
+          "id": "sappirakko",
+          "type": "yes_no",
+          "label": "Sappirakko palpoituu",
+          "forms": {
+            "part": "palpoituvaa sappirakkoa"
+          }
+        },
+        {
+          "id": "kylkikaari",
+          "type": "yes_no",
+          "label": "Kylkikaaren koputusarkuus",
+          "forms": {
+            "part": "kylkikaaren koputusarkuutta"
+          }
+        },
+        {
+          "id": "murphy",
+          "type": "choice",
+          "label": "Murphyn merkki",
+          "options": [
+            {
+              "value": "negatiivinen",
+              "label": "Negatiivinen",
+              "text": "negatiivinen"
+            },
+            {
+              "value": "positiivinen",
+              "label": "Positiivinen",
+              "text": "positiivinen"
+            }
+          ]
+        }
+      ],
+      "template": " [Perkussiolla maksan pystyhalkaisija {span|yksikkö}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.] [Murphyn merkki {murphy}.]",
+      "output": {
+        "variants": [
+          {
+            "when": {
+              "field": "palp",
+              "equals": "ei_palpoidu"
+            },
+            "template": "Maksa ei palpoidu kylkikaaren alla. [Perkussiolla maksan pystyhalkaisija {span|yksikkö}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.] [Murphyn merkki {murphy}.]"
+          },
+          {
+            "when": {
+              "field": "palp",
+              "equals": "palpoituu"
+            },
+            "template": "Maksan reuna palpoituu {cm|yksikkö} kylkikaaren alla keskisolisviivassa. [Reuna {reuna}.] [Maksa {kiinteys}.] [Perkussiolla maksan pystyhalkaisija {span|yksikkö}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.] [Murphyn merkki {murphy}.]"
+          }
+        ]
+      },
+      "finding": {
+        "normalText": "Maksa ei palpoidu kylkikaaren alla. Ei palpoituvaa sappirakkoa eikä kylkikaaren koputusarkuutta. Murphyn merkki negatiivinen.",
+        "normalAnswers": {
+          "palp": "ei_palpoidu",
+          "sappirakko": "no",
+          "kylkikaari": "no",
+          "murphy": "negatiivinen"
+        }
+      }
+    },
+    {
+      "id": "perna",
+      "label": "Perna",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Palpaatio vasemman kylkikaaren alta syvän sisäänhengityksen aikana, tarvittaessa potilas oikealle kyljelleen. Perna tuntuu vasta, kun se on suurentunut 2–3-kertaiseksi. Erota vasemmasta munuaisesta: perna liikkuu hengityksen mukana alas ja mediaalisesti, ja sen reunassa voi tuntua lovi.",
+      "query": [
+        {
+          "id": "palp",
+          "type": "choice",
+          "label": "Perna",
+          "options": [
+            {
+              "value": "ei_palpoidu",
+              "label": "Ei palpoidu",
+              "text": "ei palpoidu"
+            },
+            {
+              "value": "palpoituu",
+              "label": "Palpoituu",
+              "text": "palpoituu"
+            }
+          ]
+        },
+        {
+          "id": "cm",
+          "type": "number",
+          "label": "Reuna kylkikaaren alapuolella",
+          "unit": "cm",
+          "decimals": 0,
+          "range": [
+            0,
+            30
+          ],
+          "showIf": {
+            "field": "palp",
+            "equals": "palpoituu"
+          }
+        },
+        {
+          "id": "arkuus",
+          "type": "yes_no",
+          "label": "Aristus",
+          "forms": {
+            "part": "aristusta"
+          },
+          "showIf": {
+            "field": "palp",
+            "equals": "palpoituu"
+          }
+        }
+      ],
+      "output": {
+        "variants": [
+          {
+            "when": {
+              "field": "palp",
+              "equals": "ei_palpoidu"
+            },
+            "template": "Perna ei palpoidu."
+          },
+          {
+            "when": {
+              "field": "palp",
+              "equals": "palpoituu"
+            },
+            "template": "Perna palpoituu {cm|yksikkö} kylkikaaren alla. [{kyllä|part|ja}.] [Ei {ei|part|eikä}.]"
+          }
+        ]
+      },
+      "finding": {
+        "normalText": "Perna ei palpoidu.",
+        "normalAnswers": {
+          "palp": "ei_palpoidu"
+        }
+      }
+    },
+    {
+      "id": "per_rectum",
+      "label": "Per rectum",
+      "variants": [
+        "laaja"
+      ],
+      "hint": "Vasen kylkiasento, polvet koukussa. Katso ensin peräaukon seutu, pyydä ponnistamaan ja arvioi sitten sulkijalihaksen tonus, peräsuolen seinämä ja uloste sormikkaassa. Miehellä prostata kirjataan App. urogenitaliksen kohtaan Prostata. Löydöksen sijainti kellotaulun mukaan (esim. klo 6) ja etäisyys peräaukosta.",
+      "skipText": "Per rectum ei tutkittu.",
+      "query": [
+        {
+          "id": "tonus",
+          "type": "choice",
+          "label": "Sulkijalihaksen tonus",
+          "options": [
+            {
+              "value": "normaali",
+              "label": "Normaali",
+              "text": "normaali"
+            },
+            {
+              "value": "heikentynyt",
+              "label": "Heikentynyt",
+              "text": "heikentynyt"
+            },
+            {
+              "value": "kohonnut",
+              "label": "Kohonnut",
+              "text": "kohonnut"
+            }
+          ]
+        },
+        {
+          "id": "perapukamat",
+          "type": "yes_no",
+          "label": "Ulkoisia peräpukamia",
+          "forms": {
+            "part": "ulkoisia peräpukamia"
+          }
+        },
+        {
+          "id": "fissuura",
+          "type": "yes_no",
+          "label": "Fissuura",
+          "forms": {
+            "part": "fissuuraa"
+          }
+        },
+        {
+          "id": "fisteli",
+          "type": "yes_no",
+          "label": "Fisteliaukko",
+          "forms": {
+            "part": "fisteliaukkoa"
+          }
+        },
+        {
+          "id": "ihomuutokset",
+          "type": "yes_no",
+          "label": "Ihomuutoksia peräaukon seudussa",
+          "forms": {
+            "part": "ihomuutoksia"
+          },
+          "detail": "ihomuutokset_tarkenne"
+        },
+        {
+          "id": "ihomuutokset_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "ihottumaa",
+            "kondyloomia",
+            "ihokeppejä"
+          ],
+          "showIf": {
+            "field": "ihomuutokset",
+            "equals": "yes"
+          }
+        },
+        {
+          "id": "arkuus",
+          "type": "yes_no",
+          "label": "Arkuus",
+          "forms": {
+            "part": "arkuutta"
+          }
+        },
+        {
+          "id": "resistenssi",
+          "type": "yes_no",
+          "label": "Resistenssi",
+          "forms": {
+            "part": "resistenssejä"
+          },
+          "detail": "resistenssi_tarkenne"
+        },
+        {
+          "id": "resistenssi_tarkenne",
+          "type": "text",
+          "label": "Tarkenne",
+          "snippets": [
+            "peräsuolen seinämässä kiinteä, epätasainen kyhmy, alareuna noin 5 cm peräaukosta"
+          ],
+          "showIf": {
+            "field": "resistenssi",
+            "equals": "yes"
+          }
+        },
+        {
+          "id": "muu",
+          "type": "text",
+          "label": "Muu löydös",
+          "snippets": [
+            "Peräaukon paise.",
+            "Peräsuolen limakalvo esiin ponnistaessa."
+          ]
+        },
+        {
+          "id": "uloste",
+          "type": "choice",
+          "label": "Uloste sormikkaassa",
+          "options": [
+            {
+              "value": "ruskea",
+              "label": "Ruskea, ei verta",
+              "text": "ruskeaa ulostetta, ei verta"
+            },
+            {
+              "value": "musta",
+              "label": "Musta ja tervamainen",
+              "text": "mustaa tervamaista ulostetta"
+            },
+            {
+              "value": "kirkas_veri",
+              "label": "Kirkasta verta",
+              "text": "ulostetta, jossa on kirkkaanpunaista verta"
+            },
+            {
+              "value": "tumma_veri",
+              "label": "Tummaa verta",
+              "text": "ulostetta, jossa on tummaa verta"
+            },
+            {
+              "value": "vaalea",
+              "label": "Vaaleaa",
+              "text": "vaaleaa ulostetta"
+            },
+            {
+              "value": "ei_ulostetta",
+              "label": "Ei ulostetta",
+              "text": "ei ulostetta"
+            }
+          ]
+        }
+      ],
+      "template": "[Sulkijalihaksen tonus {tonus}.] [{kyllä|part|ja}.] [Ei {ei|part|eikä}.] [{muu}.] [Sormikkaassa {uloste}.]",
+      "finding": {
+        "normalText": "Sulkijalihaksen tonus normaali. Ei ulkoisia peräpukamia, fissuuraa, fisteliaukkoa, ihomuutoksia, arkuutta eikä resistenssejä. Sormikkaassa ruskeaa ulostetta, ei verta.",
+        "normalAnswers": {
+          "tonus": "normaali",
+          "perapukamat": "no",
+          "fissuura": "no",
+          "fisteli": "no",
+          "ihomuutokset": "no",
+          "arkuus": "no",
+          "resistenssi": "no",
+          "uloste": "ruskea"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,991 @@
+{
+  "$schema": "../schema/template.schema.json",
+  "schemaVersion": 1,
+  "id": "yleiskertomus",
+  "version": "1.0.2",
+  "title": "Yleiskertomus",
+  "description": "Anamneesi, seitsemän statusosiota, suunnitelma, lääkelista ja lisätiedot.",
+  "locale": "fi",
+  "startSection": "anamneesi.nykysairaus",
+  "interview": "haastattelu.yleiskertomus@1",
+  "context": {
+    "potilas.sukupuoli": "anamneesi.esitiedot.perustiedot.sukupuoli",
+    "potilas.ika": "anamneesi.esitiedot.perustiedot.ika",
+    "potilas.tulosyyt": "anamneesi.tulosyy.syy.valinta"
+  },
+  "sections": [
+    {
+      "use": "anamneesi@1",
+      "as": "anamneesi"
+    },
+    {
+      "use": "nykytila@1",
+      "as": "nykytila"
+    },
+    {
+      "use": "suunnitelma@1",
+      "as": "suunnitelma"
+    },
+    {
+      "use": "laakelista@1",
+      "as": "laakelista"
+    },
+    {
+      "use": "opettajan-palaute@1",
+      "as": "palaute"
+    }
+  ],
+  "groups": [
+    {
+      "title": "Anamneesi",
+      "sections": [
+        "anamneesi"
+      ]
+    },
+    {
+      "title": "Nykytila",
+      "sections": [
+        "nykytila"
+      ]
+    },
+    {
+      "title": "Suunnitelma ja liitteet",
+      "sections": [
+        "suunnitelma",
+        "laakelista",
+        "palaute"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rintakipu",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "rintakipu"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "rintakipu"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.circulatorius",
+            "nykytila.respiratorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.circulatorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hengenahdistus",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "hengenahdistus"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "hengenahdistus"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.respiratorius",
+            "nykytila.circulatorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.respiratorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sydan",
+      "when": {
+        "any": [
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "sydamentykytys"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "sydamentykytys"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "pyortyminen"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "pyortyminen"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "huimaus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "huimaus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "turvotukset"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "turvotukset"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "korkea_verenpaine"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "korkea_verenpaine"
+              }
+            ]
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.circulatorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hengitys",
+      "when": {
+        "any": [
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "yska"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "yska"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "veriyska"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "veriyska"
+              }
+            ]
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.respiratorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.respiratorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vatsa",
+      "when": {
+        "any": [
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "vatsakipu"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "vatsakipu"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "pahoinvointi"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "pahoinvointi"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "ripuli"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "ripuli"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "ummetus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "ummetus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "gi_verenvuoto"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "gi_verenvuoto"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "nielemisvaikeus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "nielemisvaikeus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "keltaisuus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "keltaisuus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "oksentelu"
+              },
+              {
+                "field": "anamneesi.nykysairaus.vatsa.oksentelu",
+                "equals": "yes"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "veriuloste"
+              },
+              {
+                "field": "anamneesi.nykysairaus.vatsa.veriuloste",
+                "equals": "yes"
+              }
+            ]
+          },
+          {
+            "field": "anamneesi.nykysairaus.vatsa.vatsakipu",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.vatsa.pahoinvointi",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.vatsa.ripuli",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.vatsa.ummetus",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.vatsa.nielemisvaikeus",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.digestorius"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.digestorius",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "neurologia",
+      "when": {
+        "any": [
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "paansarky"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "paansarky"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "neurologinen"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "neurologinen"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "halvaus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "halvaus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "kouristus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "kouristus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "sekavuus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "sekavuus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "tajunta"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "tajunta"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "huimaus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "huimaus"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "pyortyminen"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "pyortyminen"
+              }
+            ]
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.nervosum"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.nervosum",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "virtsatie",
+      "when": {
+        "any": [
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "virtsaamisvaivat"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "virtsaamisvaivat"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "kuukautis_raskaus"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "kuukautis_raskaus"
+              }
+            ]
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.urogenitalis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuki",
+      "when": {
+        "any": [
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "selkakipu"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "selkakipu"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "nivelkivut"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "nivelkivut"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "vamma"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "vamma"
+              }
+            ]
+          },
+          {
+            "any": [
+              {
+                "field": "anamneesi.tulosyy.syy.valinta",
+                "includes": "kaatuilu"
+              },
+              {
+                "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+                "includes": "kaatuilu"
+              }
+            ]
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.locomotorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nakohairio",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "nakohairiot"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "nakohairiot"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.nervosum",
+            "nykytila.universalis"
+          ]
+        },
+        {
+          "variant": {
+            "section": "nykytila.nervosum",
+            "to": "laaja"
+          }
+        },
+        {
+          "variant": {
+            "section": "nykytila.universalis",
+            "to": "laaja"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kysely_sydan",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "rintakipu"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "sydamentykytys"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "turvotukset"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "yollinen_hengenahdistus"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "pyortyminen"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "katkokavely"
+          },
+          {
+            "field": "anamneesi.nykysairaus.sydan.rintakipu",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.sydan.sydamentykytys",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.sydan.turvotukset",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.sydan.yollinen_hengenahdistus",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.sydan.pyortyminen",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.sydan.katkokavely",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.circulatorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysely_keuhkot",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "hengenahdistus"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "yska"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "veriyska"
+          },
+          {
+            "field": "anamneesi.nykysairaus.keuhkot.hengenahdistus",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.keuhkot.yska",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.keuhkot.veriyska",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.respiratorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysely_vatsa",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "narastys"
+          },
+          {
+            "field": "anamneesi.nykysairaus.vatsa.narastys",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.digestorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laihtuminen",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "laihtuminen"
+          },
+          {
+            "field": "anamneesi.tulosyy.syy.valinta",
+            "includes": "ruokahalu"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "laihtuminen"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "ruokahalu"
+          },
+          {
+            "field": "anamneesi.nykysairaus.yleisoireet.laihtuminen",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.digestorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysely_virtsa",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "virtsaamisvaivat"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "verivirtsaisuus"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "seksuaalitoiminnot"
+          },
+          {
+            "field": "anamneesi.nykysairaus.virtsa.virtsaamisvaivat",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.virtsa.verivirtsaisuus",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.virtsa.seksuaalitoiminnot",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.urogenitalis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysely_tuki",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "nivelkivut"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "lihaskivut"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "selkakipu"
+          },
+          {
+            "field": "anamneesi.nykysairaus.tuki.nivelkivut",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.tuki.lihaskivut",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.tuki.selkakipu",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.locomotorius"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysely_hermosto",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "paansarky"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "huimaus"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "puutumiset"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "raajojen_heikkous"
+          },
+          {
+            "field": "anamneesi.nykysairaus.hermosto.paansarky",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.hermosto.huimaus",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.hermosto.puutumiset",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.hermosto.raajojen_heikkous",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.nervosum"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysely_iho_aistit",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "ihottuma"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "nakohairiot"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "kuulo"
+          },
+          {
+            "field": "anamneesi.nykysairaus.iho_aistit.ihottuma",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.iho_aistit.nakohairiot",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.iho_aistit.kuulo",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.universalis"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kysely_psyyke",
+      "when": {
+        "any": [
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "mieliala"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "ahdistuneisuus"
+          },
+          {
+            "field": "anamneesi.nykysairaus.oireet.oire[].nimi",
+            "includes": "unihairiot"
+          },
+          {
+            "field": "anamneesi.nykysairaus.psyyke.mieliala",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.psyyke.ahdistuneisuus",
+            "equals": "yes"
+          },
+          {
+            "field": "anamneesi.nykysairaus.psyyke.unihairiot",
+            "equals": "yes"
+          }
+        ]
+      },
+      "then": [
+        {
+          "highlight": [
+            "nykytila.universalis"
+          ]
+        }
+      ]
+    }
+  ]
+}

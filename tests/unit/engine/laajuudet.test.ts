@@ -15,7 +15,7 @@ const syy = (...valinta: string[]) => setAnswer(T, empty(), "anamneesi.tulosyy.s
 const LAAJA: Record<string, string[]> = {
   universalis: ["karvoitus", "kynnet", "silmat", "kilpirauhanen", "rintarauhaset"],
   nervosum: ["silmanpohjat", "vapina", "meningeaaliset"],
-  digestorius: ["perkussio", "maksa", "perna", "per_rectum"],
+  digestorius: ["perkussio", "akuutti_vatsa", "maksa", "perna", "per_rectum"],
   respiratorius: ["rintakeha", "aani", "yska", "haju", "perkussio"],
   circulatorius: ["kaulavaltimopulssi", "kaulalaskimot", "sydan_palpaatio", "valtimot", "laskimot", "perifeerinen_kierto", "ereisturvotus"],
 };
